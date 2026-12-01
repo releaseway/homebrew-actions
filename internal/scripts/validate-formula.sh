@@ -13,9 +13,29 @@ case "$VALIDATION_MODE" in
     ;;
 esac
 
+validation_id="${GITHUB_RUN_ID:-$$}-${GITHUB_RUN_ATTEMPT:-1}"
+if [ -n "${VALIDATION_INVOCATION_ID:-}" ]; then
+  if ! [[ "$VALIDATION_INVOCATION_ID" =~ ^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$ ]]; then
+    echo "Invalid Formula validation invocation UUID" >&2
+    exit 1
+  fi
+  validation_id="$VALIDATION_INVOCATION_ID"
+fi
+
+if [ "${RUNNER_ENVIRONMENT:-}" = "self-hosted" ] && [ "$VALIDATION_MODE" = "release" ]; then
+  cellar="$(brew --cellar)"
+  case "$cellar" in
+    /*) ;;
+    *) echo "Unable to identify the Homebrew Cellar" >&2; exit 1 ;;
+  esac
+  if [ -e "$cellar/$FORMULA" ] || [ -L "$cellar/$FORMULA" ]; then
+    echo "Native validation requires an uninstalled Formula on a self-hosted runner" >&2
+    exit 1
+  fi
+fi
+
 validation_root="$(mktemp -d)"
 validation_path="${validation_root}/homebrew-validation"
-validation_id="${GITHUB_RUN_ID:-$$}-${GITHUB_RUN_ATTEMPT:-1}"
 validation_tap="releaseway/validation-${validation_id}"
 isolated_tap_paths=()
 
@@ -53,7 +73,7 @@ git init --initial-branch=main "$validation_path"
 git -C "$validation_path" config user.name "github-actions[bot]"
 git -C "$validation_path" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 git -C "$validation_path" add -A
-git -C "$validation_path" commit -m "test: validate $FORMULA" >/dev/null
+git -C "$validation_path" -c commit.gpgsign=false commit -m "test: validate $FORMULA" >/dev/null
 
 hosted_runner=false
 if [ "${GITHUB_ACTIONS:-}" = "true" ] && [ "${RUNNER_ENVIRONMENT:-}" = "github-hosted" ]; then

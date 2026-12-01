@@ -35,6 +35,11 @@ on:
         required: false
         type: boolean
         default: false
+      runner-overrides:
+        description: JSON object mapping required native platforms to runner labels available to this workflow.
+        required: false
+        type: string
+        default: '{}'
     secrets:
       tap_token:
         description: Token with contents write access to the destination tap.
@@ -161,6 +166,18 @@ jobs:
           version: ${{ inputs.version }}
           spec-path: ${{ inputs.spec-path }}
           validation-mode: release
+          runner-overrides: ${{ inputs.runner-overrides }}
+
+      - name: Summarize the required native jobs
+        env:
+          RUNNER_MATRIX: ${{ steps.formula.outputs.runner-matrix }}
+        run: |
+          ruby -rjson -e '
+            puts "### Required native Homebrew jobs"
+            JSON.parse(ENV.fetch("RUNNER_MATRIX")).each do |target|
+              puts "- `#{target.fetch("platform")}` on `#{target.fetch("runner")}`"
+            end
+          ' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Identify this reusable workflow invocation
         id: invocation
@@ -197,12 +214,6 @@ jobs:
       matrix:
         target: ${{ fromJSON(needs.generate.outputs.runner-matrix) }}
     steps:
-      - name: Setup Homebrew
-        if: runner.os == 'Linux'
-        uses: Homebrew/actions/setup-homebrew@b4c226ae32acab42c7c2c0745ad224a1e9958022 # 2026.11.30.1
-        with:
-          stable: true
-
       - name: Checkout pinned Homebrew automation
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -210,6 +221,17 @@ jobs:
           ref: ${{ job.workflow_sha }}
           path: automation
           persist-credentials: false
+
+      - name: Verify native job host
+        env:
+          PLATFORM: ${{ matrix.target.platform }}
+        run: ruby automation/internal/scripts/record-formula-validation.rb --host
+
+      - name: Setup Homebrew
+        if: runner.os == 'Linux' && runner.environment == 'github-hosted'
+        uses: Homebrew/actions/setup-homebrew@b4c226ae32acab42c7c2c0745ad224a1e9958022 # 2026.11.30.1
+        with:
+          stable: true
 
       - name: Checkout tap baseline
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -245,6 +267,7 @@ jobs:
           FORMULA_PATH: tap/${{ needs.generate.outputs.formula-path }}
           FORMULA_SHA256: ${{ needs.generate.outputs.formula-sha256 }}
           VALIDATION_MODE: release
+          VALIDATION_INVOCATION_ID: ${{ needs.generate.outputs.invocation-id }}
         run: |
           ruby automation/internal/scripts/verify-formula-bytes.rb
           bash automation/internal/scripts/validate-formula.sh

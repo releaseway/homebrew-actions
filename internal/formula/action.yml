@@ -31,6 +31,10 @@ inputs:
     description: Validate a published release and its assets, or only render and audit the Formula spec.
     required: false
     default: "release"
+  runner-overrides:
+    description: JSON object mapping required native platforms to runner labels for release validation.
+    required: false
+    default: "{}"
 
 outputs:
   formula-context:
@@ -96,5 +100,6 @@ runs:
         VERSION: ${{ inputs.version }}
         SPEC_PATH: ${{ inputs.spec-path }}
         VALIDATION_MODE: ${{ inputs.validation-mode }}
+        RUNNER_OVERRIDES: ${{ inputs.runner-overrides }}
         GH_TOKEN: ${{ github.token }}
       run: bash "$GITHUB_ACTION_PATH/generate.sh"

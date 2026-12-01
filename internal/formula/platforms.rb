@@ -1,3 +1,5 @@
+require "json"
+
 # One declaration drives asset selection, requirements and native validation.
 module FormulaPlatforms
   RUNNERS = {
@@ -7,7 +9,30 @@ module FormulaPlatforms
     "linux-x86_64" => "ubuntu-24.04",
   }.freeze
 
-  def self.normalize(spec)
+  class RunnerOverrides < Hash
+    def []=(key, value)
+      raise ArgumentError, "runner-overrides contains a duplicate platform ID" if key?(key)
+
+      super
+    end
+  end
+
+  def self.runner_matrix(targets, input)
+    overrides = input.strip.empty? ? {} : JSON.parse(input, object_class: RunnerOverrides)
+    raise ArgumentError, "runner-overrides must be a JSON object" unless overrides.is_a?(Hash)
+    unless (overrides.keys - targets).empty?
+      raise ArgumentError, "runner-overrides may only name required platforms (#{targets.join(', ')})"
+    end
+    unless overrides.values.all? { |label| label.is_a?(String) && label.match?(/\A[A-Za-z0-9][A-Za-z0-9._-]{0,99}\z/) }
+      raise ArgumentError, "runner-overrides values must be single runner labels of 1 to 100 letters, digits, dots, underscores or hyphens"
+    end
+
+    targets.map { |key| { "platform" => key, "runner" => overrides.fetch(key) { RUNNERS.fetch(key) } } }
+  rescue JSON::ParserError
+    raise ArgumentError, "runner-overrides must be a JSON object"
+  end
+
+  def self.normalize(spec, runner_overrides: "")
     explicit = spec.key?("platforms")
     declared = spec["platforms"]
     if explicit
@@ -42,7 +67,7 @@ module FormulaPlatforms
     end
     { "mode" => explicit ? "explicit" : "legacy", "declared" => explicit ? declared : nil,
       "targets" => targets, "systems" => %w[macos linux].select { |os| targets.any? { |key| key.start_with?(os + '-') } },
-      "runner-matrix" => targets.map { |key| { "platform" => key, "runner" => RUNNERS.fetch(key) } } }
+      "runner-matrix" => runner_matrix(targets, runner_overrides) }
   end
 
   def self.arch_requirement(model, os)

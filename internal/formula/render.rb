@@ -461,7 +461,8 @@ license = spec.fetch("license") { fail_with("license is required") }
 install = normalize_bin_paths(required_string(spec, "install"))
 test = normalize_bin_paths(required_string(spec, "test"))
 begin
-  platform_model = FormulaPlatforms.normalize(spec)
+  runner_overrides = ENV.fetch("VALIDATION_MODE") == "release" ? ENV.fetch("RUNNER_OVERRIDES", "") : ""
+  platform_model = FormulaPlatforms.normalize(spec, runner_overrides: runner_overrides)
 rescue ArgumentError => e
   fail_with(e.message)
 end

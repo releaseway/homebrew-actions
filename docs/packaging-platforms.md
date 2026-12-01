@@ -29,10 +29,10 @@ test: |
   system bin/"example", "--version"
 ```
 
-Adapt the build and test commands to your product. Both source and prebuilt
-distributions use the same platform IDs and runner mapping:
+Adapt the build and test commands to your product. Source and prebuilt
+distributions share these platform IDs and default runner labels.
 
-| Platform | Native runner |
+| Platform | Default native runner |
 | --- | --- |
 | `macos-arm64` | `macos-latest` |
 | `macos-x86_64` | `macos-15-intel` |
@@ -42,8 +42,8 @@ distributions use the same platform IDs and runner mapping:
 The list must be nonempty, contain unique supported IDs, and is normalized to the
 order above. Publishing requires audit, install and test on every selected native
 target. The generated Formula also restricts installation to that OS/architecture
-set. Runner labels are fixed; each receipt records the actual OS/CPU, Homebrew,
-Ruby and image metadata (`unknown` when the image metadata is unavailable).
+set. Each receipt records the selected runner label and the observed OS, CPU,
+Homebrew, Ruby and image metadata (`unknown` when the image metadata is unavailable).
 
 Omitting `platforms` preserves the legacy behavior: source publication validates
 macOS arm64 and adds no new installation restriction. It therefore provides no
@@ -51,6 +51,38 @@ Linux or Intel execution evidence. Legacy prebuilt specs require both architectu
 for each selected OS and validate those pairs. An empty list is not an omission.
 `check.yml` continues to render and audit the spec on Ubuntu; it does not run this
 native installation matrix.
+
+## Select a native validation runner
+
+Set `runner-overrides` on the job that calls `publish.yml`. Pin a Homebrew Actions
+revision that provides this input. For a Formula requiring `macos-arm64`, an
+example using a different hosted image is `runner-overrides: '{"macos-arm64":"macos-15"}'`.
+Use the input alongside `commit`, `version` and `tap-repository` in the job's
+`with` block. Each key must be a unique platform required by this Formula. Each
+value selects a single label of 1 to 100 ASCII letters, digits, dots, underscores
+or hyphens and starts with a letter or digit. Unspecified platforms use their
+defaults. Omit the input or use `{}` to use all defaults.
+
+Choose capacity available to your caller. Changing an image label can still draw
+from the same runner pool. GitHub evaluates hosted runner availability in the
+caller repository and requires the same owner for self-hosted runner access from
+a reusable workflow. A reviewed same-owner copy needs both the reusable workflow
+and its automation files at the pinned commit. For self-hosted capacity, use a
+trusted release workflow and a disposable, single-job runner with Git, Ruby and
+a working Homebrew installation. Its target Formula must be uninstalled. The validation executes
+the Formula's install and test on that machine. [GitHub runner access](https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations#how-reusable-workflows-use-runners),
+[GitHub runner isolation](https://docs.github.com/en/actions/reference/security/secure-use#hardening-for-self-hosted-runners)
+
+The generation summary lists the requested labels before the native jobs start.
+On a compatible runner, the published validation artifact records the full
+`runners` map and each receipt's `requested_runner` alongside its observed OS
+and CPU. A mismatched OS or CPU fails before Homebrew setup and cannot produce a
+successful receipt. Tap writes require the complete set from the current attempt.
+
+If a job never acquired a runner, check its queue status and GitHub annotation.
+To change labels, start a new release workflow run with the same immutable
+source, spec, and version. To retry with the same inputs, rerun all jobs so the
+new attempt collects all required native receipts.
 
 ## Publish a single-architecture or asymmetric prebuilt package
 

@@ -88,6 +88,7 @@ class AggregateTests(unittest.TestCase):
         self.assertIn("          name: ${{ steps.invocation.outputs.formula-artifact-name }}", workflow)
         self.assertEqual(workflow.count("artifact-ids: ${{ needs.generate.outputs.formula-artifact-id }}"), 2)
         self.assertIn("pattern: homebrew-native-${{ needs.generate.outputs.invocation-id }}-*", workflow)
+        self.assertLess(workflow.index("Verify native job host"), workflow.index("Setup Homebrew"))
         self.assertLess(workflow.index("Verify requested native runtime"), workflow.index("      - name: Validate Formula"))
         self.assertLess(workflow.index("Require complete current native receipt set"), workflow.index("\n  publish:"))
         self.assertIn("retention-days: 30", workflow)
@@ -101,6 +102,8 @@ class AggregateTests(unittest.TestCase):
                 result = subprocess.run(["bash", str(ROOT / "internal/scripts/require-formula-validation.sh")],
                                         env={**os.environ, "GENERATE_RESULT": generated, "VALIDATE_RESULT": validated}, capture_output=True)
                 self.assertEqual(result.returncode == 0, generated == validated == "success")
+                if result.returncode != 0:
+                    self.assertIn(f"generate={generated}, validate={validated}".encode(), result.stdout)
 
     def test_three_invocations_of_workflow_emit_distinct_formula_artifact_names(self):
         workflow = (ROOT / ".github/workflows/publish.yml").read_text()
@@ -160,9 +163,11 @@ class RecorderTests(unittest.TestCase):
             path.chmod(0o755)
         (self.root / "formula.rb").write_bytes(b"formula bytes")
 
-    def run_recorder(self, target, phase, overrides=None):
+    def run_recorder(self, target, phase, overrides=None, runner=None):
         os_name, arch = target.split("-", 1)
         ctx = context([target])
+        if runner is not None:
+            ctx["runners"][target] = runner
         env = dict(os.environ, PATH=str(self.bin) + os.pathsep + os.environ["PATH"], FORMULA_CONTEXT=json.dumps(ctx),
                    INVOCATION_ID=SCOPE["invocation_id"], AUTOMATION_REPOSITORY=SCOPE["automation_repository"],
                    AUTOMATION_SHA=SCOPE["automation_sha"], GITHUB_REPOSITORY=SCOPE["caller_repository"],
@@ -176,6 +181,30 @@ class RecorderTests(unittest.TestCase):
         env.update(overrides or {})
         return subprocess.run(["ruby", str(ROOT / "internal/scripts/record-formula-validation.rb"), phase],
                               env=env, capture_output=True, text=True)
+
+    def test_host_guard_runs_before_formula_or_brew_inputs_are_available(self):
+        target = "macos-arm64"
+        result = self.run_recorder(target, "--host", dict(FORMULA_CONTEXT="invalid JSON", FAKE_BREW_ARCH="unused"))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        result = self.run_recorder(target, "--host", dict(FAKE_OS="Linux", RUNNER_OS="Linux"))
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Native OS mismatch", result.stderr)
+        self.assertFalse((self.root / "runtime.json").exists())
+        self.assertFalse((self.root / "receipt.json").exists())
+
+    def test_selected_label_and_observed_architecture_are_bound_to_the_receipt(self):
+        target, runner = "macos-arm64", "macos-15"
+        for phase in ["--preflight", "--record"]:
+            result = self.run_recorder(target, phase, runner=runner)
+            self.assertEqual(result.returncode, 0, result.stderr)
+        recorded = json.loads((self.root / "receipt.json").read_text())
+        self.assertEqual(recorded["requested_runner"], runner)
+        self.assertEqual(recorded["runtime"]["hardware_arch"], "arm64")
+        ctx = context([target])
+        ctx["runners"][target] = runner
+        self.assertEqual(A["aggregate"](ctx, SCOPE, [recorded])["validated_platforms"], [target])
+        with self.assertRaisesRegex(ValueError, "runner label mismatch"):
+            A["aggregate"](ctx, SCOPE, [dict(recorded, requested_runner="macos-latest")])
 
     def test_all_requested_platforms_and_process_identity(self):
         for target in TARGETS:

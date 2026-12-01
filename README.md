@@ -94,6 +94,8 @@ runners, and updates the tap only after validation succeeds. It returns:
 
 Keep the same full automation SHA in both workflows. `commit` and `version`
 identify the product release, independently of that automation ref.
+To select dedicated capacity for a required platform, see
+[native validation runners](docs/packaging-platforms.md#select-a-native-validation-runner).
 
 ## GitHub Release distributions
 

@@ -20,6 +20,8 @@ def tap_path(name):
     return root / "Library/Taps" / owner / ("homebrew-" + repo)
 if args[0] == "--repository":
     print(tap_path(args[1]) if len(args) > 1 else root)
+elif args[0] == "--cellar":
+    print(root / "Cellar")
 elif args[0] == "tap":
     if len(args) == 1:
         for path in sorted((root / "Library/Taps").glob("*/*")):
@@ -54,7 +56,7 @@ elif args[0] not in ("trust", "untrust"):
 '''
 
 
-def check(*, hosted=True, mode="release", failure=None):
+def check(*, hosted=True, mode="release", failure=None, installed=False):
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
         brew_root = root / "brew"
@@ -77,10 +79,20 @@ def check(*, hosted=True, mode="release", failure=None):
         env = dict(os.environ, PATH=f"{bin_dir}:{os.environ['PATH']}", FAKE_BREW_ROOT=str(brew_root),
                    TAP_PATH=str(tap), FORMULA="example", VALIDATION_MODE=mode,
                    GITHUB_ACTIONS="true", RUNNER_ENVIRONMENT="github-hosted" if hosted else "self-hosted",
-                   TMPDIR=str(temp), GIT_CONFIG_GLOBAL="/dev/null", GIT_CONFIG_NOSYSTEM="1")
+                   TMPDIR=str(temp), GIT_CONFIG_GLOBAL="/dev/null", GIT_CONFIG_NOSYSTEM="1",
+                   VALIDATION_INVOCATION_ID="11111111-1111-4111-8111-111111111111",
+                   GIT_CONFIG_COUNT="1", GIT_CONFIG_KEY_0="commit.gpgsign", GIT_CONFIG_VALUE_0="true")
+        if installed:
+            (brew_root / "Cellar/example/1.0.0").mkdir(parents=True)
         if failure:
             env["FAIL_" + failure.upper()] = "7"
         result = subprocess.run(["bash", str(SCRIPT)], env=env, text=True, capture_output=True)
+        if installed:
+            assert result.returncode != 0 and "requires an uninstalled Formula" in result.stderr
+            assert (brew_root / "Cellar/example/1.0.0").is_dir()
+            assert (brew_root / "calls.jsonl").read_text().splitlines() == ['["--cellar"]']
+            assert not list(temp.iterdir())
+            return
         assert result.returncode == (7 if failure else 0), result.stderr
         for path, content in originals.items():
             assert path.read_bytes() == content, f"original tap not restored: {path}"
@@ -94,6 +106,7 @@ def check(*, hosted=True, mode="release", failure=None):
         if not hosted:
             assert "ruby" not in commands
             assert "--repository" not in commands
+            assert next(args[1] for args in calls if args[0] == "tap") == "releaseway/validation-" + env["VALIDATION_INVOCATION_ID"]
         if mode == "spec":
             assert "install" not in commands and "test" not in commands
 
@@ -101,6 +114,7 @@ def check(*, hosted=True, mode="release", failure=None):
 check()
 check(mode="spec")
 check(hosted=False)
+check(hosted=False, installed=True)
 for command in ["query", "audit", "install", "test"]:
     check(failure=command)
 print("Formula validation isolation passed")

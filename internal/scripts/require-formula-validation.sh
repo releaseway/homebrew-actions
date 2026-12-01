@@ -5,6 +5,6 @@ set -euo pipefail
 : "${VALIDATE_RESULT:?VALIDATE_RESULT is required}"
 
 if [ "$GENERATE_RESULT" != "success" ] || [ "$VALIDATE_RESULT" != "success" ]; then
-  echo "::error::Formula generation or validation did not succeed."
+  printf '::error::Formula validation incomplete (generate=%s, validate=%s).\n' "$GENERATE_RESULT" "$VALIDATE_RESULT"
   exit 1
 fi

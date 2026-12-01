@@ -38,12 +38,13 @@ with tempfile.TemporaryDirectory(prefix="releaseway-platforms-") as directory:
                SPEC_PATH="formula.yml", SPEC=str(source / "formula.yml"), VERSION="1.2.3", REPOSITORY="owner/example",
                VALIDATION_MODE="release", FAKE_RELEASE=str(release_json), FAKE_ARCHIVE=str(archive),
                PATH=str(fake_bin) + os.pathsep + os.environ["PATH"])
-    def render(spec, error=None, raw=None):
+    def render(spec, error=None, raw=None, runner_overrides=""):
         (source / "formula.yml").write_text(json.dumps(spec) if raw is None else raw)
         output = root / "output"
         output.write_text("")
         result = subprocess.run(["ruby", str(ROOT / "internal/formula/render.rb")],
-                                env={**env, "GITHUB_OUTPUT": str(output)}, capture_output=True, text=True)
+                                env={**env, "GITHUB_OUTPUT": str(output), "RUNNER_OVERRIDES": runner_overrides},
+                                capture_output=True, text=True)
         if error:
             assert result.returncode != 0 and error in result.stderr, result.stderr
             assert output.read_text() == ""
@@ -98,6 +99,28 @@ with tempfile.TemporaryDirectory(prefix="releaseway-platforms-") as directory:
     assert json.loads(legacy["platform-model"])["declared"] is None
     assert json.loads(legacy["runner-matrix"]) == [dict(platform="macos-arm64", runner="macos-latest")]
     assert "depends_on :" not in (tap / "Formula/platform-probe.rb").read_text()
+
+    spec = {**base, "platforms": ["linux-x86_64", "macos-arm64"]}
+    defaults = render(spec, runner_overrides="{}")
+    formula = tap / defaults["formula-path"]
+    original = formula.read_bytes()
+    override = render(spec, runner_overrides='{"macos-arm64":"private-arm64-build"}')
+    expected_matrix = [dict(platform="macos-arm64", runner="private-arm64-build"),
+                       dict(platform="linux-x86_64", runner="ubuntu-24.04")]
+    assert json.loads(override["runner-matrix"]) == json.loads(override["platform-model"])["runner-matrix"] == expected_matrix
+    expected_context = json.loads(defaults["formula-context"])
+    expected_context["runners"]["macos-arm64"] = "private-arm64-build"
+    assert json.loads(override["formula-context"]) == expected_context
+    assert formula.read_bytes() == original
+    for raw in ["[", "[]", "null", '"macos-15"']:
+        render(spec, "runner-overrides must be a JSON object", runner_overrides=raw)
+    for raw in ['{"linux-arm64":"ubuntu-24.04-arm"}', '{"windows-arm64":"windows-11-arm"}']:
+        render(spec, "runner-overrides may only name required platforms", runner_overrides=raw)
+    for label in [None, True, 45, [], {"group": "private"}, "", " ", "macos-15\nentry", "-macos-15", "x" * 101]:
+        render(spec, "runner-overrides values must be single runner labels", runner_overrides=json.dumps({"macos-arm64": label}))
+    render(spec, "runner-overrides contains a duplicate platform ID",
+           runner_overrides='{"macos-arm64":"macos-15","macos-arm64":"macos-latest"}')
+    assert formula.read_bytes() == original
 
     manifest_path = root / "manifest.json"
     manifest_path.write_text(json.dumps(manifest))

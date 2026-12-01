@@ -43,6 +43,7 @@ def main():
     read = load(".github/workflows/check.yml")
     formula = check(read)
     assert not contract(read).get("secrets")
+    assert "runner-overrides" not in contract(read)["inputs"]
     assert formula["with"]["validation-mode"] == "spec"
     assert formula["with"]["commit"] == "${{ inputs.commit || github.sha }}"
     assert formula["with"]["spec-commit"] == "${{ inputs.spec-commit || inputs.commit || github.sha }}"
@@ -53,6 +54,14 @@ def main():
     assert public["inputs"]["commit"]["required"] and public["inputs"]["version"]["required"]
     assert {"tap_token", "tap_deploy_key"} <= public["secrets"].keys()
     assert {"version", "state"} <= public["outputs"].keys()
+    override = public["inputs"]["runner-overrides"]
+    assert override["type"] == "string" and override["required"] is False and override["default"] == "{}"
+    assert formula["with"]["runner-overrides"] == "${{ inputs.runner-overrides }}"
+    native = publish["jobs"]["validate"]
+    assert native["runs-on"] == "${{ matrix.target.runner }}"
+    assert not any("secrets." in json.dumps(step) for step in native["steps"])
+    setup = next(step for step in native["steps"] if step.get("name") == "Setup Homebrew")
+    assert "runner.environment == 'github-hosted'" in setup["if"]
     assert formula["with"]["commit"] == "${{ inputs.commit }}"
     assert publish["jobs"]["generate"]["outputs"]["formula-sha256"] == "${{ steps.digest.outputs.sha256 }}"
     assert {"generate", "homebrew-check"} <= set(publish["jobs"]["publish"]["needs"])
@@ -62,6 +71,7 @@ def main():
         assert any(env.get("FORMULA_SHA256") == "${{ needs.generate.outputs.formula-sha256 }}" for env in environments)
     action = load("internal/formula/action.yml")
     assert {"commit", "spec-commit"} <= action["inputs"].keys()
+    assert action["runs"]["steps"][0]["env"]["RUNNER_OVERRIDES"] == "${{ inputs.runner-overrides }}"
     assert "formula" not in action["inputs"]
     assert "formula" in action["outputs"]
     release = load(".github/workflows/release.yml")
