@@ -4,15 +4,23 @@ import os
 
 
 def verify(mode, needs):
+    results = {name: job.get('result', 'unreported') for name, job in needs.items()}
     if mode not in ('docs', 'full'):
-        raise ValueError('CI mode missing or unsupported')
-    required = {'inputs', 'docs'} if mode == 'docs' else set(needs)
-    if not required <= set(needs) or any(needs[name]['result'] != 'success' for name in required):
-        raise ValueError('Required CI work is incomplete or unsuccessful')
-    if any(value['result'] in ('failure', 'cancelled') for value in needs.values()):
-        raise ValueError('A CI job failed or was cancelled')
+        inputs = results.get('inputs', 'unreported')
+        raise ValueError(f'CI mode missing or unsupported (inputs={inputs})')
+    required = {'inputs', 'docs'}
+    if mode == 'full':
+        required.update(results)
+    blocked = {name: results.get(name, 'unreported') for name in required if results.get(name) != 'success'}
+    blocked.update((name, result) for name, result in results.items() if result in ('failure', 'cancelled'))
+    if blocked:
+        detail = ', '.join(f'{name}={result}' for name, result in sorted(blocked.items()))
+        raise ValueError(f'Required {mode} CI work is incomplete or unsuccessful ({detail})')
 
 
 if __name__ == '__main__':
-    verify(os.environ['CI_MODE'], json.loads(os.environ['CI_NEEDS']))
+    try:
+        verify(os.environ['CI_MODE'], json.loads(os.environ['CI_NEEDS']))
+    except ValueError as error:
+        raise SystemExit(str(error)) from error
     print('Selected CI path completed')

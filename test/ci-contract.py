@@ -59,6 +59,18 @@ class CiTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 G['verify'](mode, dict(needs, docs=dict(result='failure')))
 
+    def test_gate_reports_each_blocking_job_and_result(self):
+        needs = dict(inputs=dict(result='success'), docs=dict(result='failure'),
+                     runtime=dict(result='cancelled'), static=dict(result='skipped'))
+        with self.assertRaisesRegex(ValueError, r'docs=failure, runtime=cancelled, static=skipped'):
+            G['verify']('full', needs)
+        with self.assertRaisesRegex(ValueError, r'docs=failure, runtime=cancelled\)$'):
+            G['verify']('docs', needs)
+        with self.assertRaisesRegex(ValueError, r'docs=unreported, inputs=unreported'):
+            G['verify']('full', {})
+        with self.assertRaisesRegex(ValueError, r'inputs=cancelled'):
+            G['verify']('', {'inputs': {'result': 'cancelled'}})
+
     def test_ci_attempt_change_and_missing_full_coverage_are_rejected(self):
         fixture = F['ReuseTests']()
         fixture.setUp()
