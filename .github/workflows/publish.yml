@@ -172,12 +172,12 @@ jobs:
         env:
           RUNNER_MATRIX: ${{ steps.formula.outputs.runner-matrix }}
         run: |
-          ruby -rjson -e '
-            puts "### Required native Homebrew jobs"
-            JSON.parse(ENV.fetch("RUNNER_MATRIX")).each do |target|
-              puts "- `#{target.fetch("platform")}` on `#{target.fetch("runner")}`"
-            end
-          ' >> "$GITHUB_STEP_SUMMARY"
+          ruby -rjson <<'RUBY' >> "$GITHUB_STEP_SUMMARY"
+          puts "### Required native Homebrew jobs"
+          JSON.parse(ENV.fetch("RUNNER_MATRIX")).each do |target|
+            puts "- `#{target.fetch("platform")}` on `#{target.fetch("runner")}`"
+          end
+          RUBY
 
       - name: Identify this reusable workflow invocation
         id: invocation
