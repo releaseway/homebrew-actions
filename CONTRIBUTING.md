@@ -25,6 +25,8 @@ python3 test/release-inputs.py
 python3 test/release-reuse.py
 python3 test/ci-contract.py
 python3 test/release-preparation.py
+python3 test/verify-shared.py
+python3 scripts/verify-shared.py --remote
 git diff --check
 ```
 
@@ -40,6 +42,22 @@ The Formula action validates inputs in its shell entrypoint and loads
 `internal/formula/render.rb` from the pinned automation checkout. Workflow pins
 also pin that renderer and the internal scripts. Preserve generated Formula bytes
 and public workflow outputs when changing their implementation.
+
+## Change shared release files
+
+The files listed in [`scripts/shared.lock.json`](scripts/shared.lock.json) are
+copies of release scripts, tests and workflows from `releaseway/actions`. Do not
+edit them here. Change them in `releaseway/actions`, push it to `main`, run its
+`scripts/sync-shared.py --to <this checkout>`, then commit and push the result
+here.
+
+The CI `docs` job runs `scripts/verify-shared.py --remote`. It fails when a copy
+differs from the lock, when copies are behind `releaseway/actions` `main`, or
+when the lock records a commit that is not on that `main` yet. A shared change
+in `releaseway/actions` therefore blocks this repository's CI and tag releases
+until it is synced here. When `releaseway/actions` cannot be fetched, the
+`--remote` comparison fails and reports that it could not check. Dependabot skips the two shared workflows; their
+action updates arrive through the sync.
 
 ## Approve an automation release
 
