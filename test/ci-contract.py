@@ -3,6 +3,7 @@ import copy
 import json
 import os
 from pathlib import Path
+import re
 import runpy
 import subprocess
 import tempfile
@@ -108,6 +109,29 @@ class CiTests(unittest.TestCase):
         self.assertEqual(len(tag['jobs']), 1)
         self.assertIn('tags', tag.get('on', tag.get('true'))['push'])
         self.assertNotIn('pnpm test', json.dumps(tag))
+
+    def test_workflow_runners_match_the_current_contract_role_set(self):
+        label = re.compile(r'(?:ubuntu|macos|windows)-[0-9][0-9a-z.-]*')
+        def matrix_labels(value):
+            if isinstance(value, dict):
+                return {item for child in value.values() for item in matrix_labels(child)}
+            if isinstance(value, list):
+                return {item for child in value for item in matrix_labels(child)}
+            return {value} if isinstance(value, str) and label.fullmatch(value) else set()
+        repository = 'releaseway/' + ROOT.name
+        workflows = {'actions': [None, 'distribution.yml'], 'npm-actions': [None], 'homebrew-actions': [None]}
+        for workflow in workflows[ROOT.name]:
+            name = workflow or ('check.yml' if ROOT.name == 'npm-actions' else 'test.yml')
+            raw = subprocess.check_output(['ruby', '-ryaml', '-rjson', '-e',
+                'puts JSON.generate(YAML.load_file(ARGV.fetch(0), aliases: true))',
+                str(ROOT / '.github/workflows' / name)], text=True)
+            observed = matrix_labels([job.get('strategy', {}).get('matrix', {}) for job in json.loads(raw)['jobs'].values()])
+            expected = {item for job in C['required_jobs'](repository, 'full', workflow) for item in label.findall(job)}
+            if ROOT.name == 'npm-actions':
+                # Static matrices stay within the contract; the native matrix is generated from the CI matrix script.
+                self.assertLessEqual(observed, expected, name)
+                observed = set(runpy.run_path(str(ROOT / 'scripts/ci-matrix.py'))['RUNNERS'])
+            self.assertEqual(observed, expected, name)
 
 
 if __name__ == '__main__':

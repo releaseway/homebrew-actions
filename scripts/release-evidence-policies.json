@@ -5,6 +5,12 @@
     "input_policy": "releaseway-inputs-v1",
     "ci_contract": "release-ci-v1"
   },
+  "release-reuse-v2": {
+    "repositories": ["releaseway/actions", "releaseway/npm-actions", "releaseway/homebrew-actions"],
+    "description": "release-reuse-v1 with arm64 macOS CI on macos-26 (release-ci-v2); v1 remains for archived approvals.",
+    "input_policy": "releaseway-inputs-v1",
+    "ci_contract": "release-ci-v2"
+  },
   "release-v1": {
     "repositories": [
       "releaseway/actions",

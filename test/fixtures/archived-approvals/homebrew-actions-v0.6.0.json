@@ -1,0 +1,2167 @@
+{
+  "candidate": {
+    "repository": "releaseway/homebrew-actions",
+    "sha": "26364d2e652b6cebd651339316efaffb5e0ed24d",
+    "tag": "v0.6.0"
+  },
+  "checker": {
+    "commit": "26364d2e652b6cebd651339316efaffb5e0ed24d",
+    "files": {
+      "check-docs.py": "bc905fa4a96ff907617ef995272e351385e4a7de27e9db5e92e48193c2ecdefe",
+      "ci-contract.py": "60a1bd6c36ec347d6b7538362154539f509f14c9c5b134aa2df0835523f67511",
+      "ci-gate.py": "a8691e183f58afc11d0c95d9936e4b1f05212f015a62e393d4b7d7a638b87f6c",
+      "ci-mode.py": "266e009809025db7dda7e8b8f8061a150b17ff2161f678c86a27673d2f794f79",
+      "evidence-bundle.py": "c16b00086f5e7da42ccbb0be1b0c7618d49d9c05a336adfeee5641c70c4d9bb8",
+      "prepare-release-evidence.py": "9e9292d7a1ca85a83d5dbbae087cb37925c2c09125a851c3d530525074895d72",
+      "release-evidence-policies.json": "af7e8487a7e0365ddf81d697e53cbac4efdab374448523706f30516c8055b0a3",
+      "release-inputs.py": "9d6d933bf8c742e2e46c1f7fc4366aa2e2582dfe0ffae0d54147306a2fa09a81",
+      "release-reuse.py": "d5ede008f86223582ff66ca6d9eb20da10676a6d6f3404acb9be341997b8f399",
+      "verify-archived-release.py": "376317db92fa0efa69ee8c12fab06b852efa631089eaa31a00ab8f1f0c66ac0e",
+      "verify-distribution-receipts.py": "2c68c071ed1989b3995749e25af3c15927d8e80933cbcc5c41bc2482b5c8c410",
+      "verify-evidence-bundle.py": "efc108a557868461458442d47f4bd5801d0ffac513aab84fd8336a3727934b41",
+      "verify-homebrew-features.py": "d3744a5a4e0807438590d3ac53d46316b0ba4e6bfe02e07682f33f8935b07679",
+      "verify-homebrew-native.py": "feb595318865c0096df0f9444c9fde27ac413b116008b9585387b67c1ec8f822",
+      "verify-release-evidence.py": "ef9c782e92a4573e30a90d557a21e05e51fd527fc1599955f81d713cb73b397b",
+      "verify-tag-ci.py": "08b3431e617cb47dc3e0f4a54f46813a00a2984ab7e8cfe042a32f1a4bf7bcbc"
+    },
+    "repository": "releaseway/homebrew-actions"
+  },
+  "ci": {
+    "contract": "release-ci-v1",
+    "jobs": [
+      {
+        "completed_at": "2026-12-02T00:12:21Z",
+        "conclusion": "success",
+        "id": 143104102442,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "inputs",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000005997",
+        "started_at": "2026-12-02T00:11:55Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:12:48Z",
+        "conclusion": "success",
+        "id": 143104310553,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "actionlint",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000006000",
+        "started_at": "2026-12-02T00:12:25Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:12:38Z",
+        "conclusion": "success",
+        "id": 143104310559,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "docs",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000005998",
+        "started_at": "2026-12-02T00:12:25Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:12:37Z",
+        "conclusion": "success",
+        "id": 143104310635,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "evidence",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000005999",
+        "started_at": "2026-12-02T00:12:25Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:13:14Z",
+        "conclusion": "success",
+        "id": 143104310668,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "regression (ubuntu-24.04)",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000006001",
+        "started_at": "2026-12-02T00:12:24Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:23:54Z",
+        "conclusion": "success",
+        "id": 143104310707,
+        "labels": [
+          "macos-15"
+        ],
+        "name": "regression (macos-15)",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000006043",
+        "started_at": "2026-12-02T00:22:28Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:24:11Z",
+        "conclusion": "success",
+        "id": 143110271753,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "validation",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000006047",
+        "started_at": "2026-12-02T00:23:58Z",
+        "status": "completed"
+      }
+    ],
+    "mode": "full",
+    "run": {
+      "conclusion": "success",
+      "created_at": "2026-12-02T00:11:51Z",
+      "event": "push",
+      "head_branch": "main",
+      "head_sha": "26364d2e652b6cebd651339316efaffb5e0ed24d",
+      "id": 46776748866,
+      "path": ".github/workflows/test.yml",
+      "repository": {
+        "full_name": "releaseway/homebrew-actions"
+      },
+      "run_attempt": 1,
+      "run_started_at": "2026-12-02T00:11:51Z",
+      "status": "completed",
+      "updated_at": "2026-12-02T00:24:11Z",
+      "workflow_id": 361913828
+    }
+  },
+  "full": {
+    "archives": {
+      "repos/releaseway/release-fixture/actions/artifacts/15553949613/zip": {
+        "base64": "UEsDBBQACAAIAKADgl0AAAAAAAAAAAAAAAAYAAAAaG9tZWJyZXctdmFsaWRhdGlvbi5qc29utVZNj9s2EL3vrxB8jrwkRVKUbwFyyCUo0PbUIhD4MYqJ6KsU5c0i2P9ekNLaku3tYr2ND4aheW848+YNrZ93SbKRo+8a6W3Xlg76brC+c4+bXbJxUIMc4EE+3u+7BpSDh1TqABw2H86Yw14GCuEZp4YAZ0RxDcpwhrOsyDCHSlaVYoDAEGomvpZ1De7lU+efaWV/+NHBijQfCJUqcqyzTCCDCp0zmjOWiyxnhHIlCEK8oBiqiWtA19JNFTedgZjhR19bbf0SAabsa+mrzjXDZpf8fZckSbJppO6GVLqG081dknyNhIAZa7muPO0dqNHWPp04qwZmRuiAMB6IVYFygUAZwRjThZSIaYMppqogVUYpwoVSMjOGZKgSGleGY60LyohGAHTOa9tDp6ferAlpBeFCyUqmJjMipQZ4KvNMpYwSQEYognQxUb/bNjKOYz7I2pqYawK00tsDlA402N6fNPkZv99jonP2LUaKOW4x05J4i6Em/h709yDJsxixIWN9SDeMWsNwajXOafCyrl+IehhWxDnydDqua/oaPJhSRiBBhKeYpIj8idCOiB2lf52Ke9XxC9RV119zfvh8PZLfvAFL1v+9BbPCt25CpF9sw+T+E+BZpQBaSnMEOPhnhCHMyI1tC+4ErGUc8Appb1XewcEOYUd3CTo9HNtSeg9NH+yBV8+jGpTneU44L5hYBltwZyZenn3ewIUt3dh628A6Q1Cv3HeDL3U/hhxrnZ4RB3BzG5vPs+ZJvkVbzJbQvXTmQToopdP7q8lsI79B2Q3Hagm/DC8OC6uDMcm2iBG+xUvslOSTdA+2XT53o3osl/OPRaQmAglaQ4Omx2o//v5lXe0cP5b72x/L6NjK5rzVC9EHvYdGrsY8dKPTUOquaaYb6O0X2tCDfn+CXvpY+vab9ftRHW//+wpkuAqG+zii7WNTnzFPVwIAcA1Caq2MoJjnCozOGdZME8grKIQWFAqFKp6LQjCoiGFcqipHWptiUdJi6ni72IDF1J8xZVQ1OBnFyNPxv/4/lvX6y8H5gl5bzhcX82IpX1vI6IszT7zTD+/ywm0++CUe2MwvNG+Y3SuOueaWp7t/AVBLBwhthRrENwMAAFELAABQSwECLQMUAAgACACgA4JdbYUaxDcDAABRCwAAGAAAAAAAAAAAACAAgIEAAAAAaG9tZWJyZXctdmFsaWRhdGlvbi5qc29uUEsFBgAAAAABAAEARgAAAH0DAAAAAA==",
+        "sha256": "ffc6e431629569f0d96d7e916face5645929cbc2ebe0dabd457f5c1bb1c72667"
+      },
+      "repos/releaseway/release-fixture/actions/artifacts/15554354525/zip": {
+        "base64": "UEsDBBQACAAIAC0Dgl0AAAAAAAAAAAAAAAAYAAAAaG9tZWJyZXctdmFsaWRhdGlvbi5qc29u7VhNj9s2EL3vrxB0rrz8kCjJtwA59NCiQNtD0SIQRuQoJqIPl6K8XgT57wUlrS1ZXm/WTtsc1gfDEN8MhzPv8UH+fOd5PnS2qcDqps4MbptW28Y8+mvPN1gitPgAj/ebpsLc4EMA0gFb/4eTyHYDLoQJLkLFUEQsFxJzJSLKecqpwAKKIo+QoGKhGuIllCWa53cdfwaF3tvO4Cxo3BCLPI2p5DwhiqQyjsI4iuKExxELRZ4wQkQaUiyGWIWyBDNUXDUK+wz7bamltlMEqmxbgi0aU7X+2vvrzvM8z69ANm0AphJhD/Y8v9R1tw/2ichE6N953oc+iYvrSpifJtgazDtd2qDSe1TzQ40R7lQsEi6wyEPFUlrIUBGu4hwZsiIt4phikhIFwGXsHsc0YWme5yJSKmFREUICYa7GvLreNXI4r1YuLadJyIWSAU9SFYQgwgBApgFKDhAToIrSIfSTrvuIw+h3UGrV5xoANVi9w8ygRL21xz597r9vIdZp9DXk6nNcQ7Bp4DUkG+I3KD+5ljw1oz+Q0talazspsT0etZ9Ta6Esn1m12M4Cx5Uvx+2aaluiRZVBD2SEiYCygLDfCVmzaE35n8fiXlTBBHVWCc+o4awi3OfDIemrlTGN+tbqGDt/rUL68IVKBlUcAU/dc6BzLfMN/t1h62ZnurpGcwSW0A9+htTfeiIGd7p1ml575PiwqzOwFqutoxOdPe+7FIo4jpkQaZRMF2s0J6Sfbb72/C7vatsFLFyRWZHT2k8bsKC76WqrK5zv5LqfbZrWZnLbuRyLRvSIHZrxuP6P48y8eEVWNJpCN2DUAxjMwMjN2WS6go+YNe2hWiaWy5PNnCQpZXxFIiZWdIodkrwH86Dr6XPT5Y/ZlD99EYHqgYzMoa73h2rf/frzvNpx/VDuL79NV7saqtOjLpreyg1WMKND23RGYiabqhputtdflO0W5e0JtmD70lcftd10+cFV7gsEd5W09/3NsnqsypPI45VCUKgiziNIeQqxBIyRpREmtBBMEE4gLrggJE4STkWITJGEMwY0zxlQFMfp+5Op09VEKZOpP2GyvquOyeRu0u43C/3OLJQma5K+Wej/b6Gz3lz00LNO8+ahr/PQk0a/aKLJRRNdZpu66HAsdmZ9aaNsxfg5E/3Jteqihw41BOUSOHPQPy7452KTuX/OWfJmoP+tgR5ewi8o/evf5E+VfU7Vzyp6oeavUfJLKu75dMKlG3l0E4eu48+/wh1//Ifixpm/wL5zzPty9w9QSwcIKgthl7kDAABKEwAAUEsBAi0DFAAIAAgALQOCXSoLYZe5AwAAShMAABgAAAAAAAAAAAAgAICBAAAAAGhvbWVicmV3LXZhbGlkYXRpb24uanNvblBLBQYAAAAAAQABAEYAAAD/AwAAAAA=",
+        "sha256": "66d6531bb5588ab5d5f1c23a9e0b1219b76ebfba64032d46c0898290ada5d4b3"
+      },
+      "repos/releaseway/release-fixture/actions/artifacts/15554393376/zip": {
+        "base64": "UEsDBBQACAAIAEoCgl0AAAAAAAAAAAAAAAAYAAAAaG9tZWJyZXctdmFsaWRhdGlvbi5qc29utVbJbuM4EL3nKwSdW4pEcZH8BXPo4xwG02gIXEptorUNRToJGvn3BiXFWmxPEGfGB8NQvVesevWK1q+HIAi5s13Dre7a0kDfDdp25iU8BKGBGvgAT/zl8dg1IAw8RVx64BB+2TGHI/cURDOKFQJKkKAShKIkzbIiSylUvKoEgQQUwmriS17XYG6fOv+MKv1snYENaT4QKlGwVGZZnqikkIxgRgjLM0YQpiJHSUILnEI1cRXImpup4qZTMGZ47msttV0jQJV9zW3VmWYID8G3hyAIgrDWrXuOnnNaUhw+BMH3keFBrubb0qPegHC6ttFE2nQwM3wLiFBPJAikYpXKSSYRxwzlosAsw1WluECYkFwVXBRVTiVjCNG0whnPOEsxAKJollO3p05OzWnl01JGc1wlMmKCphGWMo8KzFWEsKSEK5xTgSbqT92OjPOcT7zWasw1AVpu9QlKAxJ0bxdRfo3fn3HRnn2Pk8Yc97hpTbzHURP/CPKnl+RNjLEhpa1PNzgpYVhaHec0WF7XN6IWhg1xjrwux3VNX4MFVfIRiBJEoxRFCfozSQ5pfkiyv5fi3rX8CnXV9let7z/fz+wPr8Ca9V+vwSzxvasw0i/WYbL/AniTyYM22pwRBv5xMPgpGde2YDzSCddaFyEcJzukvlt7Ayc9+DU9BMny0LUltxaa3jsk3Twf9cCUMYYoLUi+DrZgdj7eHL5v4cKaxrVWN7BN4QUsj91gS9k7n2Mn1RvkBGZuJPxj1j1gcRKn+Rp65EY9cQMlN/J4PZtu+A8ou2GpF12Jr47zG5SmqIhREadr5JTjq9dg/dg48VKuLTDVMBl9C/SSnkv9a1vnHL1xiGt5c9HlheKDPELDN0MeOmcklLJrmukK+viNNvQgP5+g53asPf6h7dGJ8/X/WAH3V8HwOAoWvzT1jrlcCRklSZYhkaeZwAJXBARBXGa5pLQQSFGOFSaFkFAIqBSpioIClUnBJKicLdMMV/NO45X/40tMOarqbZyMkdfzn/2/7OqN14P9fl7bzZt7ebGT7+7j6IydKz7piE+54T4n/C8uCOd3mo9M7x3TXDPM68NvUEsHCMTZpfItAwAAVgsAAFBLAQItAxQACAAIAEoCgl3E2aXyLQMAAFYLAAAYAAAAAAAAAAAAIACAgQAAAABob21lYnJldy12YWxpZGF0aW9uLmpzb25QSwUGAAAAAAEAAQBGAAAAcwMAAAAA",
+        "sha256": "812c2fad8d4c5044111c3d3752d956db2b6e1e8fc1d2ff72137b7065fc06083a"
+      },
+      "repos/releaseway/release-fixture/actions/artifacts/15555509430/zip": {
+        "base64": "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",
+        "sha256": "3f54a3c317a62ef69f1aec3a71ae229c6ab6df51959e7e8494da18eeda9d8945"
+      },
+      "repos/releaseway/release-fixture/actions/artifacts/15555911340/zip": {
+        "base64": "UEsDBBQACAAIAGMDgl0AAAAAAAAAAAAAAAAYAAAAaG9tZWJyZXctdmFsaWRhdGlvbi5qc29u7VpLj+M2DL7PrzByaoE6I8mWLKWnAj300KJA20PRdmFQMj0xxo/Uj3lgsf+98COJHTuZJLPtNoDnEAwkkqIokt8nwR/vLGsBVZklUEZZ6ue4yYqozPLXxcpa5BgjFPgMr/frLEGd47MNphYsFt8caBZrqFWYcIQbMBScaWFQB4JTx1EOFRhCGGqOBAPmBq2+gTjG/Piq3b92GL2UVY4DpW5BDLXyqHEcSQKijMddj3NPOh5nrtCSESKUSzFsdQM0MeStx0kWYGPhZRNHJir7Ehj4mxjKMMuTYrGy/ryzLMtaJGCywoY8EW4jvBt6kcLfj8VRWr0MxdqhTuzOsj40a9XmqxiGm7aLrMoN2tv1h5vvVOrdMy5qTR6gR0joeZIowqSnAi3QVQ5FNAaIATCu4xIaaCAsAElDjwuBhEIoHM07u1H6lJk2LlFQm9VUhtoDx+acBLarlWMrR0ubSQFIUbtcd6qPUdpo7FLkCeIoaGy1AimU0RP6ORqMNuU+nh+b3/ck4KH2NUnY2LgmEfuK1yRjq79G81iHZBuMZkNBVNbmisoYLPZbbc6pKCGOj8yWWAwUu5lP++WyZBNjiYEPjSAjTNiU2YT9RsiKiRX1/tg792a19KQmK+ZI1RyrnCPVM1lB9d+HnQ+XV1Jf7XNXU3dS11ZUoz6qqraK9gLbXdVCUyFe5Ph3hUV91nmVppjvBWNoEmUgGX3hE8zxKSrqlrGy6H6wSn0oS0w25Wi8CaorPM9jQigu+5Mp5gc11fdpZS0qXaVlZTN3Sdx69KifB7Lj7e9MTob2MEo7OcrtKC0xHpdoXqVllODQ/ToD/HVWlL7ZVLWVUXQbiSfMuxgufujyxvKWZEl5X3QNefAMOfqQm/WksSiBB/SzYucvE+Pp3mJ1G6GUOUvCmVjSvmxr5HvIn6O0P55X+tXv53DjhB00gowMResD3Xn73S8/Db3t5nfu/vxrf7ZKITnc6ijohVljAoMca5uHb7Ikabvx5c292KDpGQAWMDBcAmEClBABD40nOYSUGMO4MppSTwl6YGADZeP68iEq15XeIeF9iFC3s+K+dXX5msQHqvu+JlF4VGgaSoXGCZQOlGEY6pAgcAfQoUqFPPSEo7XAMJRSOEZIFiolXcbk3nDv2OmyV3+9Y9/K+E1Y61Qmd714z7j//8N9zmbcv1XcP4jlCeDfoc4M/bcL/eOoH8V+UWO//CvdDuy7qclytL56iEprG30LqAyQAggC31oxFKXVQpfVNAsibeZ+PWkKiscDU4Qy48pQONQ9auokIxnvcURJhpxmkpIQ2ZycZFdSktaLjpNQdYKT/H49IxlWxUxJZkoyU5L2KULNlOT2KMlUzCYZyVEcnjnJ7XESqNHskgcJ2Re97EGiDQBzx0d67F2CLalypjjAj3VsT79KtBuz47HkBY8So3XmR4mZAcwM4DQD4CvuzgzgVhnAOY8Sk1A2w//twf8FTxJnoP/py/8W/s8BfrVk6jrc767+b8H+qXv/G6A/3/u/KOrvPsI40W4++wcfh21lqqUcbSejVnJmGzmnhZzRPs5oHU0SHyTwO5P3XYl7ZdL+Kwm76L6K+W8S7Y3KmKqKT3f/AFBLBwiC9HTJtAQAAA0mAABQSwECLQMUAAgACABjA4JdgvR0ybQEAAANJgAAGAAAAAAAAAAAACAAgIEAAAAAaG9tZWJyZXctdmFsaWRhdGlvbi5qc29uUEsFBgAAAAABAAEARgAAAPoEAAAAAA==",
+        "sha256": "bd7f1513379be2b6c77ff9b4aa3dd7db23dbaab932841c4ce195bfd41045a1f0"
+      },
+      "repos/releaseway/release-fixture/actions/artifacts/15555962509/zip": {
+        "base64": "UEsDBBQACAAIAPwCgl0AAAAAAAAAAAAAAAAYAAAAaG9tZWJyZXctdmFsaWRhdGlvbi5qc29u7VpJj+w0EL7Pr4j6BBLp8Z6kOSFx4ABCAg4IeIocuzIdTZbGSWbR0/vvKEuns/UyPQ8eLWUOrZFdVS6Xq+r7bOXjnWWtZFlkiSyiLPUN7LI8KjLzutpYKwMxyBye5ev9NksgMPBsS1UJ5qtvRpr5VlYqRFDBNAHBSSAUBFpwTKlHsYBQhmHAAYEmTDf6SsYxmOOrtv/aYfRSlAYGSu2CEAaegxWlLtLIUw5nDueOSx1OmAhcgpDwGIaw0dWgYmkaj5NMQ23hZRdHKir6EqD9XSyLMDNJvtpYf95ZlmWtEqmy3JYmEawW7oZeXOEfxuIoLV+GYs1QK3ZnWR/qtSrzZSyHm7bzrDQK7P36w823KtXuCRe1+xg8jrUAFwNGggUhUqEAFWLhMoe42NVMCSaQQIKKUErCNQ1BIOYBlkg1dqP0KVNNXCJdmWVCK0y5sDkDZjPHk3bAHGU7RDCPCh1iwhvVxyitNboUeZJxpGtbjUAqi+gJfAMKol1xiOfH+vc9CTjWviYJaxvXJGJf8ZpkbPS3oB6rkOyDUW9IR0VlLi+Vgvyw1fqc8kLG8ZHZAvKBYjvz6bBcluxiKED7shYkiAgbExuR3xDaELqh7I+Dc2erpSc1WzFHquZY5RypntkKqv4+dD68vZL6ap+7mtqTuraiavVJVTVVdBDY76oSmgvxysDfJeTVWZsyTcEcBGNZJ8pAMvrCJ2jgKcqrlrGx0GGwTH1ZFJDsqmzFg/E6qEw4jkOE8Ljbn0zBjGqq79PGWpVBmRalTdgasWr0qJ8j2en2O5OzoR1HqZPD3I7SAuJpiZoyLaIEhu5XGeBvs7zw1a6srEyiW0s8gWljuPqhzRvLWaM1dvqiW2n0szTgS6O2s8aiRD6An+Wdv0RMp3uLVW0EY4rWiFN3jfuyjZHvpXmO0v64KYNXv5/DtRO2rgUJGopWB9p5+90vPw29bec7d3/+tT9bpjIZb3US9FxtIZGDHGuah6+yJGm68dube74D9X4DO1nUrq8fomJbBh0S3ocgq3aW3zeurl+TeKR66GsCg8eE5DhQSAjEaMBlgDn1uIcAtEau0FISkEQQh6KAIkcGQcApcR3iOfRguHfseN2rv96x72X8OqxVKqO7XrwX3P//4T5CC+7fKu6PYnkC+DvUWaD/dqF/GvWj2C8q7Hf/SvcDh26qMgPWVw9RYe2jb0nsasBSCiS/tWKZF1YDXVbdLJBrE/b1rCmZP45MIUwUc0NBMTtq6iQjme5xQkkwn06PKAly65NzyZWUpPGi5STYO8FJfr+ekQyrYqEkCyVZKAnaYG/D+EJJbo+SzMVslpEcxeGFk9weJ5EVmr3lQcK9/kGiCQBh0yM98i5ByBp7dI4D/FjF9vSrRLMxO55KvuFRYrLO8iixMICFAZxjANRZGMCtMoBLHiVmoWyB/9uD/zc8SVyA/qcv/3v4vwT4vTXxrsP99up/DvZP3fvPgP5y7/+iqN99hHGi3Xz2Dz7GbWWupRxtJ5NWcmEbuaSFXNA+LmgddRKPEvidyfuuxL0yaf+VhF21X8X8N4l2pjLmquLT3T9QSwcI9gKwY5cEAAANJgAAUEsBAi0DFAAIAAgA/AKCXfYCsGOXBAAADSYAABgAAAAAAAAAAAAgAICBAAAAAGhvbWVicmV3LXZhbGlkYXRpb24uanNvblBLBQYAAAAAAQABAEYAAADdBAAAAAA=",
+        "sha256": "68a9cab1f8de803f89b1a162bb340cb5a1b91b9765ce18c7549b77d211a728c3"
+      },
+      "repos/releaseway/release-fixture/actions/artifacts/15556940023/zip": {
+        "base64": "UEsDBBQACAAIANsDgl0AAAAAAAAAAAAAAAAYAAAAaG9tZWJyZXctdmFsaWRhdGlvbi5qc29u7VpLj+M2DL7PrzByaoE6I8m2LKWnAj300KJA20PRdmHQEjUxxo/Uj3lgsf+98COJHTuZJLPtNoDnEAykjxRFkfwowR/vLGsBVZklUEZZGuS4yYqozPLXxcpa5BgjFPgMr/frLMEwx2cbVA0sFt8cSBZrqEUYd7irGXKPhVxhqLlHHUc6lKMBY0IPCWrm6lZeQRxjfnzV7l/bRC9lleNAqFsQTSh9qhxHEE2k8j3X9zxfOL7HXB4KRgiXLkXTympUMeStxUmmsdHwsokjFZV9BOpgE0NpsjwpFivrzzvLsqxFAiorbMgT7jbg3dCL4MF+LI7S6mUIa4c62J1lfWjWqtVXMQw3bRdZlSu0t+sPN9+J1LtnHq8lPY0+Icb3BZGECV/qkKMrHYqoFBAFoFzHJVSHQJgGQY3vcY6EguFO6HV6o/QpU61fIl2rdYiRxnja9rgUtmuotMPQRVuD0Uy7moZGtqKPUdpI7ELkCeJIN7paQApl9IRBjgqjTbn358fm9z0BeCh9TRA2Oq4JxL7gNcHYyq9RPdYu2Tqj2ZCOylpdUSmFxX6rzTkVJcTxkdkSi4FgN/Npv1yWbGIsUQfQABlh3KbMJuw3QlZMrhj9Y2/cm9nSQ01mzJGsOZY5R7JnMoPqvw87Gy7PpL7Y586m7qSuzahGfJRVbRbtAdtd1aApFy9y/LvCoj7rvEpTzPfAGJpAGSCjL3yCOT5FRV0yVhbdD1ZpAGWJyaYcjTdOdbnv+4xz6Yn+ZIr5QU71bVpZiyqs0rKymbskbj161M4D7Hj7O5WTrj300g5HPTtKS4zHKZpXaRklODS/joBgnRVloDZVrWXk3QbxhHnnw8UPXdxY/pIsqdeHriHXz5BjALlaTyqLEnjAICt29jI+nu4tVpcRSpmzJB7jS9rHtkq+h/w5SvvjeRW+Bv0YboywdQNkZAitD3Rn7Xe//DS0tpvfmfvzr/3ZKoXkcKsjpxdqjQkMYqwtHoHKkqStxpcX92KDqqcAmGagPAGEcZCca88oX3hgKFGKeVKFlPqS0wMFGygb05cPUbmuwh0T3huEupwV962py9ckPhDd1zWB3Kc8pEZIVI6WoZaKoQkNQfAcQIdKaTzjcycMORojBHcUF8xIKVzGxF5x79jpspd/vWPfYoLGrXUok7uev2fe/5/xvkNWjjfz/q3y/oEvTxD/jnVm6r9d6h97/Sj385r7xV/pdmBfTVWWo/XVQ1RaW+9bQIVGCsAJfGvFUJRWS11WUyyIsJn79aQqKB4PVBHKlCsMd6h7VNXJjmS8x1FLMuxpJlsSIpqTE+zKlqS1outJqBxiBz3J79d3JMOsmFuSuSWZW5L2KWJuSW6wJZny2WRHcpSH557k9noSqNnskgcJ0Yde9iDROoC54yM99i7BllQ6Uz3Aj7VvT79KtBuz4zHygkeJ0Trzo8TcAcwdwFsdgOPMHcCtdgDnPEpMUtlM/7dH/xc8SZzB/qcv/1v6P4/42ZW8313936L9U/f+N0h/vvd/UdbffYRxotx89g8+DsvKVEk5Wk5GpeTMMnJOCTmjfJxROpogPgjgdwbvuwL3yqD9VwJ20X0V898E2huZMZUVn+7+AVBLBwji5A8TtAQAAA0mAABQSwECLQMUAAgACADbA4Jd4uQPE7QEAAANJgAAGAAAAAAAAAAAACAAgIEAAAAAaG9tZWJyZXctdmFsaWRhdGlvbi5qc29uUEsFBgAAAAABAAEARgAAAPoEAAAAAA==",
+        "sha256": "45b5b03d0247d18026d6e54d78b7ae11a3ce0c9c4dd61384dbbb8300efa7a5e9"
+      },
+      "repos/releaseway/release-fixture/actions/artifacts/15557960013/zip": {
+        "base64": "UEsDBBQACAAIACoGgl0AAAAAAAAAAAAAAAAPAAAAYWNjZXB0YW5jZS5qc29ufZDBbsMgEETv/grEOUkDtknwr1RVtIZFQbXBAhw3ivLvFbFlNWnVG/B2Zpa5FYTQqM7YA20I2+SrAqethoSngIOPNvlwpQ2hATuEiBNc386+xzbgtAWVrHeRvgjjOdtRLkpRaY6i5q1Q2GpRs7KUJRNowJi2xj1qXulZbuxXGsM/qctxuww+q5Tve5uyouZYClVKnoOUNtqAVFIyzfj+wI4VN6LUWu9nfRjdyWrakEocjqxmUh6OK4CUsB/SWs3kw6fp/JRjfnSgcEjgFO6ufTe7RoUOgvVPg8PYdlYtAwkSZnrBYI3FpYMLhmi9y4Dt+I4vS+bPgdMn6CxEjLQht4IQsrazVtKQ9wf4jbaqsw+zGU6r5PH0sXn2i34M6m/b6RXOBgUh9+JefANQSwcIZ01i1ysBAABRAgAAUEsBAi0DFAAIAAgAKgaCXWdNYtcrAQAAUQIAAA8AAAAAAAAAAAAgAKSBAAAAAGFjY2VwdGFuY2UuanNvblBLBQYAAAAAAQABAD0AAABoAQAAAAA=",
+        "sha256": "38c938d67d69b7d13de66976e8052c1c339d256771a87a607769027b2b91e080"
+      }
+    },
+    "candidate": {
+      "repository": "releaseway/homebrew-actions",
+      "sha": "26364d2e652b6cebd651339316efaffb5e0ed24d",
+      "tag": "v0.6.0"
+    },
+    "checker": {
+      "commit": "26364d2e652b6cebd651339316efaffb5e0ed24d",
+      "files": {
+        "evidence-bundle.py": "c16b00086f5e7da42ccbb0be1b0c7618d49d9c05a336adfeee5641c70c4d9bb8",
+        "release-evidence-policies.json": "af7e8487a7e0365ddf81d697e53cbac4efdab374448523706f30516c8055b0a3",
+        "verify-distribution-receipts.py": "2c68c071ed1989b3995749e25af3c15927d8e80933cbcc5c41bc2482b5c8c410",
+        "verify-evidence-bundle.py": "efc108a557868461458442d47f4bd5801d0ffac513aab84fd8336a3727934b41",
+        "verify-homebrew-features.py": "d3744a5a4e0807438590d3ac53d46316b0ba4e6bfe02e07682f33f8935b07679",
+        "verify-homebrew-native.py": "feb595318865c0096df0f9444c9fde27ac413b116008b9585387b67c1ec8f822",
+        "verify-release-evidence.py": "ef9c782e92a4573e30a90d557a21e05e51fd527fc1599955f81d713cb73b397b"
+      },
+      "repository": "releaseway/homebrew-actions"
+    },
+    "collection": {
+      "collected_at": "2026-12-02T00:56:19.898808+00:00",
+      "mode": "pre-publication",
+      "workflow": {
+        "conclusion": null,
+        "head_sha": "26364d2e652b6cebd651339316efaffb5e0ed24d",
+        "path": "releaseway/homebrew-actions/.github/workflows/release.yml@refs/heads/main",
+        "repository": "releaseway/homebrew-actions",
+        "run_attempt": 1,
+        "run_id": 46783047436,
+        "status": "in_progress"
+      }
+    },
+    "policy": {
+      "data": {
+        "acceptance_schemas": {
+          "homebrew-public": 1,
+          "homebrew-revision-platforms": 2
+        },
+        "description": "Exact-candidate push CI, legacy public acceptance and revision/platform acceptance with six provider-bound original native ZIPs and sixteen native receipts.",
+        "native_invocations": 6,
+        "native_receipts": 16,
+        "repositories": [
+          "releaseway/homebrew-actions"
+        ],
+        "required_cases": [
+          "source-install-macos-arm64",
+          "revision-upgrade-macos-arm64",
+          "unsupported-macos-arm64",
+          "source-install-macos-x86_64",
+          "revision-upgrade-macos-x86_64",
+          "unsupported-macos-x86_64",
+          "source-install-linux-arm64",
+          "revision-upgrade-linux-arm64",
+          "unsupported-linux-arm64",
+          "source-install-linux-x86_64",
+          "revision-upgrade-linux-x86_64",
+          "unsupported-linux-x86_64",
+          "revision-decrease-rejected",
+          "source-replacement-rejected",
+          "missing-asset-rejected",
+          "missing-receipt-rejected",
+          "native-arch-mismatch-rejected",
+          "revision-rerun",
+          "prebuilt-linux",
+          "prebuilt-macos",
+          "prebuilt-mixed"
+        ]
+      },
+      "id": "homebrew-platforms-v2",
+      "sha256": "821cdfa304b28761e06f3412a2917cc1e78b7fd46fec930b9a2bfc6afa870b9f"
+    },
+    "requests": {
+      "acceptance_runs": [
+        46781519978,
+        46777266958
+      ],
+      "distribution_run": null
+    },
+    "result": {
+      "acceptance": [
+        {
+          "artifact_id": 15557960013,
+          "run_attempt": 1,
+          "run_id": 46781519978,
+          "scenario": "homebrew-public"
+        },
+        {
+          "artifact_id": 15555509430,
+          "run_attempt": 1,
+          "run_id": 46777266958,
+          "scenario": "homebrew-revision-platforms"
+        }
+      ],
+      "candidate_repository": "releaseway/homebrew-actions",
+      "candidate_sha": "26364d2e652b6cebd651339316efaffb5e0ed24d",
+      "ci_run_id": 46776748866
+    },
+    "schema": 1,
+    "snapshots": {
+      "repos/releaseway/homebrew-actions/actions/runs/46776748866": {
+        "conclusion": "success",
+        "created_at": "2026-12-02T00:11:51Z",
+        "event": "push",
+        "head_branch": "main",
+        "head_sha": "26364d2e652b6cebd651339316efaffb5e0ed24d",
+        "id": 46776748866,
+        "path": ".github/workflows/test.yml",
+        "repository": {
+          "full_name": "releaseway/homebrew-actions"
+        },
+        "run_attempt": 1,
+        "run_started_at": "2026-12-02T00:11:51Z",
+        "status": "completed",
+        "updated_at": "2026-12-02T00:24:11Z",
+        "workflow_id": 361913828
+      },
+      "repos/releaseway/homebrew-actions/actions/runs/46776748866/attempts/1/jobs?per_page=100&page=1": {
+        "jobs": [
+          {
+            "completed_at": "2026-12-02T00:12:21Z",
+            "conclusion": "success",
+            "id": 143104102442,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "inputs",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005997",
+            "started_at": "2026-12-02T00:11:55Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:12:48Z",
+            "conclusion": "success",
+            "id": 143104310553,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "actionlint",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006000",
+            "started_at": "2026-12-02T00:12:25Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:12:38Z",
+            "conclusion": "success",
+            "id": 143104310559,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "docs",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005998",
+            "started_at": "2026-12-02T00:12:25Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:12:37Z",
+            "conclusion": "success",
+            "id": 143104310635,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "evidence",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005999",
+            "started_at": "2026-12-02T00:12:25Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:13:14Z",
+            "conclusion": "success",
+            "id": 143104310668,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "regression (ubuntu-24.04)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006001",
+            "started_at": "2026-12-02T00:12:24Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:23:54Z",
+            "conclusion": "success",
+            "id": 143104310707,
+            "labels": [
+              "macos-15"
+            ],
+            "name": "regression (macos-15)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006043",
+            "started_at": "2026-12-02T00:22:28Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:24:11Z",
+            "conclusion": "success",
+            "id": 143110271753,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "validation",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006047",
+            "started_at": "2026-12-02T00:23:58Z",
+            "status": "completed"
+          }
+        ]
+      },
+      "repos/releaseway/homebrew-actions/actions/workflows/test.yml/runs?head_sha=26364d2e652b6cebd651339316efaffb5e0ed24d&event=push&per_page=100&page=1": {
+        "workflow_runs": [
+          {
+            "conclusion": "success",
+            "created_at": "2026-12-02T00:11:51Z",
+            "event": "push",
+            "head_branch": "main",
+            "head_sha": "26364d2e652b6cebd651339316efaffb5e0ed24d",
+            "id": 46776748866,
+            "path": ".github/workflows/test.yml",
+            "repository": {
+              "full_name": "releaseway/homebrew-actions"
+            },
+            "run_attempt": 1,
+            "run_started_at": "2026-12-02T00:11:51Z",
+            "status": "completed",
+            "updated_at": "2026-12-02T00:24:11Z",
+            "workflow_id": 361913828
+          }
+        ]
+      },
+      "repos/releaseway/release-fixture/actions/runs/46777266958": {
+        "conclusion": "success",
+        "created_at": "2026-12-02T00:15:25Z",
+        "event": "workflow_dispatch",
+        "head_branch": "main",
+        "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+        "id": 46777266958,
+        "path": ".github/workflows/homebrew-features-acceptance.yml",
+        "repository": {
+          "full_name": "releaseway/release-fixture"
+        },
+        "run_attempt": 1,
+        "run_started_at": "2026-12-02T00:15:25Z",
+        "status": "completed",
+        "updated_at": "2026-12-02T00:44:43Z",
+        "workflow_id": 391272512
+      },
+      "repos/releaseway/release-fixture/actions/runs/46777266958/artifacts?per_page=100&page=1": {
+        "artifacts": [
+          {
+            "created_at": "2026-12-02T00:44:21Z",
+            "digest": "sha256:4fb0e13993cf81fbf88e1170b8d4e078b22f95c575cfa2bd2712cbdf2ec8aab9",
+            "expired": false,
+            "expires_at": "2027-01-01T00:44:21Z",
+            "id": 15557411622,
+            "name": "homebrew-feature-negatives-1",
+            "size_in_bytes": 737,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:32:25Z",
+            "digest": "sha256:55c7a8a4f516b920c151ca80d25fb662a383cb64b6579ad47a47a7660c0034e9",
+            "expired": false,
+            "expires_at": "2027-01-01T00:32:24Z",
+            "id": 15557250069,
+            "name": "homebrew-feature-consumer-linux-arm64-1",
+            "size_in_bytes": 685,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:30:55Z",
+            "digest": "sha256:45b5b03d0247d18026d6e54d78b7ae11a3ce0c9c4dd61384dbbb8300efa7a5e9",
+            "expired": false,
+            "expires_at": "2027-01-01T00:30:55Z",
+            "id": 15556940023,
+            "name": "homebrew-validation-30f9ff5d-5698-4f19-bb4e-dafd2d4d1bf9",
+            "size_in_bytes": 1366,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:34:09Z",
+            "digest": "sha256:fc8ba49db0fd006c0bc009beb425a5c424d3f99468340dcb38ae9009eccd2279",
+            "expired": false,
+            "expires_at": "2027-01-01T00:33:06Z",
+            "id": 15556935622,
+            "name": "homebrew-feature-consumer-macos-x86_64-1",
+            "size_in_bytes": 686,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:29:26Z",
+            "digest": "sha256:0e7177c6a55ff23a2865e5d23870acdd9ea1388a891204216d6bfa66f2362ec1",
+            "expired": false,
+            "expires_at": "2027-01-01T00:29:25Z",
+            "id": 15556925072,
+            "name": "homebrew-native-30f9ff5d-5698-4f19-bb4e-dafd2d4d1bf9-linux-arm64",
+            "size_in_bytes": 892,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:28:16Z",
+            "digest": "sha256:a11d1573b53fc7213514849eae203f99225ef3c4a1708d3a71b54699285cda23",
+            "expired": false,
+            "expires_at": "2026-12-03T00:28:15Z",
+            "id": 15556710478,
+            "name": "homebrew-publish-formula-releaseway-source-platform-fixture-30f9ff5d-5698-4f19-bb4e-dafd2d4d1bf9",
+            "size_in_bytes": 882,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:29:34Z",
+            "digest": "sha256:2f9a1e306b8762cc9d9d6b4337661164343d7dee3225ad9116463fac471e3743",
+            "expired": false,
+            "expires_at": "2027-01-01T00:29:34Z",
+            "id": 15556625801,
+            "name": "homebrew-native-30f9ff5d-5698-4f19-bb4e-dafd2d4d1bf9-linux-x86_64",
+            "size_in_bytes": 879,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:32:17Z",
+            "digest": "sha256:409b93cc43229c96aa9560d11155578d3c824634724401f9ae3af9774b53c464",
+            "expired": false,
+            "expires_at": "2027-01-01T00:32:17Z",
+            "id": 15556596399,
+            "name": "homebrew-feature-consumer-linux-x86_64-1",
+            "size_in_bytes": 691,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:30:38Z",
+            "digest": "sha256:e66c8135ab21b5fd2f4a053e0bb4e66f1474e41277800146b3f4576473f6440f",
+            "expired": false,
+            "expires_at": "2027-01-01T00:30:36Z",
+            "id": 15556510564,
+            "name": "homebrew-native-30f9ff5d-5698-4f19-bb4e-dafd2d4d1bf9-macos-x86_64",
+            "size_in_bytes": 950,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:24:52Z",
+            "digest": "sha256:b9f123f42e011be2eeba92dc935f055793f0379b8d2a57d1fcca1d312cd086ef",
+            "expired": false,
+            "expires_at": "2026-12-03T00:24:50Z",
+            "id": 15556196913,
+            "name": "homebrew-publish-formula-releaseway-source-platform-fixture-b18fb7a3-550d-4b93-93b8-286ae1eb45be",
+            "size_in_bytes": 882,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:18:33Z",
+            "digest": "sha256:696967041dbbfe8285cc9630a8cce8aa6ea041af9883309e213c5dacf162519d",
+            "expired": false,
+            "expires_at": "2026-12-03T00:18:31Z",
+            "id": 15556160462,
+            "name": "homebrew-publish-formula-releaseway-source-platform-fixture-46dc1356-54e4-479a-b47c-7264936df125",
+            "size_in_bytes": 769,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:18:04Z",
+            "digest": "sha256:0d23f0297087b9b1c7f692904d92a524b8cb3f79d4f0bde2fe79c3404e0069bf",
+            "expired": false,
+            "expires_at": "2027-01-01T00:18:03Z",
+            "id": 15556040810,
+            "name": "homebrew-native-67684f0c-7b61-4cc8-94ad-24c65ad486b2-linux-x86_64",
+            "size_in_bytes": 818,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:26:19Z",
+            "digest": "sha256:432baeaa0c25b9bf9cb87d0847cf5de8df924459d9550c635316c4762582c51d",
+            "expired": false,
+            "expires_at": "2027-01-01T00:26:17Z",
+            "id": 15556006022,
+            "name": "homebrew-native-b18fb7a3-550d-4b93-93b8-286ae1eb45be-macos-arm64",
+            "size_in_bytes": 894,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:23:58Z",
+            "digest": "sha256:68a9cab1f8de803f89b1a162bb340cb5a1b91b9765ce18c7549b77d211a728c3",
+            "expired": false,
+            "expires_at": "2027-01-01T00:23:56Z",
+            "id": 15555962509,
+            "name": "homebrew-validation-46dc1356-54e4-479a-b47c-7264936df125",
+            "size_in_bytes": 1337,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:27:08Z",
+            "digest": "sha256:bd7f1513379be2b6c77ff9b4aa3dd7db23dbaab932841c4ce195bfd41045a1f0",
+            "expired": false,
+            "expires_at": "2027-01-01T00:27:07Z",
+            "id": 15555911340,
+            "name": "homebrew-validation-b18fb7a3-550d-4b93-93b8-286ae1eb45be",
+            "size_in_bytes": 1366,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:23:36Z",
+            "digest": "sha256:94f06baf9154154523e177eb30f5c56281dbb0bd74b85f8262e7c1f347593fcc",
+            "expired": false,
+            "expires_at": "2027-01-01T00:23:34Z",
+            "id": 15555905883,
+            "name": "homebrew-native-46dc1356-54e4-479a-b47c-7264936df125-macos-arm64",
+            "size_in_bytes": 870,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:25:55Z",
+            "digest": "sha256:602e19eec3391cd8dd88df789d5e3fb14fba989cb248f5cf1fdbd861e439d35f",
+            "expired": false,
+            "expires_at": "2027-01-01T00:25:54Z",
+            "id": 15555796492,
+            "name": "homebrew-native-b18fb7a3-550d-4b93-93b8-286ae1eb45be-linux-x86_64",
+            "size_in_bytes": 880,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:16:57Z",
+            "digest": "sha256:b0224c060194598d81c5b56d68566f79ac94c423ca8ecf338d4f6d5d1a8c47b9",
+            "expired": false,
+            "expires_at": "2026-12-03T00:16:56Z",
+            "id": 15555775422,
+            "name": "homebrew-publish-formula-releaseway-prebuilt-mixed-fixture-318436dc-389d-4a64-aac9-ec3aa70a1d11",
+            "size_in_bytes": 771,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:44:39Z",
+            "digest": "sha256:3f54a3c317a62ef69f1aec3a71ae229c6ab6df51959e7e8494da18eeda9d8945",
+            "expired": false,
+            "expires_at": "2027-01-01T00:44:38Z",
+            "id": 15555509430,
+            "name": "releaseway-acceptance-1",
+            "size_in_bytes": 12464,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:26:54Z",
+            "digest": "sha256:3975c92c1212e5dfc0c9f963233dcfbd3d382792fe05dcffadf8139572faed22",
+            "expired": false,
+            "expires_at": "2027-01-01T00:26:53Z",
+            "id": 15555507174,
+            "name": "homebrew-native-b18fb7a3-550d-4b93-93b8-286ae1eb45be-macos-x86_64",
+            "size_in_bytes": 949,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:19:46Z",
+            "digest": "sha256:884035abfefbb33130a7ce4fa06747a410ff1b24e15cdc1c095ac25ce092be7f",
+            "expired": false,
+            "expires_at": "2027-01-01T00:19:45Z",
+            "id": 15555393534,
+            "name": "homebrew-native-46dc1356-54e4-479a-b47c-7264936df125-linux-arm64",
+            "size_in_bytes": 864,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:19:38Z",
+            "digest": "sha256:807c8486569558659b32e50a76810d01f0b460a5f822a4abf240e2c56560e289",
+            "expired": false,
+            "expires_at": "2027-01-01T00:19:37Z",
+            "id": 15555348769,
+            "name": "homebrew-native-46dc1356-54e4-479a-b47c-7264936df125-linux-x86_64",
+            "size_in_bytes": 856,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:17:11Z",
+            "digest": "sha256:1ff8a5a2c75e6e18717fa04c0690ace49dcc8b4c354af60aafbe98a785a60ba9",
+            "expired": false,
+            "expires_at": "2026-12-03T00:17:09Z",
+            "id": 15555308264,
+            "name": "homebrew-publish-formula-releaseway-prebuilt-linux-fixture-67684f0c-7b61-4cc8-94ad-24c65ad486b2",
+            "size_in_bytes": 665,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:23:03Z",
+            "digest": "sha256:9ba72749179fd9c878699a025f2941f572089b3d168ed11f3254e0dce392db48",
+            "expired": false,
+            "expires_at": "2027-01-01T00:23:01Z",
+            "id": 15555289560,
+            "name": "homebrew-native-46dc1356-54e4-479a-b47c-7264936df125-macos-x86_64",
+            "size_in_bytes": 924,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:18:10Z",
+            "digest": "sha256:71e801923978427fadd91d9401acba30b2b8e96d50506b3e669be2663bf2e39b",
+            "expired": false,
+            "expires_at": "2027-01-01T00:18:09Z",
+            "id": 15555288569,
+            "name": "homebrew-native-318436dc-389d-4a64-aac9-ec3aa70a1d11-linux-x86_64",
+            "size_in_bytes": 838,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:16:34Z",
+            "digest": "sha256:c2a876a5cc516ac3ac2a3a420f16ebfc108b3f7421d70d0a3de7700a92aa59fa",
+            "expired": false,
+            "expires_at": "2027-01-01T00:16:32Z",
+            "id": 15555193464,
+            "name": "homebrew-feature-dataset-1",
+            "size_in_bytes": 1343,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:32:43Z",
+            "digest": "sha256:258d5e87339f239c3c2cb5c645dc6ed82d7eb0e764cda116b28e6e6ef0191530",
+            "expired": false,
+            "expires_at": "2027-01-01T00:32:41Z",
+            "id": 15555104763,
+            "name": "homebrew-feature-consumer-macos-arm64-1",
+            "size_in_bytes": 688,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:16:57Z",
+            "digest": "sha256:bea0bb11902567c970befcc15691ce82b380a6e97cb66efb57b64cc72597eb14",
+            "expired": false,
+            "expires_at": "2026-12-03T00:16:57Z",
+            "id": 15554987680,
+            "name": "homebrew-publish-formula-releaseway-prebuilt-macos-fixture-8268bafa-d3d8-4de6-a73b-542e0d8b20c9",
+            "size_in_bytes": 672,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:28:46Z",
+            "digest": "sha256:e8aa40cd94907281d2f8e1bc101eed1e520576653de1ae94a3a1484d19a1a68f",
+            "expired": false,
+            "expires_at": "2027-01-01T00:28:44Z",
+            "id": 15554844445,
+            "name": "homebrew-native-8268bafa-d3d8-4de6-a73b-542e0d8b20c9-macos-arm64",
+            "size_in_bytes": 827,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:26:20Z",
+            "digest": "sha256:33fcbeef4d30c85f889b41d3568caf26b8a2878a15578fc0b105cc7840e5d7ee",
+            "expired": false,
+            "expires_at": "2027-01-01T00:26:19Z",
+            "id": 15554824185,
+            "name": "homebrew-native-b18fb7a3-550d-4b93-93b8-286ae1eb45be-linux-arm64",
+            "size_in_bytes": 890,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:25:15Z",
+            "digest": "sha256:ce629e15daeab9ab4b91db243c25922cdedb70f5382f3434b19b989e6f4da028",
+            "expired": false,
+            "expires_at": "2027-01-01T00:25:13Z",
+            "id": 15554499278,
+            "name": "homebrew-native-318436dc-389d-4a64-aac9-ec3aa70a1d11-macos-arm64",
+            "size_in_bytes": 850,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:16:48Z",
+            "digest": "sha256:53e79e8e34066bdc8f90d33b4c58af90dfadef86cbd3088ebd749810e026aff7",
+            "expired": false,
+            "expires_at": "2026-12-03T00:16:47Z",
+            "id": 15554418135,
+            "name": "homebrew-check-formula-releaseway-source-platform-fixture",
+            "size_in_bytes": 828,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:18:23Z",
+            "digest": "sha256:812c2fad8d4c5044111c3d3752d956db2b6e1e8fc1d2ff72137b7065fc06083a",
+            "expired": false,
+            "expires_at": "2027-01-01T00:18:22Z",
+            "id": 15554393376,
+            "name": "homebrew-validation-67684f0c-7b61-4cc8-94ad-24c65ad486b2",
+            "size_in_bytes": 975,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:25:27Z",
+            "digest": "sha256:66d6531bb5588ab5d5f1c23a9e0b1219b76ebfba64032d46c0898290ada5d4b3",
+            "expired": false,
+            "expires_at": "2027-01-01T00:25:26Z",
+            "id": 15554354525,
+            "name": "homebrew-validation-318436dc-389d-4a64-aac9-ec3aa70a1d11",
+            "size_in_bytes": 1115,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:29:22Z",
+            "digest": "sha256:0cab9e9aa72066dec3431cfd8be5c39b32fbf8af026b00a8fd743cbb5866d886",
+            "expired": false,
+            "expires_at": "2027-01-01T00:29:21Z",
+            "id": 15554074533,
+            "name": "homebrew-native-30f9ff5d-5698-4f19-bb4e-dafd2d4d1bf9-macos-arm64",
+            "size_in_bytes": 895,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:29:00Z",
+            "digest": "sha256:ffc6e431629569f0d96d7e916face5645929cbc2ebe0dabd457f5c1bb1c72667",
+            "expired": false,
+            "expires_at": "2027-01-01T00:29:00Z",
+            "id": 15553949613,
+            "name": "homebrew-validation-8268bafa-d3d8-4de6-a73b-542e0d8b20c9",
+            "size_in_bytes": 985,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1376771022,
+              "head_sha": "efb971c3380d09c75475578375246b82006941ef",
+              "id": 46777266958,
+              "repository_id": 1376771022
+            }
+          }
+        ]
+      },
+      "repos/releaseway/release-fixture/actions/runs/46777266958/attempts/1/jobs?per_page=100&page=1": {
+        "jobs": [
+          {
+            "completed_at": "2026-12-02T00:16:38Z",
+            "conclusion": "success",
+            "id": 143105935989,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "prepare",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006012",
+            "started_at": "2026-12-02T00:15:30Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:16:47Z",
+            "conclusion": "success",
+            "id": 143106554467,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "prebuilt-macos / preflight",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006016",
+            "started_at": "2026-12-02T00:16:42Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:16:45Z",
+            "conclusion": "success",
+            "id": 143106554617,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "prebuilt-mixed / preflight",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006017",
+            "started_at": "2026-12-02T00:16:41Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:16:51Z",
+            "conclusion": "success",
+            "id": 143106554669,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "check-source / generate",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006019",
+            "started_at": "2026-12-02T00:16:42Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:16:52Z",
+            "conclusion": "success",
+            "id": 143106554693,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "prebuilt-linux / preflight",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006018",
+            "started_at": "2026-12-02T00:16:42Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:17:01Z",
+            "conclusion": "success",
+            "id": 143106608034,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "prebuilt-mixed / generate",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006020",
+            "started_at": "2026-12-02T00:16:48Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:16:59Z",
+            "conclusion": "success",
+            "id": 143106629202,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "prebuilt-macos / generate",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006021",
+            "started_at": "2026-12-02T00:16:50Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:17:43Z",
+            "conclusion": "success",
+            "id": 143106659398,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "check-source / validate (spec, ubuntu-24.04)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006022",
+            "started_at": "2026-12-02T00:16:55Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:17:15Z",
+            "conclusion": "success",
+            "id": 143106672488,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "prebuilt-linux / generate",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006023",
+            "started_at": "2026-12-02T00:16:56Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:28:48Z",
+            "conclusion": "success",
+            "id": 143106732451,
+            "labels": [
+              "macos-latest"
+            ],
+            "name": "prebuilt-macos / validate (macos-arm64, macos-latest)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006068",
+            "started_at": "2026-12-02T00:28:10Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:25:19Z",
+            "conclusion": "success",
+            "id": 143106745042,
+            "labels": [
+              "macos-latest"
+            ],
+            "name": "prebuilt-mixed / validate (macos-arm64, macos-latest)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006045",
+            "started_at": "2026-12-02T00:23:48Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:18:14Z",
+            "conclusion": "success",
+            "id": 143106745089,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "prebuilt-mixed / validate (linux-x86_64, ubuntu-24.04)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006025",
+            "started_at": "2026-12-02T00:17:04Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:18:06Z",
+            "conclusion": "success",
+            "id": 143106867691,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "prebuilt-linux / validate (linux-x86_64, ubuntu-24.04)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006027",
+            "started_at": "2026-12-02T00:17:18Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:17:59Z",
+            "conclusion": "success",
+            "id": 143107103828,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "check-source / homebrew-check",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006029",
+            "started_at": "2026-12-02T00:17:47Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:18:16Z",
+            "conclusion": "success",
+            "id": 143107242579,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "source-r0 / preflight",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006031",
+            "started_at": "2026-12-02T00:18:03Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:18:26Z",
+            "conclusion": "success",
+            "id": 143107304187,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "prebuilt-linux / homebrew-check",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006032",
+            "started_at": "2026-12-02T00:18:10Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:18:36Z",
+            "conclusion": "success",
+            "id": 143107383102,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "source-r0 / generate",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006033",
+            "started_at": "2026-12-02T00:18:19Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:18:46Z",
+            "conclusion": "success",
+            "id": 143107471140,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "prebuilt-linux / publish",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006035",
+            "started_at": "2026-12-02T00:18:32Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:19:42Z",
+            "conclusion": "success",
+            "id": 143107563424,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "source-r0 / validate (linux-x86_64, ubuntu-24.04)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006037",
+            "started_at": "2026-12-02T00:18:40Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:23:41Z",
+            "conclusion": "success",
+            "id": 143107563471,
+            "labels": [
+              "macos-latest"
+            ],
+            "name": "source-r0 / validate (macos-arm64, macos-latest)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006042",
+            "started_at": "2026-12-02T00:22:07Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:19:49Z",
+            "conclusion": "success",
+            "id": 143107563516,
+            "labels": [
+              "ubuntu-24.04-arm"
+            ],
+            "name": "source-r0 / validate (linux-arm64, ubuntu-24.04-arm)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006036",
+            "started_at": "2026-12-02T00:18:41Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:23:07Z",
+            "conclusion": "success",
+            "id": 143107563619,
+            "labels": [
+              "macos-15-intel"
+            ],
+            "name": "source-r0 / validate (macos-x86_64, macos-15-intel)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006038",
+            "started_at": "2026-12-02T00:21:06Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:24:00Z",
+            "conclusion": "success",
+            "id": 143110157623,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "source-r0 / homebrew-check",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006046",
+            "started_at": "2026-12-02T00:23:44Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:24:16Z",
+            "conclusion": "success",
+            "id": 143110319941,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "source-r0 / publish",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006048",
+            "started_at": "2026-12-02T00:24:03Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:24:25Z",
+            "conclusion": "success",
+            "id": 143110461840,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "capture-r0",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006049",
+            "started_at": "2026-12-02T00:24:19Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:24:33Z",
+            "conclusion": "success",
+            "id": 143110534481,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "source-r1 / preflight",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006051",
+            "started_at": "2026-12-02T00:24:28Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:24:56Z",
+            "conclusion": "success",
+            "id": 143110598842,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "source-r1 / generate",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006052",
+            "started_at": "2026-12-02T00:24:37Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:25:57Z",
+            "conclusion": "success",
+            "id": 143110790974,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "source-r1 / validate (linux-x86_64, ubuntu-24.04)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006053",
+            "started_at": "2026-12-02T00:24:59Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:26:23Z",
+            "conclusion": "success",
+            "id": 143110791001,
+            "labels": [
+              "ubuntu-24.04-arm"
+            ],
+            "name": "source-r1 / validate (linux-arm64, ubuntu-24.04-arm)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006054",
+            "started_at": "2026-12-02T00:25:01Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:26:22Z",
+            "conclusion": "success",
+            "id": 143110791009,
+            "labels": [
+              "macos-latest"
+            ],
+            "name": "source-r1 / validate (macos-arm64, macos-latest)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006055",
+            "started_at": "2026-12-02T00:25:22Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:26:59Z",
+            "conclusion": "success",
+            "id": 143110791069,
+            "labels": [
+              "macos-15-intel"
+            ],
+            "name": "source-r1 / validate (macos-x86_64, macos-15-intel)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006057",
+            "started_at": "2026-12-02T00:25:26Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:25:29Z",
+            "conclusion": "success",
+            "id": 143110987843,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "prebuilt-mixed / homebrew-check",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006056",
+            "started_at": "2026-12-02T00:25:22Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:25:39Z",
+            "conclusion": "success",
+            "id": 143111070971,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "prebuilt-mixed / publish",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006058",
+            "started_at": "2026-12-02T00:25:31Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:27:11Z",
+            "conclusion": "success",
+            "id": 143111815963,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "source-r1 / homebrew-check",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006060",
+            "started_at": "2026-12-02T00:27:02Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:27:34Z",
+            "conclusion": "success",
+            "id": 143111914588,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "source-r1 / publish",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006062",
+            "started_at": "2026-12-02T00:27:14Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:27:51Z",
+            "conclusion": "success",
+            "id": 143112106680,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "capture-r1",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006064",
+            "started_at": "2026-12-02T00:27:38Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:28:07Z",
+            "conclusion": "success",
+            "id": 143112250650,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "source-rerun / preflight",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006065",
+            "started_at": "2026-12-02T00:27:55Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:28:19Z",
+            "conclusion": "success",
+            "id": 143112377705,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "source-rerun / generate",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006067",
+            "started_at": "2026-12-02T00:28:09Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:29:37Z",
+            "conclusion": "success",
+            "id": 143112480056,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "source-rerun / validate (linux-x86_64, ubuntu-24.04)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006069",
+            "started_at": "2026-12-02T00:28:22Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:30:43Z",
+            "conclusion": "success",
+            "id": 143112480061,
+            "labels": [
+              "macos-15-intel"
+            ],
+            "name": "source-rerun / validate (macos-x86_64, macos-15-intel)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006070",
+            "started_at": "2026-12-02T00:28:23Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:29:30Z",
+            "conclusion": "success",
+            "id": 143112480079,
+            "labels": [
+              "ubuntu-24.04-arm"
+            ],
+            "name": "source-rerun / validate (linux-arm64, ubuntu-24.04-arm)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006072",
+            "started_at": "2026-12-02T00:28:25Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:29:26Z",
+            "conclusion": "success",
+            "id": 143112480126,
+            "labels": [
+              "macos-latest"
+            ],
+            "name": "source-rerun / validate (macos-arm64, macos-latest)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006071",
+            "started_at": "2026-12-02T00:28:22Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:29:02Z",
+            "conclusion": "success",
+            "id": 143112717484,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "prebuilt-macos / homebrew-check",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006073",
+            "started_at": "2026-12-02T00:28:51Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:29:18Z",
+            "conclusion": "success",
+            "id": 143112827559,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "prebuilt-macos / publish",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006074",
+            "started_at": "2026-12-02T00:29:05Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:30:57Z",
+            "conclusion": "success",
+            "id": 143113662016,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "source-rerun / homebrew-check",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006076",
+            "started_at": "2026-12-02T00:30:46Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:31:08Z",
+            "conclusion": "success",
+            "id": 143113777048,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "source-rerun / publish",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006077",
+            "started_at": "2026-12-02T00:31:00Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:31:23Z",
+            "conclusion": "success",
+            "id": 143113868338,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "snapshot",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006078",
+            "started_at": "2026-12-02T00:31:11Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:44:23Z",
+            "conclusion": "success",
+            "id": 143113987583,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "negative-cases",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006085",
+            "started_at": "2026-12-02T00:31:26Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:32:19Z",
+            "conclusion": "success",
+            "id": 143113987621,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "consumers (linux-x86_64, ubuntu-24.04)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006086",
+            "started_at": "2026-12-02T00:31:26Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:34:12Z",
+            "conclusion": "success",
+            "id": 143113987635,
+            "labels": [
+              "macos-15-intel"
+            ],
+            "name": "consumers (macos-x86_64, macos-15-intel)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006084",
+            "started_at": "2026-12-02T00:31:28Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:32:27Z",
+            "conclusion": "success",
+            "id": 143113987644,
+            "labels": [
+              "ubuntu-24.04-arm"
+            ],
+            "name": "consumers (linux-arm64, ubuntu-24.04-arm)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006087",
+            "started_at": "2026-12-02T00:31:28Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:32:47Z",
+            "conclusion": "success",
+            "id": 143113987730,
+            "labels": [
+              "macos-latest"
+            ],
+            "name": "consumers (macos-arm64, macos-latest)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006083",
+            "started_at": "2026-12-02T00:31:27Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:44:42Z",
+            "conclusion": "success",
+            "id": 143120334770,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "acceptance",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006136",
+            "started_at": "2026-12-02T00:44:27Z",
+            "status": "completed"
+          }
+        ]
+      },
+      "repos/releaseway/release-fixture/actions/runs/46781519978": {
+        "conclusion": "success",
+        "created_at": "2026-12-02T00:45:03Z",
+        "event": "workflow_dispatch",
+        "head_branch": "v1.2.20",
+        "head_sha": "52e36c3929316cdfdfa9c991d12071842f63ddd0",
+        "id": 46781519978,
+        "path": ".github/workflows/homebrew-acceptance.yml",
+        "repository": {
+          "full_name": "releaseway/release-fixture"
+        },
+        "run_attempt": 1,
+        "run_started_at": "2026-12-02T00:45:03Z",
+        "status": "completed",
+        "updated_at": "2026-12-02T00:49:24Z",
+        "workflow_id": 361915899
+      },
+      "repos/releaseway/release-fixture/actions/runs/46781519978/artifacts?per_page=100&page=1": {
+        "artifacts": [
+          {
+            "created_at": "2026-12-02T00:49:22Z",
+            "digest": "sha256:38c938d67d69b7d13de66976e8052c1c339d256771a87a607769027b2b91e080",
+            "expired": false,
+            "expires_at": "2027-01-01T00:49:21Z",
+            "id": 15557960013,
+            "name": "releaseway-acceptance-1",
+            "size_in_bytes": 443,
+            "workflow_run": {
+              "head_branch": "v1.2.20",
+              "head_repository_id": 1376771022,
+              "head_sha": "52e36c3929316cdfdfa9c991d12071842f63ddd0",
+              "id": 46781519978,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:48:30Z",
+            "digest": "sha256:f5dccce81f0bb6d73ada140d0a5c1fecbddb4019c144e3034028715e8990e60f",
+            "expired": false,
+            "expires_at": "2027-01-01T00:48:29Z",
+            "id": 15557737945,
+            "name": "homebrew-native-81e6a3f2-2ca8-407b-93be-c62d9d4ea182-macos-arm64",
+            "size_in_bytes": 818,
+            "workflow_run": {
+              "head_branch": "v1.2.20",
+              "head_repository_id": 1376771022,
+              "head_sha": "52e36c3929316cdfdfa9c991d12071842f63ddd0",
+              "id": 46781519978,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:45:33Z",
+            "digest": "sha256:987b05ee43cba2deb8a4b6baf8e7ccfa9a9cdf1f9d723ac89c34d95e23d37b82",
+            "expired": false,
+            "expires_at": "2026-12-03T00:45:32Z",
+            "id": 15557596524,
+            "name": "homebrew-check-formula-release-source-fixture",
+            "size_in_bytes": 693,
+            "workflow_run": {
+              "head_branch": "v1.2.20",
+              "head_repository_id": 1376771022,
+              "head_sha": "52e36c3929316cdfdfa9c991d12071842f63ddd0",
+              "id": 46781519978,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:46:39Z",
+            "digest": "sha256:23d56fe6b505af555db157225060568e7c77bedd424780aa1971c9160c25ea5f",
+            "expired": false,
+            "expires_at": "2027-01-01T00:46:39Z",
+            "id": 15557362008,
+            "name": "homebrew-native-3d7ad32a-0694-40d8-a357-af7a77774f5a-linux-x86_64",
+            "size_in_bytes": 840,
+            "workflow_run": {
+              "head_branch": "v1.2.20",
+              "head_repository_id": 1376771022,
+              "head_sha": "52e36c3929316cdfdfa9c991d12071842f63ddd0",
+              "id": 46781519978,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:47:46Z",
+            "digest": "sha256:208be5de2e4747cb9213440a18e5ebc62f87d951ad9629a0328cdba034338fef",
+            "expired": false,
+            "expires_at": "2027-01-01T00:47:44Z",
+            "id": 15557107635,
+            "name": "homebrew-validation-3d7ad32a-0694-40d8-a357-af7a77774f5a",
+            "size_in_bytes": 1313,
+            "workflow_run": {
+              "head_branch": "v1.2.20",
+              "head_repository_id": 1376771022,
+              "head_sha": "52e36c3929316cdfdfa9c991d12071842f63ddd0",
+              "id": 46781519978,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:48:49Z",
+            "digest": "sha256:d628b1148d09fa176d45a8fcb1075bd15a4c4a766c098454ce4e8b215b17a432",
+            "expired": false,
+            "expires_at": "2027-01-01T00:48:48Z",
+            "id": 15557012622,
+            "name": "homebrew-validation-81e6a3f2-2ca8-407b-93be-c62d9d4ea182",
+            "size_in_bytes": 972,
+            "workflow_run": {
+              "head_branch": "v1.2.20",
+              "head_repository_id": 1376771022,
+              "head_sha": "52e36c3929316cdfdfa9c991d12071842f63ddd0",
+              "id": 46781519978,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:45:44Z",
+            "digest": "sha256:31378a44390248800eefbff3c557d461a54ed3dc7b09ae9e3fe70c39548be392",
+            "expired": false,
+            "expires_at": "2026-12-03T00:45:43Z",
+            "id": 15556687688,
+            "name": "homebrew-publish-formula-release-fixture-3d7ad32a-0694-40d8-a357-af7a77774f5a",
+            "size_in_bytes": 934,
+            "workflow_run": {
+              "head_branch": "v1.2.20",
+              "head_repository_id": 1376771022,
+              "head_sha": "52e36c3929316cdfdfa9c991d12071842f63ddd0",
+              "id": 46781519978,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:46:28Z",
+            "digest": "sha256:8db4f2f0cf17f8a028f8bc8934a4d15d2888920ddcbac5e0f028d7a31ef5f90d",
+            "expired": false,
+            "expires_at": "2027-01-01T00:46:27Z",
+            "id": 15556374700,
+            "name": "homebrew-native-3d7ad32a-0694-40d8-a357-af7a77774f5a-macos-arm64",
+            "size_in_bytes": 854,
+            "workflow_run": {
+              "head_branch": "v1.2.20",
+              "head_repository_id": 1376771022,
+              "head_sha": "52e36c3929316cdfdfa9c991d12071842f63ddd0",
+              "id": 46781519978,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:46:50Z",
+            "digest": "sha256:d07e431089662e4a8a8d9f141a610fc8658eef73380030cd56b0a596738a06bf",
+            "expired": false,
+            "expires_at": "2027-01-01T00:46:49Z",
+            "id": 15556353328,
+            "name": "homebrew-native-3d7ad32a-0694-40d8-a357-af7a77774f5a-linux-arm64",
+            "size_in_bytes": 851,
+            "workflow_run": {
+              "head_branch": "v1.2.20",
+              "head_repository_id": 1376771022,
+              "head_sha": "52e36c3929316cdfdfa9c991d12071842f63ddd0",
+              "id": 46781519978,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:47:09Z",
+            "digest": "sha256:8e2e23d964a97ee796741aedb159529cc995ab39b89305eac03e00b3604d5cd5",
+            "expired": false,
+            "expires_at": "2026-12-03T00:47:09Z",
+            "id": 15555948807,
+            "name": "homebrew-publish-formula-release-source-fixture-81e6a3f2-2ca8-407b-93be-c62d9d4ea182",
+            "size_in_bytes": 740,
+            "workflow_run": {
+              "head_branch": "v1.2.20",
+              "head_repository_id": 1376771022,
+              "head_sha": "52e36c3929316cdfdfa9c991d12071842f63ddd0",
+              "id": 46781519978,
+              "repository_id": 1376771022
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:47:25Z",
+            "digest": "sha256:35cebfea6a85aba28aece1a5d71d1a9b17732fd62d8fd28a761adfd31014cb77",
+            "expired": false,
+            "expires_at": "2027-01-01T00:47:24Z",
+            "id": 15555724228,
+            "name": "homebrew-native-3d7ad32a-0694-40d8-a357-af7a77774f5a-macos-x86_64",
+            "size_in_bytes": 909,
+            "workflow_run": {
+              "head_branch": "v1.2.20",
+              "head_repository_id": 1376771022,
+              "head_sha": "52e36c3929316cdfdfa9c991d12071842f63ddd0",
+              "id": 46781519978,
+              "repository_id": 1376771022
+            }
+          }
+        ]
+      },
+      "repos/releaseway/release-fixture/actions/runs/46781519978/attempts/1/jobs?per_page=100&page=1": {
+        "jobs": [
+          {
+            "completed_at": "2026-12-02T00:45:21Z",
+            "conclusion": "success",
+            "id": 143120668302,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "resolve",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006138",
+            "started_at": "2026-12-02T00:45:08Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:45:37Z",
+            "conclusion": "success",
+            "id": 143120806109,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "check-source / generate",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006140",
+            "started_at": "2026-12-02T00:45:25Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:45:35Z",
+            "conclusion": "success",
+            "id": 143120806159,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "publish-release / preflight",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006139",
+            "started_at": "2026-12-02T00:45:24Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:45:46Z",
+            "conclusion": "success",
+            "id": 143120917422,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "publish-release / generate",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006141",
+            "started_at": "2026-12-02T00:45:37Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:46:38Z",
+            "conclusion": "success",
+            "id": 143120940858,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "check-source / validate (spec, ubuntu-24.04)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006142",
+            "started_at": "2026-12-02T00:45:40Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:47:29Z",
+            "conclusion": "success",
+            "id": 143121009087,
+            "labels": [
+              "macos-15-intel"
+            ],
+            "name": "publish-release / validate (macos-x86_64, macos-15-intel)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006143",
+            "started_at": "2026-12-02T00:45:51Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:46:41Z",
+            "conclusion": "success",
+            "id": 143121009109,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "publish-release / validate (linux-x86_64, ubuntu-24.04)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006144",
+            "started_at": "2026-12-02T00:45:49Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:46:31Z",
+            "conclusion": "success",
+            "id": 143121009159,
+            "labels": [
+              "macos-latest"
+            ],
+            "name": "publish-release / validate (macos-arm64, macos-latest)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006146",
+            "started_at": "2026-12-02T00:45:48Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:46:51Z",
+            "conclusion": "success",
+            "id": 143121009169,
+            "labels": [
+              "ubuntu-24.04-arm"
+            ],
+            "name": "publish-release / validate (linux-arm64, ubuntu-24.04-arm)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006145",
+            "started_at": "2026-12-02T00:45:51Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:46:44Z",
+            "conclusion": "success",
+            "id": 143121426489,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "check-source / homebrew-check",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006147",
+            "started_at": "2026-12-02T00:46:41Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:46:59Z",
+            "conclusion": "success",
+            "id": 143121481423,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "publish-source / preflight",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006148",
+            "started_at": "2026-12-02T00:46:48Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:47:12Z",
+            "conclusion": "success",
+            "id": 143121601786,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "publish-source / generate",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006149",
+            "started_at": "2026-12-02T00:47:02Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:48:34Z",
+            "conclusion": "success",
+            "id": 143121704156,
+            "labels": [
+              "macos-latest"
+            ],
+            "name": "publish-source / validate (macos-arm64, macos-latest)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006150",
+            "started_at": "2026-12-02T00:47:16Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:47:48Z",
+            "conclusion": "success",
+            "id": 143121844900,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "publish-release / homebrew-check",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006151",
+            "started_at": "2026-12-02T00:47:33Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:48:04Z",
+            "conclusion": "success",
+            "id": 143121998782,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "publish-release / publish",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006152",
+            "started_at": "2026-12-02T00:47:52Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:48:52Z",
+            "conclusion": "success",
+            "id": 143122355207,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "publish-source / homebrew-check",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006154",
+            "started_at": "2026-12-02T00:48:37Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:49:09Z",
+            "conclusion": "success",
+            "id": 143122501312,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "publish-source / publish",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006155",
+            "started_at": "2026-12-02T00:48:55Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:49:23Z",
+            "conclusion": "success",
+            "id": 143122634229,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "verify",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006156",
+            "started_at": "2026-12-02T00:49:12Z",
+            "status": "completed"
+          }
+        ]
+      }
+    }
+  },
+  "inputs": {
+    "commit": "26364d2e652b6cebd651339316efaffb5e0ed24d",
+    "object": "dHJlZSA5MzMxOTA3OTBlMDZkNWIyZWQyYzdlYWNkNzEyYjc4MTc1ZWIzMjc2CnBhcmVudCBhZDk2MWYwMTI5ODAwZWExNDY3YzViNDA3MThlNGU5MmE3MzgzMWEyCmF1dGhvciBqaW55b25ncCA8ZGV2LmppbnlvbmdwQGdtYWlsLmNvbT4gMTc5NjE3MDMwNCArMDkwMApjb21taXR0ZXIgamlueW9uZ3AgPGRldi5qaW55b25ncEBnbWFpbC5jb20+IDE3OTYxNzAzMDQgKzA5MDAKZ3Bnc2lnIC0tLS0tQkVHSU4gUEdQIFNJR05BVFVSRS0tLS0tCiAKIGlKRUVBQllLQURrV0lRVE1KOWZNMDRwZlFYMzUrMHdzTmFMZjNDWGE5d1VDYXc5aVFCc1VnQUFBQUFBRUFBNXQKIFlXNTFNaXd5TGpVck1TNHhNaXd3TERJQUNna1FMRFdpMzl3bDJ2ZHNSZ0QvVDFFOHRhU3VBanRyTXdPeXJUZHUKIFhQN05wSExQMGJhRDVsMm5maE5DNnlBQS9qY1kySkJCeVcvOEFhUVFmVVphTTh3ME1NWEp1SmlOb0hlby80YXEKIDVta0sKID1IZkdXCiAtLS0tLUVORCBQR1AgU0lHTkFUVVJFLS0tLS0KCmZpeChjaSk6IHF1b3RlIHRoZSBIb21lYnJldyBydW5uZXIgc3VtbWFyeSBzYWZlbHkKCktlZXAgTWFya2Rvd24gYmFja3RpY2tzIGFuZCBSdWJ5IGludGVycG9sYXRpb24gaW5zaWRlIGEgcXVvdGVkIGhlcmVkb2MuCg==",
+    "trees": {
+      "0906897d650fcea5aac441b850623ad22b1dce4f": "MTAwNjQ0IGFnZ3JlZ2F0ZS1mb3JtdWxhLXZhbGlkYXRpb24ucHkA4cyGLiCbuyTdMNOKhOveSk6q7bgxMDA2NDQgY2hlY2stdGFwLnNoAJbpLPB72keij4hXnb+O08QJG4z6MTAwNjQ0IGNvbW1pdC1mb3JtdWxhLnNoAF2CrMV1HLjYMa9ojiVyPq017NDRMTAwNjQ0IGRlbGV0ZS1mb3JtdWxhLnNoAMS2d7gFuLpd8yEvA+Jrf8NmHaa6MTAwNjQ0IHB1c2gtZm9ybXVsYS5zaACijqn18P46R3M9l6FS4v4+Cn29SDEwMDY0NCBwdXNoLXRhcC1tYWludGVuYW5jZS5zaADGcXxzc1lxlvEb2k+NsbfUui8DNTEwMDY0NCByZWNvcmQtZm9ybXVsYS12YWxpZGF0aW9uLnJiAA6zs/L0vEJFIwR107sszY6GfXHrMTAwNjQ0IHJlcXVpcmUtZm9ybXVsYS12YWxpZGF0aW9uLnNoABQYUKLgGUxDTntH3YJA4P+8MKxfMTAwNjQ0IHNlbGVjdC10YXAtY3JlZGVudGlhbC5zaAAuVoXFT9zV6AQUUwAt/U9I5CeUqzEwMDY0NCB2YWxpZGF0ZS1mb3JtdWxhLXVwZGF0ZS5yYgBi8xKxNOv941CF64ILzyGFfc2DpDEwMDY0NCB2YWxpZGF0ZS1mb3JtdWxhLnNoAPCuUbI6Lkmv/tF8hM44tGx+9l5mMTAwNjQ0IHZhbGlkYXRlLXB1Ymxpc2gtaW5wdXRzLnNoAP87K5hfhfJ2C3uWUJk0IGJn0KCIMTAwNjQ0IHZlcmlmeS1mb3JtdWxhLWJ5dGVzLnJiAGdcf0/Qn7K931g0NB1cCtYngbkQ",
+      "12e04c74ae13b98934482c351c97848e160d5b1f": "MTAwNjQ0IGFyY2hpdmUtcmVsZWFzZS1ldmlkZW5jZS55bWwAVBtBeyhv/ZVYO0PXb6fWkZ8VaYAxMDA2NDQgY2hlY2sueW1sABY1vp9IbuUV3xdHLHraJ/AUap4WMTAwNjQ0IHB1Ymxpc2gueW1sAC05l7mZVNaUVFzPwPGRBNKhZh4EMTAwNjQ0IHJlbGVhc2UueW1sAPCMdadq2F0/1NzzJbaah7NYBDAaMTAwNjQ0IHRhZy55bWwAHq3huuBpFdWUW0lvhNbHyZosD38xMDA2NDQgdGFwLWNoZWNrLnltbAClfyYvX1sJpjyNAVze81WwzgcZcDEwMDY0NCB0YXAtZGVsZXRlLnltbADXZTMLc8v6JrQpkWPDa5S1WWNsETEwMDY0NCB0ZXN0LnltbABOO/PN07jZxxnUB/rvtcanUIYg5Q==",
+      "196ac77be99927e78fe58c04995935e5778b6f1b": "MTAwNjQ0IHBhY2thZ2luZy1wbGF0Zm9ybXMubWQASiAVFtyQEmdMojKBKCcJojZefK8=",
+      "4d3ea3b8e4324eaded4516c7c650e92746c14b65": "MTAwNjQ0IGFjdGlvbi55bWwAde6CJ/5ltZ84VH6buRrkyLsfag8xMDA2NDQgZ2VuZXJhdGUuc2gAh816QBXXQyzEsrMt+bh2FeSMHPwxMDA2NDQgcGxhdGZvcm1zLnJiAF995UWCVcXGcSR6k1TOluxxb1bVMTAwNjQ0IHJlbmRlci5yYgDtCCG2Q7aNchHfcBC4QiVh7r26Qg==",
+      "73ea6d57bdb41161f5edc433df64383007c88bcd": "NDAwMDAgZm9ybXVsYQBNPqO45DJOre1FFsfGUOknRsFLZTQwMDAwIHNjcmlwdHMACQaJfWUPzqWqxEG4UGI60isdzk8=",
+      "7d500cb925067e18e9d21fa19e2b4175d9d7fbb2": "MTAwNjQ0IGFyY2hpdmUtcmVsZWFzZS1ub3Rlcy5tZACY1Bw7df/C+WESIs/l19MX1rokQDEwMDY0NCBjaGVjay1kb2NzLnB5AKUhd+eIXVAp5JWCWgMiGZY9HseVMTAwNjQ0IGNpLWNvbnRyYWN0LnB5ABEuD0ToydJEntjSFWDJlB7IXC46MTAwNjQ0IGNpLWdhdGUucHkA9J1klMPMuzxsT3iSZTUFWBo6M1kxMDA2NDQgY2ktbW9kZS5weQD07UBHJCED9saInkko5B+kDERedzEwMDY0NCBldmlkZW5jZS1idW5kbGUucHkAvds8kJfuWB6HMs5RyOq1peYNXlMxMDA2NDQgcHJlcGFyZS1hcmNoaXZlLWV2aWRlbmNlLnB5AINOrt0s0UHUDvIV/NvyruPYJ8zYMTAwNjQ0IHByZXBhcmUtcmVsZWFzZS1ldmlkZW5jZS5weQDbpvmEtEVf92DVL3tisvXmXuPZgDEwMDY0NCByZWxlYXNlLWFwcHJvdmFsLXJldm9jYXRpb25zLmpzb24AkZAYopy6uAfUVKKQvovsLwpv06QxMDA2NDQgcmVsZWFzZS1ldmlkZW5jZS1wb2xpY2llcy5qc29uAISSl0+ff5Vll260HJ3EgluIrLkZMTAwNjQ0IHJlbGVhc2UtaW5wdXRzLnB5AKviwZwHd0L0mwkHRGXYd7HCySMvMTAwNjQ0IHJlbGVhc2UtcmV1c2UucHkAv/TF2EmNqvLL4CCQFyLeZJOT+msxMDA2NDQgc2V0dXAtZGVwbG95LWtleS5zaAAwnGw0OpfpRReND9hq/rqwN1WOCDEwMDY0NCB2ZXJpZnktYXJjaGl2ZWQtcmVsZWFzZS5weQAOI7aYzgQOgwK/VM8S82YK7fpCIjEwMDY0NCB2ZXJpZnktZGlzdHJpYnV0aW9uLXJlY2VpcHRzLnB5AHVxaf3K8ZNwSCAoW/c7UTxcaWamMTAwNjQ0IHZlcmlmeS1ldmlkZW5jZS1idW5kbGUucHkAUfiKbdEIM2PznDXMiDJ4l0ZpWCIxMDA2NDQgdmVyaWZ5LWhvbWVicmV3LWZlYXR1cmVzLnB5AGLWFDZpAoAte7W3zCDXfu8tZjGVMTAwNjQ0IHZlcmlmeS1ob21lYnJldy1uYXRpdmUucHkA4cyGLiCbuyTdMNOKhOveSk6q7bgxMDA2NDQgdmVyaWZ5LXJlbGVhc2UtZXZpZGVuY2UucHkA6Ti0L0WVPPnCwkkNToTDeLLrweMxMDA2NDQgdmVyaWZ5LXJlbGVhc2Utc2V0LXJlY2VpcHRzLnB5ACQGhirlw+BYNmmTpZbsIAGiR7mFMTAwNjQ0IHZlcmlmeS10YWctY2kucHkANlJc2bA/W9ImBEZjVakXZrOFGkw=",
+      "933190790e06d5b2ed2c7eacd712b78175eb3276": "NDAwMDAgLmdpdGh1YgDDiUn6Ma/RXtJVvFhDCikky7IjnzEwMDY0NCAuZ2l0aWdub3JlAHpguF4Uj4CWalUOWranYqkHxpymMTAwNjQ0IENPTlRSSUJVVElORy5tZAAv/Svmo89d5ybeCXrQcfm6+SeKFTEwMDY0NCBMSUNFTlNFAPKfUNgI20PFkptWIXWuGuMkYJvMMTAwNjQ0IFJFQURNRS5tZADwozve6XGMWavH9OIjYh5K0ASmgjEwMDY0NCBkZXZ0b29scy50b21sAOIYCuRUdEscV2z6Q9+uio0xZQu2NDAwMDAgZG9jcwAZasd76Zkn54/ljASZWTXld4tvGzQwMDAwIGludGVybmFsAHPqbVe9tBFh9e3EM99kODAHyIvNNDAwMDAgc2NyaXB0cwB9UAy5JQZ+GOnSH6GeK0F12df7sjQwMDAwIHRlc3QArrUz5xyNSPm8rNlHu69e63z0Zds=",
+      "aeb533e71c8d48f9bcacd947bbaf5eeb7cf465db": "MTAwNjQ0IGNpLWNvbnRyYWN0LnB5AGiNz6HRvyle21K26rom7KuVYqLPMTAwNjQ0IGV2aWRlbmNlLWJ1bmRsZS5weQDFamRQ1GAYMjmqvAADVFeVyBaR0DEwMDY0NCBmb3JtdWxhLWdlbmVyYXRvci5weQA+XGdFm20THH8LCyPmZuD2LZ86tzEwMDY0NCBmb3JtdWxhLXZhbGlkYXRpb24ucHkAUUNEU3tFHt8FFyUK5/u+oPzqFZExMDA2NDQgaG9tZWJyZXctZmVhdHVyZS1ldmlkZW5jZS5weQCzxaIvBDqSoc/i3dMltbq8s8qCITEwMDY0NCBwbGF0Zm9ybS1jb250cmFjdHMucHkAvLEzccdzOIiZNHTNOG+26f/7gYkxMDA2NDQgcGxhdGZvcm0taG9tZWJyZXcucmIA3z0DLjifpJoRqoXJOv5TSneG3CMxMDA2NDQgcHVibGlzaC1zY3JpcHRzLnB5AP5LcE/rjCO6N9TstIfPXUWeDPdnMTAwNjQ0IHJlbGVhc2UtZXZpZGVuY2UucHkA5CFpoMgf8blTjsxxW2BOMUImW9cxMDA2NDQgcmVsZWFzZS1pbnB1dHMucHkA6IQD7wy+OIfRKYeYHlr3mhGOtWgxMDA2NDQgcmVsZWFzZS1wcmVwYXJhdGlvbi5weQC4c2jWtcZroUPGsxrvuw2/OOzJADEwMDY0NCByZWxlYXNlLXJldXNlLnB5ACHGCj+nd5+ce1XVFh3CnOq0/xN9MTAwNjQ0IHJlbGVhc2Utc2V0LWV2aWRlbmNlLnB5AFmI9o1ZJe/5FfTYi0emFm3+zeHDMTAwNjQ0IHNldHVwLWRlcGxveS1rZXkucHkA4upjeLsGZ3pNoGx54jMdCaUI9cYxMDA2NDQgdGFwLW1haW50ZW5hbmNlLnB5ACdFrkYL5yEb/nHhZee7lFhkFnoXMTAwNjQ0IHZhbGlkYXRpb24tZXZpZGVuY2UucHkAVTRDIQ5I1mq3pTaYjPCVHRvBDi4xMDA2NDQgd29ya2Zsb3ctY29udHJhY3RzLnB5AHxHlJKYAELambPpiiI+mxcyp87L",
+      "c38949fa31afd15ed255bc58430a2924cbb2239f": "MTAwNjQ0IGFjdGlvbmxpbnQueWFtbAB5uPc12m1KZmb2gHTBKsFI/rWR6zEwMDY0NCBkZXBlbmRhYm90LnltbADHXodaALP27h47LNdq/uCrBv97NDQwMDAwIHdvcmtmbG93cwAS4Ex0rhO5iTRILDUcl4SOFg1bHw=="
+    }
+  },
+  "policy": {
+    "data": {
+      "ci_contract": "release-ci-v1",
+      "description": "Versioned full or documentation-equivalent approval with original receipts, Git object proof and role-bound current CI; no time-based expiry.",
+      "input_policy": "releaseway-inputs-v1",
+      "repositories": [
+        "releaseway/actions",
+        "releaseway/npm-actions",
+        "releaseway/homebrew-actions"
+      ]
+    },
+    "id": "release-reuse-v1",
+    "sha256": "c56dad159b3ae3798c097815bf627395c5758701bc2fb2cf426fd573ddf2f11c"
+  },
+  "schema": 2,
+  "verification": "full"
+}

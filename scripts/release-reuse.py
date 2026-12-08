@@ -10,12 +10,14 @@ ROOT = Path(__file__).resolve().parent
 B = runpy.run_path(str(ROOT / 'evidence-bundle.py'))
 I = runpy.run_path(str(ROOT / 'release-inputs.py'))
 C = runpy.run_path(str(ROOT / 'ci-contract.py'))
-POLICY = 'release-reuse-v1'
+POLICY = 'release-reuse-v2'
+# Archived approvals are verified against the reuse policy they recorded; each policy pins one CI contract.
+POLICIES = ('release-reuse-v1', POLICY)
 
 
-def policy():
-    data = B['policy_data'](POLICY)
-    return dict(id=POLICY, data=data, sha256=B['sha256'](B['canonical'](data)))
+def policy(policy_id=POLICY):
+    data = B['policy_data'](policy_id)
+    return dict(id=policy_id, data=data, sha256=B['sha256'](B['canonical'](data)))
 
 
 def checker(repository, commit, scenario_policy=None):
@@ -59,7 +61,11 @@ def verify(bundle, repository, tag, candidate):
     require(len(B['canonical'](bundle)) <= B['MAX_BUNDLE'], 'bundle exceeds limit')
     require(bundle['candidate'] == candidate_identity(repository, tag, candidate)
             and re.fullmatch('[0-9a-f]{40}', candidate or ''), 'candidate identity mismatch')
-    require(bundle['policy'] == policy() and repository in policy()['data']['repositories'], 'reuse policy differs')
+    recorded_policy = bundle['policy']
+    require(isinstance(recorded_policy, dict) and recorded_policy.get('id') in POLICIES
+            and recorded_policy == policy(recorded_policy['id'])
+            and repository in recorded_policy['data']['repositories'], 'reuse policy differs')
+    require(bundle['ci']['contract'] == recorded_policy['data']['ci_contract'], 'CI contract differs from reuse policy')
     recorded = bundle['checker']
     scenario = bundle['full']['policy']['id'] if bundle['verification'] == 'full' else bundle['baseline']['approval']['full']['policy']['id']
     expected_names = set(checker(repository, candidate, scenario)['files'])
@@ -88,7 +94,8 @@ def verify(bundle, repository, tag, candidate):
             prefix = distribution_path + '/attempts/' + str(distribution_run['run_attempt']) + '/jobs?'
             distribution_jobs = [job for path, value in original['snapshots'].items()
                                  if path.startswith(prefix) for job in value['jobs']]
-            C['verify'](dict(contract=C['CONTRACT'], mode='full', run=distribution_run, jobs=distribution_jobs),
+            # The distribution run belongs to the same approval, so it uses the contract that approval recorded.
+            C['verify'](dict(contract=bundle['ci']['contract'], mode='full', run=distribution_run, jobs=distribution_jobs),
                         repository, candidate, 'full', workflow='distribution.yml')
         require(bundle['inputs']['commit'] == candidate, 'full input source differs')
         I['manifest'](bundle['inputs'])

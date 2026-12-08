@@ -119,6 +119,50 @@ class ReuseTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             R['equivalent'](self.repository, 'v1.2.4', changed, self.root, self.anchor, self.docs_ci)
 
+    def test_ci_contract_checks_the_role_set_each_approval_recorded(self):
+        def named(contract):
+            names = sorted(C['required_jobs'](self.repository, 'full', contract=contract))
+            return [dict(job, name=name) for job, name in zip(self.ci['jobs'], names)]
+        current = sorted(C['required_jobs'](self.repository, 'full'))
+        self.assertEqual(C['CONTRACT'], 'release-ci-v2')
+        self.assertTrue(any('macos-26' in name for name in current))
+        self.assertFalse(any('macos-15,' in name or name.endswith('(macos-15)') for name in current))
+        archived = dict(self.ci, contract='release-ci-v1', jobs=named('release-ci-v1'))
+        self.assertTrue(any('macos-15,' in job['name'] for job in archived['jobs']))
+        C['verify'](archived, self.repository, self.a, 'full')
+        C['verify'](dict(self.ci, jobs=named('release-ci-v2')), self.repository, self.a, 'full')
+        with self.assertRaisesRegex(ValueError, 'macos-26'):
+            C['verify'](dict(archived, contract='release-ci-v2'), self.repository, self.a, 'full')
+        with self.assertRaisesRegex(ValueError, 'macos-15'):
+            C['verify'](dict(self.ci, contract='release-ci-v1'), self.repository, self.a, 'full')
+        for contract in ('release-ci-v3', ['release-ci-v2'], None):
+            with self.assertRaises(ValueError):
+                C['verify'](dict(self.ci, contract=contract), self.repository, self.a, 'full')
+
+    def test_published_approvals_keep_verifying_with_their_recorded_contract(self):
+        # Latest published approvals per repository; they recorded release-reuse-v1 and release-ci-v1.
+        paths = sorted((ROOT / 'test/fixtures/archived-approvals').glob('*.json'))
+        self.assertEqual(len(paths), 3)
+        for path in paths:
+            bundle = B['parse_json'](path.read_bytes())
+            identity = bundle['candidate']
+            arguments = (identity['repository'], identity['tag'], identity['sha'])
+            self.assertEqual((bundle['policy']['id'], bundle['ci']['contract']), ('release-reuse-v1', 'release-ci-v1'))
+            self.assertEqual(B['verify_bundle'](bundle, *arguments)['state'], 'consistency_verified', path.name)
+            for mutate in [lambda b: b.__setitem__('policy', R['policy']()),
+                           lambda b: b['ci'].__setitem__('contract', C['CONTRACT'])]:
+                damaged = copy.deepcopy(bundle)
+                mutate(damaged)
+                with self.assertRaisesRegex(ValueError, 'CI contract differs from reuse policy'):
+                    B['verify_bundle'](damaged, *arguments)
+        value = self.make()
+        self.assertEqual((value['policy']['id'], value['ci']['contract']), (R['POLICY'], C['CONTRACT']))
+        for policy_id in ('release-reuse-v3', ['release-reuse-v2'], None):
+            damaged = copy.deepcopy(value)
+            damaged['policy'] = dict(damaged['policy'], id=policy_id)
+            with self.assertRaisesRegex(ValueError, 'reuse policy differs'):
+                self.verify(damaged)
+
     def test_explicit_revocation_blocks_new_reuse(self):
         original = R['equivalent'].__globals__['revoked']
         R['equivalent'].__globals__['revoked'] = lambda *args: True

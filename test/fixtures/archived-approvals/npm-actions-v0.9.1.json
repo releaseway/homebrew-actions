@@ -1,0 +1,1264 @@
+{
+  "candidate": {
+    "repository": "releaseway/npm-actions",
+    "sha": "4117aec04c9903e2eca7521e6606c2f659a09a8f",
+    "tag": "v0.9.1"
+  },
+  "checker": {
+    "commit": "4117aec04c9903e2eca7521e6606c2f659a09a8f",
+    "files": {
+      "check-docs.py": "bc905fa4a96ff907617ef995272e351385e4a7de27e9db5e92e48193c2ecdefe",
+      "ci-contract.py": "60a1bd6c36ec347d6b7538362154539f509f14c9c5b134aa2df0835523f67511",
+      "ci-gate.py": "a8691e183f58afc11d0c95d9936e4b1f05212f015a62e393d4b7d7a638b87f6c",
+      "ci-mode.py": "266e009809025db7dda7e8b8f8061a150b17ff2161f678c86a27673d2f794f79",
+      "evidence-bundle.py": "c16b00086f5e7da42ccbb0be1b0c7618d49d9c05a336adfeee5641c70c4d9bb8",
+      "prepare-release-evidence.py": "9e9292d7a1ca85a83d5dbbae087cb37925c2c09125a851c3d530525074895d72",
+      "release-evidence-policies.json": "af7e8487a7e0365ddf81d697e53cbac4efdab374448523706f30516c8055b0a3",
+      "release-inputs.py": "9d6d933bf8c742e2e46c1f7fc4366aa2e2582dfe0ffae0d54147306a2fa09a81",
+      "release-reuse.py": "d5ede008f86223582ff66ca6d9eb20da10676a6d6f3404acb9be341997b8f399",
+      "verify-archived-release.py": "376317db92fa0efa69ee8c12fab06b852efa631089eaa31a00ab8f1f0c66ac0e",
+      "verify-distribution-receipts.py": "2c68c071ed1989b3995749e25af3c15927d8e80933cbcc5c41bc2482b5c8c410",
+      "verify-evidence-bundle.py": "efc108a557868461458442d47f4bd5801d0ffac513aab84fd8336a3727934b41",
+      "verify-release-evidence.py": "ef9c782e92a4573e30a90d557a21e05e51fd527fc1599955f81d713cb73b397b",
+      "verify-tag-ci.py": "08b3431e617cb47dc3e0f4a54f46813a00a2984ab7e8cfe042a32f1a4bf7bcbc"
+    },
+    "repository": "releaseway/npm-actions"
+  },
+  "ci": {
+    "contract": "release-ci-v1",
+    "jobs": [
+      {
+        "completed_at": "2026-12-02T00:05:30Z",
+        "conclusion": "success",
+        "id": 143100594657,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "inputs",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000005904",
+        "started_at": "2026-12-02T00:05:13Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:06:01Z",
+        "conclusion": "success",
+        "id": 143100778665,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "docs",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000005923",
+        "started_at": "2026-12-02T00:05:43Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:06:11Z",
+        "conclusion": "success",
+        "id": 143100778787,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "unit",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000005921",
+        "started_at": "2026-12-02T00:05:40Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:05:56Z",
+        "conclusion": "success",
+        "id": 143100778812,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "artifacts (ubuntu-24.04)",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000005920",
+        "started_at": "2026-12-02T00:05:33Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:06:06Z",
+        "conclusion": "success",
+        "id": 143100778845,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "static",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000005925",
+        "started_at": "2026-12-02T00:05:44Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:05:50Z",
+        "conclusion": "success",
+        "id": 143100778977,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "coverage (full)",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000005924",
+        "started_at": "2026-12-02T00:05:44Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:07:41Z",
+        "conclusion": "success",
+        "id": 143100779217,
+        "labels": [
+          "windows-2025"
+        ],
+        "name": "artifacts (windows-2025)",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000005929",
+        "started_at": "2026-12-02T00:05:52Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:06:18Z",
+        "conclusion": "success",
+        "id": 143100779273,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "pack-integration",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000005926",
+        "started_at": "2026-12-02T00:05:44Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:11:55Z",
+        "conclusion": "success",
+        "id": 143100781734,
+        "labels": [
+          "macos-15"
+        ],
+        "name": "artifacts (macos-15)",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000005994",
+        "started_at": "2026-12-02T00:11:19Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:06:39Z",
+        "conclusion": "success",
+        "id": 143100952526,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "musl (24)",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000005931",
+        "started_at": "2026-12-02T00:05:53Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:06:45Z",
+        "conclusion": "success",
+        "id": 143100952726,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "musl (22)",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000005934",
+        "started_at": "2026-12-02T00:06:00Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:06:54Z",
+        "conclusion": "success",
+        "id": 143100952861,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "musl (26)",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000005935",
+        "started_at": "2026-12-02T00:06:00Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:07:39Z",
+        "conclusion": "success",
+        "id": 143100953157,
+        "labels": [
+          "windows-2025"
+        ],
+        "name": "native (windows-2025, 24)",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000005936",
+        "started_at": "2026-12-02T00:06:03Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:08:29Z",
+        "conclusion": "success",
+        "id": 143100953174,
+        "labels": [
+          "windows-11-arm"
+        ],
+        "name": "native (windows-11-arm, 22)",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000005938",
+        "started_at": "2026-12-02T00:06:10Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:07:01Z",
+        "conclusion": "success",
+        "id": 143100953180,
+        "labels": [
+          "ubuntu-24.04-arm"
+        ],
+        "name": "native (ubuntu-24.04-arm, 24)",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000005942",
+        "started_at": "2026-12-02T00:06:22Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:06:43Z",
+        "conclusion": "success",
+        "id": 143100953194,
+        "labels": [
+          "ubuntu-24.04-arm"
+        ],
+        "name": "native (ubuntu-24.04-arm, 22)",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000005937",
+        "started_at": "2026-12-02T00:06:06Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:07:13Z",
+        "conclusion": "success",
+        "id": 143100953198,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "native (ubuntu-24.04, 26)",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000005941",
+        "started_at": "2026-12-02T00:06:20Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:10:21Z",
+        "conclusion": "success",
+        "id": 143100953210,
+        "labels": [
+          "macos-15-intel"
+        ],
+        "name": "native (macos-15-intel, 24)",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000005973",
+        "started_at": "2026-12-02T00:08:32Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:08:27Z",
+        "conclusion": "success",
+        "id": 143100953238,
+        "labels": [
+          "windows-11-arm"
+        ],
+        "name": "native (windows-11-arm, 24)",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000005939",
+        "started_at": "2026-12-02T00:06:14Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:06:53Z",
+        "conclusion": "success",
+        "id": 143100953247,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "native (ubuntu-24.04, 24)",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000005940",
+        "started_at": "2026-12-02T00:06:14Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:08:18Z",
+        "conclusion": "success",
+        "id": 143100953273,
+        "labels": [
+          "windows-2025"
+        ],
+        "name": "native (windows-2025, 22)",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000005944",
+        "started_at": "2026-12-02T00:06:23Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:07:56Z",
+        "conclusion": "success",
+        "id": 143100953286,
+        "labels": [
+          "ubuntu-24.04-arm"
+        ],
+        "name": "native (ubuntu-24.04-arm, 26)",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000005956",
+        "started_at": "2026-12-02T00:07:14Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:08:12Z",
+        "conclusion": "success",
+        "id": 143100953292,
+        "labels": [
+          "windows-2025"
+        ],
+        "name": "native (windows-2025, 26)",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000005943",
+        "started_at": "2026-12-02T00:06:25Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:07:52Z",
+        "conclusion": "success",
+        "id": 143100953313,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "native (ubuntu-24.04, 22)",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000005954",
+        "started_at": "2026-12-02T00:07:04Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:13:39Z",
+        "conclusion": "success",
+        "id": 143100953324,
+        "labels": [
+          "macos-15-intel"
+        ],
+        "name": "native (macos-15-intel, 22)",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000005992",
+        "started_at": "2026-12-02T00:10:53Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:08:35Z",
+        "conclusion": "success",
+        "id": 143100953343,
+        "labels": [
+          "macos-15"
+        ],
+        "name": "native (macos-15, 26)",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000005959",
+        "started_at": "2026-12-02T00:07:23Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:11:26Z",
+        "conclusion": "success",
+        "id": 143100953369,
+        "labels": [
+          "macos-15-intel"
+        ],
+        "name": "native (macos-15-intel, 26)",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000005977",
+        "started_at": "2026-12-02T00:08:38Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:16:33Z",
+        "conclusion": "success",
+        "id": 143100953414,
+        "labels": [
+          "macos-15"
+        ],
+        "name": "native (macos-15, 22)",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000006011",
+        "started_at": "2026-12-02T00:15:26Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:08:49Z",
+        "conclusion": "success",
+        "id": 143100953605,
+        "labels": [
+          "windows-11-arm"
+        ],
+        "name": "native (windows-11-arm, 26)",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000005946",
+        "started_at": "2026-12-02T00:06:35Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:08:28Z",
+        "conclusion": "success",
+        "id": 143100953612,
+        "labels": [
+          "macos-15"
+        ],
+        "name": "native (macos-15, 24)",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000005964",
+        "started_at": "2026-12-02T00:07:28Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-02T00:16:41Z",
+        "conclusion": "success",
+        "id": 143106510667,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "validation",
+        "runner_group_name": "GitHub Actions",
+        "runner_name": "GitHub Actions 1000006015",
+        "started_at": "2026-12-02T00:16:36Z",
+        "status": "completed"
+      }
+    ],
+    "mode": "full",
+    "run": {
+      "conclusion": "success",
+      "created_at": "2026-12-02T00:05:09Z",
+      "event": "push",
+      "head_branch": "main",
+      "head_sha": "4117aec04c9903e2eca7521e6606c2f659a09a8f",
+      "id": 46775734457,
+      "path": ".github/workflows/check.yml",
+      "repository": {
+        "full_name": "releaseway/npm-actions"
+      },
+      "run_attempt": 1,
+      "run_started_at": "2026-12-02T00:05:09Z",
+      "status": "completed",
+      "updated_at": "2026-12-02T00:16:41Z",
+      "workflow_id": 366066990
+    }
+  },
+  "full": {
+    "archives": {
+      "repos/releaseway/npm-actions-fixture/actions/artifacts/15554027387/zip": {
+        "base64": "UEsDBBQACAAIAEsBgl0AAAAAAAAAAAAAAAAPAAAAYWNjZXB0YW5jZS5qc29ujZJfb9MwFMXf+ymsvEI6x02cptIeYFJB0LENRiuEUHRr36xuYzuz3X9DfHdk0lWMJ96ufe7vnqNr/xwQknixQg3JhGSv41GAkUpCwNphZ70K1h2TCUkctgge93C8MJ1OQQRljU/+YfwqTkryLCsBBc1FVdERMhRQFixDzikXrOFFBbSCcdPjjTqErfs/w/TU/JIUVmsVIsUFL6RcNoKzsqiYHKNgtOCQF1gWGY6XKHjBm6rn3dbUSiYTkvOy5DQr82p8FiAE1F04b2Zv3aZp7T7aSOVQhOFRt/0gL9CAUzZqMW2v99oOnVfW1N5uncDY0YHYwAOma2/Ni54o0iEdMpYaCGqHQ0YZzxhlJ5sAoZ+wXbbKr1D298oEfHAq/FmcX0GRsXR6M5vfGPwk8ONVE74us6f7942m5vA4x9l1t759c3H4VoXP928Pi7F9N+vmZnR9bXd6cfUl7Cs+FY+LW213iyyfrj/MXx1G26fN3eXls6MP0LYoa2Ml1qf8PpmQ7wNCCElYHzlW+bniyYCQH/2fsVqDkTW0Cjz+Bbp9Gjf4/M4RGPwa/AZQSwcIgWYwqakBAACrAgAAUEsBAi0DFAAIAAgASwGCXYFmMKmpAQAAqwIAAA8AAAAAAAAAAAAgAKSBAAAAAGFjY2VwdGFuY2UuanNvblBLBQYAAAAAAQABAD0AAADmAQAAAAA=",
+        "sha256": "9e273f51a11d9508a84d91e843e83bb2647d2b8fb40e4f8379f716a48c1b7b74"
+      },
+      "repos/releaseway/npm-actions-fixture/actions/artifacts/15555146843/zip": {
+        "base64": "UEsDBBQACAAIAPcAgl0AAAAAAAAAAAAAAAAPAAAAYWNjZXB0YW5jZS5qc29ujZBBT+MwEIXv/RVRrtBiu7FTV+KCKKUgYAvssuJSTZxJYkjsYjuE7mr/O0pbkOC0x5k333sz83cQRbFXFTYQTyN62JcKTK5zCLhyuLZeB+s28TSKHdYIHjvYHJl1MwQVtDU+/sb4qneKE0pTQEUSJSUZI0MFKWcUhSBCsUJwCUTCpNjhhX4Lrfu/wOF++CupbNPo0FNCCZ7nWaEES7lk+QQVI1xAwjHlFCcZKsFFIXe8a81K5/E0SkSaCkJTSdJPAULAZh0+P9NZ91zUtutj1m1Wa1+NNk29c/IKDThte7Ff1wco90u+ovPampW3rVPYD5Q6DAOUX+S+T0ZkxNjHiSNGmKCMsH1CgLClt9b5rqlNwNLpsP2Yr4BTNgy/6nbRvcB1/kZP4Mf8dnxGl7OL7Kc09I/8bZkb35fdfD5blMvHhyoxB+3peVdeioNT9tLdbC7uybO+u7L0NjPVbHHUNE8Pd8vj43jwb/AOUEsHCAlhOelrAQAAMgIAAFBLAQItAxQACAAIAPcAgl0JYTnpawEAADICAAAPAAAAAAAAAAAAIACkgQAAAABhY2NlcHRhbmNlLmpzb25QSwUGAAAAAAEAAQA9AAAAqAEAAAAA",
+        "sha256": "7fda284a58d4d7e1c7adc129a2d8dc1e5673e10829f7959c087cb16630328845"
+      }
+    },
+    "candidate": {
+      "repository": "releaseway/npm-actions",
+      "sha": "4117aec04c9903e2eca7521e6606c2f659a09a8f",
+      "tag": "v0.9.1"
+    },
+    "checker": {
+      "commit": "4117aec04c9903e2eca7521e6606c2f659a09a8f",
+      "files": {
+        "evidence-bundle.py": "c16b00086f5e7da42ccbb0be1b0c7618d49d9c05a336adfeee5641c70c4d9bb8",
+        "release-evidence-policies.json": "af7e8487a7e0365ddf81d697e53cbac4efdab374448523706f30516c8055b0a3",
+        "verify-distribution-receipts.py": "2c68c071ed1989b3995749e25af3c15927d8e80933cbcc5c41bc2482b5c8c410",
+        "verify-evidence-bundle.py": "efc108a557868461458442d47f4bd5801d0ffac513aab84fd8336a3727934b41",
+        "verify-release-evidence.py": "ef9c782e92a4573e30a90d557a21e05e51fd527fc1599955f81d713cb73b397b"
+      },
+      "repository": "releaseway/npm-actions"
+    },
+    "collection": {
+      "collected_at": "2026-12-02T00:18:37.610544+00:00",
+      "mode": "pre-publication",
+      "workflow": {
+        "conclusion": null,
+        "head_sha": "4117aec04c9903e2eca7521e6606c2f659a09a8f",
+        "path": "releaseway/npm-actions/.github/workflows/release.yml@refs/heads/main",
+        "repository": "releaseway/npm-actions",
+        "run_attempt": 1,
+        "run_id": 46777705771,
+        "status": "in_progress"
+      }
+    },
+    "policy": {
+      "data": {
+        "acceptance_schema": 1,
+        "description": "Exact-candidate push CI and fresh scenario receipts; actions additionally requires distribution CI and six native/Pages receipts.",
+        "repositories": [
+          "releaseway/actions",
+          "releaseway/homebrew-actions",
+          "releaseway/npm-actions"
+        ]
+      },
+      "id": "release-v1",
+      "sha256": "13f4ccebdbcb9a77bf85360c4c3078f2210338689fd8d20929839a33ec3fd9d6"
+    },
+    "requests": {
+      "acceptance_runs": [
+        46776017907,
+        46776017498
+      ],
+      "distribution_run": null
+    },
+    "result": {
+      "acceptance": [
+        {
+          "artifact_id": 15555146843,
+          "run_attempt": 1,
+          "run_id": 46776017907,
+          "scenario": "npm-stage"
+        },
+        {
+          "artifact_id": 15554027387,
+          "run_attempt": 1,
+          "run_id": 46776017498,
+          "scenario": "npm-direct"
+        }
+      ],
+      "candidate_repository": "releaseway/npm-actions",
+      "candidate_sha": "4117aec04c9903e2eca7521e6606c2f659a09a8f",
+      "ci_run_id": 46775734457
+    },
+    "schema": 1,
+    "snapshots": {
+      "repos/releaseway/npm-actions-fixture/actions/runs/46776017498": {
+        "conclusion": "success",
+        "created_at": "2026-12-02T00:07:02Z",
+        "event": "workflow_dispatch",
+        "head_branch": "main",
+        "head_sha": "6c65ddbfc627592d8ec2056a45e751e8bec656f9",
+        "id": 46776017498,
+        "path": ".github/workflows/direct.yml",
+        "repository": {
+          "full_name": "releaseway/npm-actions-fixture"
+        },
+        "run_attempt": 1,
+        "run_started_at": "2026-12-02T00:07:02Z",
+        "status": "completed",
+        "updated_at": "2026-12-02T00:10:30Z",
+        "workflow_id": 366183937
+      },
+      "repos/releaseway/npm-actions-fixture/actions/runs/46776017498/artifacts?per_page=100&page=1": {
+        "artifacts": [
+          {
+            "created_at": "2026-12-02T00:08:28Z",
+            "digest": "sha256:0ac56f19a8a60fcb94b4b44e71c0a33b06b97bce40ed920c5283be3ed06cefa6",
+            "expired": false,
+            "expires_at": "2027-01-01T00:08:27Z",
+            "id": 15554302048,
+            "name": "prepacked-bundle-direct-46776017498-1",
+            "size_in_bytes": 6070,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1385586475,
+              "head_sha": "6c65ddbfc627592d8ec2056a45e751e8bec656f9",
+              "id": 46776017498,
+              "repository_id": 1385586475
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:10:20Z",
+            "digest": "sha256:eda32a479e612491d5117f3e4232823c1ea2d2947119d3ee5c48ed5bdca9a301",
+            "expired": false,
+            "expires_at": "2027-01-01T00:10:19Z",
+            "id": 15554047640,
+            "name": "prepacked-acceptance-1",
+            "size_in_bytes": 3206,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1385586475,
+              "head_sha": "6c65ddbfc627592d8ec2056a45e751e8bec656f9",
+              "id": 46776017498,
+              "repository_id": 1385586475
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:10:24Z",
+            "digest": "sha256:9e273f51a11d9508a84d91e843e83bb2647d2b8fb40e4f8379f716a48c1b7b74",
+            "expired": false,
+            "expires_at": "2027-01-01T00:10:23Z",
+            "id": 15554027387,
+            "name": "releaseway-acceptance-1",
+            "size_in_bytes": 569,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1385586475,
+              "head_sha": "6c65ddbfc627592d8ec2056a45e751e8bec656f9",
+              "id": 46776017498,
+              "repository_id": 1385586475
+            }
+          }
+        ]
+      },
+      "repos/releaseway/npm-actions-fixture/actions/runs/46776017498/attempts/1/jobs?per_page=100&page=1": {
+        "jobs": [
+          {
+            "completed_at": "2026-12-02T00:08:30Z",
+            "conclusion": "success",
+            "id": 143102167660,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "prepacked-build",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005972",
+            "started_at": "2026-12-02T00:08:11Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:10:29Z",
+            "conclusion": "success",
+            "id": 143102168022,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "publish",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005971",
+            "started_at": "2026-12-02T00:08:12Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:08:09Z",
+            "conclusion": "skipped",
+            "id": 143102170566,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "app-free",
+            "runner_group_name": null,
+            "runner_name": null,
+            "started_at": "2026-12-02T00:08:09Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:10:25Z",
+            "conclusion": "success",
+            "id": 143102348865,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "prepacked-publish",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005975",
+            "started_at": "2026-12-02T00:08:33Z",
+            "status": "completed"
+          }
+        ]
+      },
+      "repos/releaseway/npm-actions-fixture/actions/runs/46776017907": {
+        "conclusion": "success",
+        "created_at": "2026-12-02T00:07:02Z",
+        "event": "workflow_dispatch",
+        "head_branch": "main",
+        "head_sha": "6c65ddbfc627592d8ec2056a45e751e8bec656f9",
+        "id": 46776017907,
+        "path": ".github/workflows/publish.yml",
+        "repository": {
+          "full_name": "releaseway/npm-actions-fixture"
+        },
+        "run_attempt": 1,
+        "run_started_at": "2026-12-02T00:07:02Z",
+        "status": "completed",
+        "updated_at": "2026-12-02T00:08:09Z",
+        "workflow_id": 366101821
+      },
+      "repos/releaseway/npm-actions-fixture/actions/runs/46776017907/artifacts?per_page=100&page=1": {
+        "artifacts": [
+          {
+            "created_at": "2026-12-02T00:07:47Z",
+            "digest": "sha256:7fda284a58d4d7e1c7adc129a2d8dc1e5673e10829f7959c087cb16630328845",
+            "expired": false,
+            "expires_at": "2027-01-01T00:07:46Z",
+            "id": 15555146843,
+            "name": "releaseway-acceptance-1",
+            "size_in_bytes": 507,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1385586475,
+              "head_sha": "6c65ddbfc627592d8ec2056a45e751e8bec656f9",
+              "id": 46776017907,
+              "repository_id": 1385586475
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:07:47Z",
+            "digest": "sha256:52fc94a7115e8a464a073b11191e67ce6739e091f9c9daa5bec50fb468ff3607",
+            "expired": false,
+            "expires_at": "2027-01-01T00:07:45Z",
+            "id": 15554383664,
+            "name": "prepacked-bundle-stage-46776017907-1",
+            "size_in_bytes": 6069,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1385586475,
+              "head_sha": "6c65ddbfc627592d8ec2056a45e751e8bec656f9",
+              "id": 46776017907,
+              "repository_id": 1385586475
+            }
+          },
+          {
+            "created_at": "2026-12-02T00:08:05Z",
+            "digest": "sha256:fae3b63e37e0509450dfee9f2a8ffc29cca9526fd0aac23b3ecc9e350b06f672",
+            "expired": false,
+            "expires_at": "2027-01-01T00:08:04Z",
+            "id": 15554017356,
+            "name": "prepacked-acceptance-1",
+            "size_in_bytes": 2519,
+            "workflow_run": {
+              "head_branch": "main",
+              "head_repository_id": 1385586475,
+              "head_sha": "6c65ddbfc627592d8ec2056a45e751e8bec656f9",
+              "id": 46776017907,
+              "repository_id": 1385586475
+            }
+          }
+        ]
+      },
+      "repos/releaseway/npm-actions-fixture/actions/runs/46776017907/attempts/1/jobs?per_page=100&page=1": {
+        "jobs": [
+          {
+            "completed_at": "2026-12-02T00:07:51Z",
+            "conclusion": "success",
+            "id": 143101595469,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "publish",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005962",
+            "started_at": "2026-12-02T00:07:28Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:07:50Z",
+            "conclusion": "success",
+            "id": 143101597274,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "prepacked-build",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005963",
+            "started_at": "2026-12-02T00:07:27Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:08:08Z",
+            "conclusion": "success",
+            "id": 143102003154,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "prepacked-publish",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005970",
+            "started_at": "2026-12-02T00:07:53Z",
+            "status": "completed"
+          }
+        ]
+      },
+      "repos/releaseway/npm-actions/actions/runs/46775734457": {
+        "conclusion": "success",
+        "created_at": "2026-12-02T00:05:09Z",
+        "event": "push",
+        "head_branch": "main",
+        "head_sha": "4117aec04c9903e2eca7521e6606c2f659a09a8f",
+        "id": 46775734457,
+        "path": ".github/workflows/check.yml",
+        "repository": {
+          "full_name": "releaseway/npm-actions"
+        },
+        "run_attempt": 1,
+        "run_started_at": "2026-12-02T00:05:09Z",
+        "status": "completed",
+        "updated_at": "2026-12-02T00:16:41Z",
+        "workflow_id": 366066990
+      },
+      "repos/releaseway/npm-actions/actions/runs/46775734457/attempts/1/jobs?per_page=100&page=1": {
+        "jobs": [
+          {
+            "completed_at": "2026-12-02T00:05:30Z",
+            "conclusion": "success",
+            "id": 143100594657,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "inputs",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005904",
+            "started_at": "2026-12-02T00:05:13Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:06:01Z",
+            "conclusion": "success",
+            "id": 143100778665,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "docs",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005923",
+            "started_at": "2026-12-02T00:05:43Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:06:11Z",
+            "conclusion": "success",
+            "id": 143100778787,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "unit",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005921",
+            "started_at": "2026-12-02T00:05:40Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:05:56Z",
+            "conclusion": "success",
+            "id": 143100778812,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "artifacts (ubuntu-24.04)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005920",
+            "started_at": "2026-12-02T00:05:33Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:06:06Z",
+            "conclusion": "success",
+            "id": 143100778845,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "static",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005925",
+            "started_at": "2026-12-02T00:05:44Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:05:50Z",
+            "conclusion": "success",
+            "id": 143100778977,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "coverage (full)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005924",
+            "started_at": "2026-12-02T00:05:44Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:07:41Z",
+            "conclusion": "success",
+            "id": 143100779217,
+            "labels": [
+              "windows-2025"
+            ],
+            "name": "artifacts (windows-2025)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005929",
+            "started_at": "2026-12-02T00:05:52Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:06:18Z",
+            "conclusion": "success",
+            "id": 143100779273,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "pack-integration",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005926",
+            "started_at": "2026-12-02T00:05:44Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:11:55Z",
+            "conclusion": "success",
+            "id": 143100781734,
+            "labels": [
+              "macos-15"
+            ],
+            "name": "artifacts (macos-15)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005994",
+            "started_at": "2026-12-02T00:11:19Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:06:39Z",
+            "conclusion": "success",
+            "id": 143100952526,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "musl (24)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005931",
+            "started_at": "2026-12-02T00:05:53Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:06:45Z",
+            "conclusion": "success",
+            "id": 143100952726,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "musl (22)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005934",
+            "started_at": "2026-12-02T00:06:00Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:06:54Z",
+            "conclusion": "success",
+            "id": 143100952861,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "musl (26)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005935",
+            "started_at": "2026-12-02T00:06:00Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:07:39Z",
+            "conclusion": "success",
+            "id": 143100953157,
+            "labels": [
+              "windows-2025"
+            ],
+            "name": "native (windows-2025, 24)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005936",
+            "started_at": "2026-12-02T00:06:03Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:08:29Z",
+            "conclusion": "success",
+            "id": 143100953174,
+            "labels": [
+              "windows-11-arm"
+            ],
+            "name": "native (windows-11-arm, 22)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005938",
+            "started_at": "2026-12-02T00:06:10Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:07:01Z",
+            "conclusion": "success",
+            "id": 143100953180,
+            "labels": [
+              "ubuntu-24.04-arm"
+            ],
+            "name": "native (ubuntu-24.04-arm, 24)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005942",
+            "started_at": "2026-12-02T00:06:22Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:06:43Z",
+            "conclusion": "success",
+            "id": 143100953194,
+            "labels": [
+              "ubuntu-24.04-arm"
+            ],
+            "name": "native (ubuntu-24.04-arm, 22)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005937",
+            "started_at": "2026-12-02T00:06:06Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:07:13Z",
+            "conclusion": "success",
+            "id": 143100953198,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "native (ubuntu-24.04, 26)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005941",
+            "started_at": "2026-12-02T00:06:20Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:10:21Z",
+            "conclusion": "success",
+            "id": 143100953210,
+            "labels": [
+              "macos-15-intel"
+            ],
+            "name": "native (macos-15-intel, 24)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005973",
+            "started_at": "2026-12-02T00:08:32Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:08:27Z",
+            "conclusion": "success",
+            "id": 143100953238,
+            "labels": [
+              "windows-11-arm"
+            ],
+            "name": "native (windows-11-arm, 24)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005939",
+            "started_at": "2026-12-02T00:06:14Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:06:53Z",
+            "conclusion": "success",
+            "id": 143100953247,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "native (ubuntu-24.04, 24)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005940",
+            "started_at": "2026-12-02T00:06:14Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:08:18Z",
+            "conclusion": "success",
+            "id": 143100953273,
+            "labels": [
+              "windows-2025"
+            ],
+            "name": "native (windows-2025, 22)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005944",
+            "started_at": "2026-12-02T00:06:23Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:07:56Z",
+            "conclusion": "success",
+            "id": 143100953286,
+            "labels": [
+              "ubuntu-24.04-arm"
+            ],
+            "name": "native (ubuntu-24.04-arm, 26)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005956",
+            "started_at": "2026-12-02T00:07:14Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:08:12Z",
+            "conclusion": "success",
+            "id": 143100953292,
+            "labels": [
+              "windows-2025"
+            ],
+            "name": "native (windows-2025, 26)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005943",
+            "started_at": "2026-12-02T00:06:25Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:07:52Z",
+            "conclusion": "success",
+            "id": 143100953313,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "native (ubuntu-24.04, 22)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005954",
+            "started_at": "2026-12-02T00:07:04Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:13:39Z",
+            "conclusion": "success",
+            "id": 143100953324,
+            "labels": [
+              "macos-15-intel"
+            ],
+            "name": "native (macos-15-intel, 22)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005992",
+            "started_at": "2026-12-02T00:10:53Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:08:35Z",
+            "conclusion": "success",
+            "id": 143100953343,
+            "labels": [
+              "macos-15"
+            ],
+            "name": "native (macos-15, 26)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005959",
+            "started_at": "2026-12-02T00:07:23Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:11:26Z",
+            "conclusion": "success",
+            "id": 143100953369,
+            "labels": [
+              "macos-15-intel"
+            ],
+            "name": "native (macos-15-intel, 26)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005977",
+            "started_at": "2026-12-02T00:08:38Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:16:33Z",
+            "conclusion": "success",
+            "id": 143100953414,
+            "labels": [
+              "macos-15"
+            ],
+            "name": "native (macos-15, 22)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006011",
+            "started_at": "2026-12-02T00:15:26Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:08:49Z",
+            "conclusion": "success",
+            "id": 143100953605,
+            "labels": [
+              "windows-11-arm"
+            ],
+            "name": "native (windows-11-arm, 26)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005946",
+            "started_at": "2026-12-02T00:06:35Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:08:28Z",
+            "conclusion": "success",
+            "id": 143100953612,
+            "labels": [
+              "macos-15"
+            ],
+            "name": "native (macos-15, 24)",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000005964",
+            "started_at": "2026-12-02T00:07:28Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-02T00:16:41Z",
+            "conclusion": "success",
+            "id": 143106510667,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "name": "validation",
+            "runner_group_name": "GitHub Actions",
+            "runner_name": "GitHub Actions 1000006015",
+            "started_at": "2026-12-02T00:16:36Z",
+            "status": "completed"
+          }
+        ]
+      },
+      "repos/releaseway/npm-actions/actions/workflows/check.yml/runs?head_sha=4117aec04c9903e2eca7521e6606c2f659a09a8f&event=push&per_page=100&page=1": {
+        "workflow_runs": [
+          {
+            "conclusion": "success",
+            "created_at": "2026-12-02T00:05:09Z",
+            "event": "push",
+            "head_branch": "main",
+            "head_sha": "4117aec04c9903e2eca7521e6606c2f659a09a8f",
+            "id": 46775734457,
+            "path": ".github/workflows/check.yml",
+            "repository": {
+              "full_name": "releaseway/npm-actions"
+            },
+            "run_attempt": 1,
+            "run_started_at": "2026-12-02T00:05:09Z",
+            "status": "completed",
+            "updated_at": "2026-12-02T00:16:41Z",
+            "workflow_id": 366066990
+          }
+        ]
+      }
+    }
+  },
+  "inputs": {
+    "commit": "4117aec04c9903e2eca7521e6606c2f659a09a8f",
+    "object": "dHJlZSBmOWI0MWM0NmZiYzIxNTQ5ODUyZmQ5YTc5NjNlYmRjYWI4OTU1NDFhCnBhcmVudCBkNDI1NDA2ZTFlMTZkYzViY2E0ZGQ3ZGE0MzVmMWZkNzg1ZTE3N2Q2CmF1dGhvciBqaW55b25ncCA8ZGV2LmppbnlvbmdwQGdtYWlsLmNvbT4gMTc5NjE2Nzk2OCArMDkwMApjb21taXR0ZXIgamlueW9uZ3AgPGRldi5qaW55b25ncEBnbWFpbC5jb20+IDE3OTYxNjc5NjggKzA5MDAKZ3Bnc2lnIC0tLS0tQkVHSU4gUEdQIFNJR05BVFVSRS0tLS0tCiAKIGlKRUVBQllLQURrV0lRVE1KOWZNMDRwZlFYMzUrMHdzTmFMZjNDWGE5d1VDYXc5WklCc1VnQUFBQUFBRUFBNXQKIFlXNTFNaXd5TGpVck1TNHhNaXd3TERJQUNna1FMRFdpMzl3bDJ2Y3FDd0Q4Q2tnZ1NpNERqdTI4Um9ranRWU1IKIFh6VzExRFB0dTZsOHV2bTJsbFNLeXRvQS8wVFdXNFlOc0h2dkpmSmtJa1ltUTA2Qy9KVisxYjlwdGpRWGpvQksKIFd0VUwKID1JdmtnCiAtLS0tLUVORCBQR1AgU0lHTkFUVVJFLS0tLS0KCmJ1aWxkKGRlcHMpOiB1cGdyYWRlIHRhciB0byA4LjAuNAoKTWlncmF0ZSBhcmNoaXZlIGhhbmRsaW5nIHRvIHRhciA4IHdoaWxlIHByZXNlcnZpbmcgcHJlcGFja2VkIGJ5dGVzLAphcmNoaXZlIGxpbWl0cywgYW5kIGV4dHJhY3Rpb24gY2xlYW51cC4gUmVidWlsZCBib3RoIHNoaXBwZWQgYnVuZGxlcy4K",
+    "trees": {
+      "05c28dc9e6ca4390c312a8f6725170780b1083d5": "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",
+      "105a5d787a2c9705def0f47a232c5b0f4098fad3": "MTAwNjQ0IGRlcGVuZGVuY2llcy50cwDS9U0jYVs5yOKEImuKKu0ZABWy/jEwMDY0NCB0b3BvLnRzACMNQYoJKHlAX0PjG5R+seeWVRM8",
+      "2cc117ae71ff6541ddafa7f5890ec841fab1ca8f": "MTAwNjQ0IGFyY2hpdmUudHMABkQFWT0c5zLLmlKWMQln6u8wq7oxMDA2NDQgY2FjaGUudHMAttJ1EWIiPQFg61rkvTAY8uB4vMoxMDA2NDQgZG93bmxvYWQudHMASYTUW6YdzRRb8TEuWvOXvh9fZxQxMDA2NDQgbWFuaWZlc3QudHMAsKITF9mKTpFDc1gpGwRFhcYRO/QxMDA2NDQgcnVudGltZS50cwDv1wJEanK/2Szo4WrZqb1UXJIvIjEwMDY0NCB0YXJnZXQudHMA46E4brGmObCgQ9UukhOprhQYmdYxMDA2NDQgd3JhcHBlci50cwA6IHJf2HhMmQgRA9GxEPQ6nfWFjA==",
+      "309ad80d023372913faa7581b2d505fa6ac067d5": "MTAwNjQ0IGNsaWVudC50cwA00DU1AY1gAk/VoDXKgUEA0x520jEwMDY0NCBpbnRlZ3JpdHkudHMAGvGDSCa08wIyMwXqKvnpQsqlVI8=",
+      "3b30e5484130ec12831ade30673cafbc6f446e18": "MTAwNjQ0IGJvb3RzdHJhcC50cwDLvvdU5M10dgRksZnrp9ldqhO3IzEwMDY0NCBlbnZpcm9ubWVudC50cwAlARDyC7OaXoJLGeZVO/yN1Gb15g==",
+      "3ba4846837a43d9d0493be1598b2eabd5b39ae06": "MTAwNjQ0IGdpdC10YWcudHMAN1NQ+1x13U7i/6DNzFBS422Ny8U=",
+      "4c05a0e6858573614ce0f6987771ad078ca2073c": "MTAwNjQ0IGVycm9ycy50cwDXf/oKFyQrCOC9JRy5kzUYLX+QojEwMDY0NCBpbXBvcnQudHMAYUtpbHR40fantFdsXf6HQgWI6ggxMDA2NDQgbWFuaWZlc3QudHMA+A9FUGfCQ0fuzAssVYvQckqqHAcxMDA2NDQgcHJvZ3Jlc3MudHMAHTZ/PYmIPzYnQIRx4UQUpr5t1gMxMDA2NDQgcmVnaXN0cnkudHMANqgA7S2l28gYzr3aAWAvUanDdAwxMDA2NDQgcmVwb3J0LnRzAI93/Srf1miRo52cShJncUukaWz8",
+      "53fdd83913f368d06678dfd1492395d762e90be6": "MTAwNjQ0IGRpYWdub3N0aWNzLXYxLmpzb24AjkHkxVQirD8oYofFw63dvLG7/kE=",
+      "5661e32840a2843c0e7dd7dfd2fe23cae0175592": "MTAwNjQ0IGFjdGlvbi50cwBd2RF8U7oWSmqdU28Cbrny+8L3CjQwMDAwIGFyY2hpdmUAuNCpI6IwD6d8NUr8Mkp76M5aFGA0MDAwMCBhcnRpZmFjdHMATAWg5oWFc2FM4PaYd3GtB4yiBzw0MDAwMCBjb25maWcAnqxFAKFuJQDhBqH9LaWGAgXiLFgxMDA2NDQgZGlhZ25vc3RpY3MudHMAqFFL/+dm1YeNce4sMZLx7UGIz7UxMDA2NDQgZXJyb3JzLnRzAFrkVWC2qJGkbDx/8iXTKDrvuKfTMTAwNjQ0IGV4ZWN1dGlvbi1yZXBvcnQudHMAjmCdApiwqudiRazvLstmG6tuusI0MDAwMCBncmFwaAAQWl14eiyXBd7w9HojLFsPQJj60zEwMDY0NCBpbW11dGFibGUudHMAgyzLjaU5EmzOj8dXpP39MiFySj0xMDA2NDQgbWFpbi50cwBXLhzOmSPtwqc2YB/BYVQ0VTP2gjQwMDAwIG5hdGl2ZQCv7rF7QXCIBmizgwKy4ZroaB9V4jEwMDY0NCBvcmNoZXN0cmF0ZS50cwBDWqGYp/0Lk/FMMrb9wp4BaVihTzQwMDAwIHBhY2sAYhZ4wQpb8at+yDQ5exA7sVjF0i4xMDA2NDQgcGFja2FnZS5qc29uAD28HKWRwFV+NbYASuuiUOanC1bjMTAwNjQ0IHByb2dyZXNzLnRzACHyC/geZKBeWWnm2kglQjRSA9iUNDAwMDAgcHVibGlzaABxq92iuXhJsJgrVHn52JfDdAxKxTQwMDAwIHJlZ2lzdHJ5ADCa2A0CM3KRP6p1gbLVBfpqwGfVMTAwNjQ0IHJlbGVhc2UtZXJyb3IudHMAxEEY7FO/lPhoqyGkWp1AFNBNRjAxMDA2NDQgcmVwb3J0LnRzAC/w9w+S2+7xcLBYIrM6J15+O+ITNDAwMDAgdG9vbGNoYWluADsw5UhBMOwSgxreMGc8r7xvRG4YNDAwMDAgdmVyc2lvbgA7pIRoN6Q9nQSTvhWYsuq9WzmuBjQwMDAwIHdvcmtzcGFjZQBkPVrqaZsRD4OD6B6onSvkRZXEcA==",
+      "621678c10a5bf1ab7ec834397b103bb158c5d22e": "MTAwNjQ0IGluZGV4LnRzAIyafwnSTYwXTa3TzZoYeeexdqfrMTAwNjQ0IGluc3BlY3QudHMADUe5swNrrEBw1CJXmO7FhIDO1pYxMDA2NDQgc291cmNlLXN0YXRlLnRzAFOhZo52dyJp9Srp6eVn0aEURd7N",
+      "643d5aea699b110f8383e81ea89d2be44595c470": "MTAwNjQ0IGRpc2NvdmVyLnRzANpJcNj88Vz6fRzDOAWkB9OUyHaqMTAwNjQ0IGlkZW50aXR5LnRzAIF5k2+iXZcsfgbiMV4QfQInitkVMTAwNjQ0IHJlcG9zaXRvcnkudHMAiRgdGtusjMW+qjEW2qYyAbmzrAc=",
+      "71abdda2b97849b0982b5479f9d897c3740c4ac5": "MTAwNjQ0IGVudmlyb25tZW50LnRzAPPC4lg4oII/xKGCA0WQu+GSVX3SMTAwNjQ0IGluZGV4LnRzAIfujgx7zL0zkGQj5XEjEgLU6AARMTAwNjQ0IG9wdGlvbnMudHMAEN54k326p4uJfDDg25yaOaBs4/M=",
+      "86185450e0c51507ff15afe6adbcaded9a0341f4": "MTAwNjQ0IHByZXBhY2tlZC55bWwASLBDibi/BZDDQVap9rgYNTuejcg=",
+      "87ee8ab9488d6eaca84c574561a94644f7bf68e0": "NDAwMDAgcmVsZWFzZS1jb250cmFjdABT/dg5E/No0GZ439FJI5XXYukL5g==",
+      "9eac4500a16e2500e106a1fd2da5860205e22c58": "MTAwNjQ0IGxvYWQudHMA4/zs/S+8YD5Amks4m+oYdxtHzdgxMDA2NDQgdHlwZXMudHMAPlWXdbB4yy5CwziJXmJUJzG8OlQ=",
+      "a2e888e2ebbd5b18ef653ed44ab5181e473b478d": "MTAwNjQ0IGRpYWdub3N0aWNzLXYxLnNjaGVtYS5qc29uAP5+XOEORHK+GFtcCfQ26BQ7JlH6MTAwNjQ0IG5wbS1hcnRpZmFjdC1yZXBvcnQtdjEuc2NoZW1hLmpzb24Af7oCUad+oPox/W1cBD3DO8B+ZsExMDA2NDQgbnBtLWFydGlmYWN0cy12MS5zY2hlbWEuanNvbgCYhY2PGYZeMmHaiSue5LzosAveKzEwMDY0NCBucG0tZXhlY3V0aW9uLXJlcG9ydC12MS5zY2hlbWEuanNvbgBTpPKmMFF8kvZhUwgZVQqOIMl0tw==",
+      "afeeb17b4170880668b38302b2e19ae8681f55e2": "MTAwNjQ0IGF1Z21lbnQudHMAJIPRDmhcx23//OZbtmGOE74PywA0MDAwMCBsYXVuY2hlcgAswReucf9lQd2vp/WJDshB+rHKjzEwMDY0NCBsaW1pdHMudHMAflRnrVQ+dSIEWCpGi09Bfx3NfK4xMDA2NDQgcmVsZWFzZS50cwAShyFYAVfq7NaNqVhBpeZTRU+2ETEwMDY0NCB2YWxpZGF0ZS50cwALo4bUmy72ja47IlIgQt03DrkVwA==",
+      "b3b33d0b4c1d80617f4472e9ef1917432074aa3a": "MTAwNjQ0IGFyY2hpdmUtcmVsZWFzZS1ldmlkZW5jZS55bWwAVBtBeyhv/ZVYO0PXb6fWkZ8VaYAxMDA2NDQgY2hlY2sueW1sADDk8RauweIVmhrXo+dcSKM8D3UQMTAwNjQ0IG1haW50ZW5hbmNlLnltbAC3OD5Jhx4o3RIKzD3Ft/yrrdxeqjEwMDY0NCByZWxlYXNlLnltbABRPV4BQ9ELt6DlMZoWr8djqs37NTEwMDY0NCB0YWcueW1sAB6t4brgaRXVlFtJb4TWx8maLA9/",
+      "b8d0a923a2300fa77c354afc324a7be8ce5a1460": "MTAwNjQ0IHRhci1nemlwLnRzAMERgg0+o8uKPnnobfwC1M3k7Ywt",
+      "bf9a0b1e649528bbd48f2893e0d5facb06fcdb21": "NDAwMDAgd29ya2Zsb3dzALOzPQtMHYBhf0Ry6e8ZF0MgdKo6",
+      "c79c4e2b83acf8d27c0469e0bdb848d96fa8140a": "MTAwNjQ0IHByZXBhY2tlZC1hcnRpZmFjdHMubWQAT47jbhm7CbdUuB7ZF1AxApEgGVg=",
+      "d4577226cc8e35f7ada2d935c450b0282eae00ec": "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",
+      "e7b8ea1d7f92fe14ea910c6873613f08b111b93e": "MTAwNjQ0IG1haW4uanMAt7w/dayib2HtfHYxpDTY8l6LHJAxMDA2NDQgbmF0aXZlLXJ1bnRpbWUuY2pzAEFj1nzgyJKrveLvBdx43Gmr9HWG",
+      "f9b41c46fbc21549852fd9a7963ebdcab895541a": "NDAwMDAgLmdpdGh1YgC/mgseZJUou9SPKJPg1frLBvzbITEwMDY0NCAuZ2l0aWdub3JlAMJljX0bMYSMO3GWBUPLA2jlbNTHMTAwNjQ0IENPTlRSSUJVVElORy5tZABReSVVQ3H3MIatl9O4O14tqQtTFjEwMDY0NCBERVNJR04ubWQAQADtQJ9VklIlr6mtLbH0q1ccAM8xMDA2NDQgSU1QTEVNRU5UQVRJT04ubWQAKvBD0wPhPSgZ8oUcIfms8eJyl0wxMDA2NDQgUkVBRE1FLm1kAKWYfZqXKvObC2TC+/Tzazvr4+uYMTAwNjQ0IGFjdGlvbi55bWwA3U8Z0s6rg1nf4QLoCaSZaZLYjjA0MDAwMCBjb250cmFjdHMAouiI4uu9WxjvZT7USrUYHkc7R40xMDA2NDQgZGV2dG9vbHMudG9tbADiGArkVHRLHFds+kPfroqNMWULtjQwMDAwIGRpc3QA57jqHX+S/hTqkQxoc2E/CLERuT40MDAwMCBkb2NzAMecTiuDrPjSfARp4L24SNlvqBQKNDAwMDAgZXhhbXBsZXMAhhhUUODFFQf/Fa/mrbyt7ZoDQfQxMDA2NDQgcGFja2FnZS5qc29uADohzqz4pd/nev/4vmMoePYSCpfcMTAwNjQ0IHBucG0tbG9jay55YW1sAPXthGwNyMIiEYIvLYXVjaGLVHyRMTAwNjQ0IHBucG0td29ya3NwYWNlLnlhbWwAXtC1rw1FkZ9kxm7fsWpfRRJGH6E0MDAwMCBzY3JpcHRzANRXcibMjjX3raLZNcRQsCgurgDsNDAwMDAgc3JjAFZh4yhAooQ8Dn3X39L+I8rgF1WSNDAwMDAgdGVzdAAFwo3J5spDkMMSqPZyUXB4CxCD1TEwMDY0NCB0b29sY2hhaW4ubG9jay5qc29uALpUcU0EanyIuM7i8usbxqL0Qxq0MTAwNjQ0IHRzY29uZmlnLmpzb24AT0WjZR4XGs1tw0/79mEMV9qT6ioxMDA2NDQgdmFsaWRhdGlvbi12ZXJzaW9ucy5qc29uAGg/OPs1a66ZZKR6qZ4yIZLv9aT1"
+    }
+  },
+  "policy": {
+    "data": {
+      "ci_contract": "release-ci-v1",
+      "description": "Versioned full or documentation-equivalent approval with original receipts, Git object proof and role-bound current CI; no time-based expiry.",
+      "input_policy": "releaseway-inputs-v1",
+      "repositories": [
+        "releaseway/actions",
+        "releaseway/npm-actions",
+        "releaseway/homebrew-actions"
+      ]
+    },
+    "id": "release-reuse-v1",
+    "sha256": "c56dad159b3ae3798c097815bf627395c5758701bc2fb2cf426fd573ddf2f11c"
+  },
+  "schema": 2,
+  "verification": "full"
+}
