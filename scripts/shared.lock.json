@@ -1,5 +1,5 @@
 {
-  "source_commit": "dcb9c7c4dbcbf1244d1f0a79f428112ec628cf24",
+  "source_commit": "9233f589540f002c32539190cd27e865002a821d",
   "files": {
     ".github/workflows/archive-release-evidence.yml": "5ea09ba54e4c9a9029272bc28944664d0a4984e360c535f867bf91ff84025611",
     ".github/workflows/tag.yml": "7824668a159c3e27c3ae29b3ab4ed028402c3aeb472faba5a66de92d2adbf469",
@@ -22,7 +22,7 @@
     "scripts/verify-homebrew-native.py": "feb595318865c0096df0f9444c9fde27ac413b116008b9585387b67c1ec8f822",
     "scripts/verify-release-evidence.py": "ef9c782e92a4573e30a90d557a21e05e51fd527fc1599955f81d713cb73b397b",
     "scripts/verify-release-set-receipts.py": "ce2975b01a9ffcf0f3162bca66960665d08befb6818a067737c448d1f2bfc9bf",
-    "scripts/verify-shared.py": "44c316d5478266d4a2dcbf2e4128a24292bb1512988f26794642851cf783582a",
+    "scripts/verify-shared.py": "78303e62fbe730db38c7df98dd1f125bfcac513e9bd320a73192a0c85d9bb219",
     "scripts/verify-tag-ci.py": "08b3431e617cb47dc3e0f4a54f46813a00a2984ab7e8cfe042a32f1a4bf7bcbc",
     "test/evidence-bundle.py": "b72954b4c1400ba4305e0fadf27d3d50e5ef84a39b73dece86c67a938282cf2e",
     "test/homebrew-feature-evidence.py": "a6cda1bd734c4ccb045a5a38ea45cacd45e5d8da59ab734559ad96e853f2460f",
@@ -31,6 +31,6 @@
     "test/release-preparation.py": "97f81e79dd122d48e7bb885c2a2a75b2e6818507eb2a57d47f60946d517a2463",
     "test/release-reuse.py": "e728ffbca50ab273577412a457633ca825870787d01a48830da1de49b23f9fef",
     "test/release-set-evidence.py": "6ea684ff6288b74bddc2ddd9937c4d349469ee4346355146a359b04ce5ffa23a",
-    "test/verify-shared.py": "7a87d10bb46e9e5d0cb48acf53e9c6e978f1c4dc7031b7d097b3cc57280cad1b"
+    "test/verify-shared.py": "9f4ae0f7c7d42ad4c07979bc8a567773ff2697ae63615a7bd0d2728462adad38"
   }
 }
