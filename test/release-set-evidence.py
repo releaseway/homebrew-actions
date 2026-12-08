@@ -69,7 +69,7 @@ class ReleaseSetEvidenceTests(unittest.TestCase):
         self.raw[4] = self.h.api_bytes(f'repos/{FIXTURE}/actions/artifacts/4/zip')
         self.raw[2] = self.h.api_bytes(f'repos/{FIXTURE}/actions/artifacts/2/zip')
         self.jobs = []
-        for i, runner in enumerate(('ubuntu-24.04', 'macos-15', 'windows-2025')):
+        for i, runner in enumerate(('ubuntu-24.04', 'macos-26', 'windows-2025')):
             self.jobs.append(self.job(600 + i, f'public-source ({runner})', [runner]))
         context = dict(candidate=SHA, sourceCommit=SOURCE, runId=str(RUN), attempt=str(ATTEMPT), schema=1)
         core = []
@@ -155,6 +155,20 @@ class ReleaseSetEvidenceTests(unittest.TestCase):
                        lambda: self.raw.update({400: self.raw[400] + b'changed'})]:
             self.setUp(); mutate()
             with self.subTest(mutate=mutate), self.assertRaises(ValueError):
+                self.check()
+
+    def test_public_source_requires_exactly_one_hosted_macos_runner(self):
+        # Published approvals ran public-source on macos-15; later campaigns run on macos-26.
+        self.check()
+        self.jobs[1].update(name='public-source (macos-15)', labels=['macos-15'])
+        self.check()
+        for mutate in [lambda: self.jobs[1].update(labels=['macos-15']),
+                       lambda: self.jobs.append(self.job(610, 'public-source (macos-15)', ['macos-15'])),
+                       lambda: self.jobs[1].update(name='public-source (macos-14)', labels=['macos-14']),
+                       lambda: self.jobs[1].update(conclusion='failure'),
+                       lambda: self.jobs.pop(1)]:
+            self.setUp(); mutate()
+            with self.subTest(mutate=mutate), self.assertRaisesRegex(ValueError, 'platform mismatch'):
                 self.check()
 
     def test_original_reports_and_exact_zip_members_are_required(self):

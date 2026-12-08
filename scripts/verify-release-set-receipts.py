@@ -12,6 +12,9 @@ CORE_CASES = {'partial-rejected', 'digest-tamper-rejected', 'rerun-same-digest',
               'schema1-regression', 'source-change-rejected'}
 REPOSITORY = 'releaseway/release-fixture'
 PAGE_URL = 'https://releaseway.github.io/release-fixture/'
+# Receipts do not record runner labels: published approvals ran public-source on macos-15,
+# later campaigns run on macos-26. Exactly one hosted runner per platform must succeed.
+PUBLIC_SOURCE_RUNNERS = (('ubuntu-24.04',), ('macos-15', 'macos-26'), ('windows-2025',))
 
 
 def require(condition, message):
@@ -198,10 +201,10 @@ def verify_provider(receipt, candidate, run, artifacts, api_json, api_bytes, pag
     verify_receipt(candidate, run['head_sha'], run['id'], run['run_attempt'], receipt)
     repo, run_id, attempt = REPOSITORY, run['id'], run['run_attempt']
     jobs = list(pages(f'repos/{repo}/actions/runs/{run_id}/attempts/{attempt}/jobs', 'jobs'))
-    for runner in ('ubuntu-24.04', 'macos-15', 'windows-2025'):
-        matching = [j for j in jobs if j.get('name') == f'public-source ({runner})']
-        require(len(matching) == 1 and matching[0].get('conclusion') == 'success'
-                and runner in matching[0].get('labels', []), 'native job/provider platform mismatch')
+    for runners in PUBLIC_SOURCE_RUNNERS:
+        matching = [(runner, j) for runner in runners for j in jobs if j.get('name') == f'public-source ({runner})']
+        require(len(matching) == 1 and matching[0][1].get('conclusion') == 'success'
+                and matching[0][0] in matching[0][1].get('labels', []), 'native job/provider platform mismatch')
     def original(artifact_id, digest_value, name_check, members):
         matching = [a for a in artifacts if str(a.get('id')) == str(artifact_id)]
         require(len(matching) == 1, 'original artifact identity missing or ambiguous')
