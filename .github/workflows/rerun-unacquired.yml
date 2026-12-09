@@ -1,0 +1,34 @@
+name: Rerun unacquired jobs
+
+on:
+  workflow_run:
+    # Branch CI of the repositories sharing this file; names a repository lacks are ignored.
+    workflows: [test, distribution, Check]
+    types: [completed]
+
+permissions: {}
+
+concurrency:
+  group: rerun-unacquired-${{ github.event.workflow_run.id }}
+  cancel-in-progress: false
+
+jobs:
+  rerun:
+    if: github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      checks: read
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rerun jobs whose hosted runner never came online
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        run: python3 scripts/rerun-unacquired.py --repository "$REPOSITORY" --run-id "$RUN_ID" --attempt "$RUN_ATTEMPT"

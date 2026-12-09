@@ -1,7 +1,8 @@
 {
-  "source_commit": "1bc4a1248b7dfd0251ada0436c373d418d66d558",
+  "source_commit": "b0e9c08b47715336ec6bd166b59f65a692277c7a",
   "files": {
     ".github/workflows/archive-release-evidence.yml": "cc976734ef6d7e33cc554e91b8b2fd28dc9604275c335197f54d02e2c0640eb8",
+    ".github/workflows/rerun-unacquired.yml": "8da3e29b0894d15236a9f30c1416999ccf9a4b07e88914a67a7ea4df4548d204",
     ".github/workflows/tag.yml": "7824668a159c3e27c3ae29b3ab4ed028402c3aeb472faba5a66de92d2adbf469",
     "scripts/archive-release-notes.md": "63244d01d7fc1f621c9cde1b83ce2ce4eb92281edfe99c81a2eae28794ed4d24",
     "scripts/check-docs.py": "bc905fa4a96ff907617ef995272e351385e4a7de27e9db5e92e48193c2ecdefe",
@@ -15,6 +16,7 @@
     "scripts/release-evidence-policies.json": "46831641ca780368f39a453bc04d52b36c0b22b976e715ee4884c801be881f70",
     "scripts/release-inputs.py": "9d6d933bf8c742e2e46c1f7fc4366aa2e2582dfe0ffae0d54147306a2fa09a81",
     "scripts/release-reuse.py": "d3b4cae9ae607f9cb1658216230c89d8621d41fcd38e5897c22dc703a37a2825",
+    "scripts/rerun-unacquired.py": "785fde501f1429d0c1699d46d796282d9f398a3681453120befe9f174ce46cc1",
     "scripts/verify-archived-release.py": "376317db92fa0efa69ee8c12fab06b852efa631089eaa31a00ab8f1f0c66ac0e",
     "scripts/verify-distribution-receipts.py": "2c68c071ed1989b3995749e25af3c15927d8e80933cbcc5c41bc2482b5c8c410",
     "scripts/verify-evidence-bundle.py": "efc108a557868461458442d47f4bd5801d0ffac513aab84fd8336a3727934b41",
@@ -34,6 +36,7 @@
     "test/release-preparation.py": "97f81e79dd122d48e7bb885c2a2a75b2e6818507eb2a57d47f60946d517a2463",
     "test/release-reuse.py": "77bd41d4636b6685f67292b6e9ad1e1b225d4011792a96dedd1bc3c90734d01a",
     "test/release-set-evidence.py": "f810fa2f914a76a1e4c7430e53b6298b1c1fea5a662a3cde9e40d061652d9dcf",
+    "test/rerun-unacquired.py": "1ebc2eedfe719258f1284b919f09e7ef62de7498b4d2ddc1a28943ef304d9a2c",
     "test/verify-shared.py": "9f4ae0f7c7d42ad4c07979bc8a567773ff2697ae63615a7bd0d2728462adad38"
   }
 }

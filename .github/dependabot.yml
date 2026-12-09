@@ -5,6 +5,7 @@ updates:
     # Shared workflows are updated in releaseway/actions and copied by its scripts/sync-shared.py.
     exclude-paths:
       - ".github/workflows/archive-release-evidence.yml"
+      - ".github/workflows/rerun-unacquired.yml"
       - ".github/workflows/tag.yml"
     schedule:
       interval: weekly
