@@ -40,7 +40,7 @@ jobs:
 
       - name: Resolve release tag
         id: release
-        uses: releaseway/actions/prepare@9a7e940e474bbe73e870bd07b78d22152a9a3ef1 # v0.8.1
+        uses: releaseway/actions/prepare@b0e9c08b47715336ec6bd166b59f65a692277c7a # v0.8.2
         with:
           mode: resolve
           tag: ${{ inputs.tag }}
@@ -80,7 +80,7 @@ jobs:
       - name: Publish immutable automation release
         if: steps.evidence.outputs.state == 'prepared'
         id: publish
-        uses: releaseway/actions@9a7e940e474bbe73e870bd07b78d22152a9a3ef1 # v0.8.1
+        uses: releaseway/actions@b0e9c08b47715336ec6bd166b59f65a692277c7a # v0.8.2
         with:
           tag: ${{ steps.release.outputs.tag }}
           commit: ${{ steps.release.outputs.target }}

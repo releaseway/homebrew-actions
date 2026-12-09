@@ -56,14 +56,14 @@ jobs:
             "${extra[@]}"
       - name: Bind sidecar tag to reviewed collector
         if: steps.archive.outputs.state == 'prepared'
-        uses: releaseway/actions/prepare@9a7e940e474bbe73e870bd07b78d22152a9a3ef1 # v0.8.1
+        uses: releaseway/actions/prepare@b0e9c08b47715336ec6bd166b59f65a692277c7a # v0.8.2
         with:
           mode: tag
           tag: evidence-${{ inputs.tag }}
           commit: ${{ steps.archive.outputs.collector }}
       - name: Publish immutable evidence sidecar
         if: steps.archive.outputs.state == 'prepared'
-        uses: releaseway/actions@9a7e940e474bbe73e870bd07b78d22152a9a3ef1 # v0.8.1
+        uses: releaseway/actions@b0e9c08b47715336ec6bd166b59f65a692277c7a # v0.8.2
         with:
           tag: evidence-${{ inputs.tag }}
           commit: ${{ steps.archive.outputs.collector }}
