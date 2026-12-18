@@ -158,6 +158,24 @@ class FeatureTests(unittest.TestCase):
             self.e = copy.deepcopy(good); mutation(self.e)
             with self.subTest(mutation=mutation), self.assertRaises(ValueError): self.check()
 
+    def retarget_macos_arm64(self, runner):
+        self.setUp()
+        for invocation in self.e['invocations']:
+            validation = invocation['validation']
+            if 'macos-arm64' not in validation['runners']: continue
+            validation['runners']['macos-arm64'] = runner
+            for receipt in validation['native_receipts']:
+                receipt['runners'] = dict(validation['runners'])
+                if receipt['platform'] == 'macos-arm64': receipt['requested_runner'] = runner
+        for n in range(len(self.e['invocations'])): self.refresh(n)
+
+    def test_macos_arm64_accepts_only_macos_latest_or_macos_26(self):
+        self.retarget_macos_arm64('macos-26')
+        self.assertEqual(len(self.check()['acceptance']), 2)
+        for runner in ['macos-15', 'macos-26-large', 'ubuntu-24.04']:
+            self.retarget_macos_arm64(runner)
+            with self.subTest(runner=runner), self.assertRaises(ValueError): self.check()
+
     def test_native_context_and_runtime_substitution_rejected_even_with_valid_provider_zip(self):
         for key, value in [('source_commit', SPEC), ('spec_commit', SOURCE), ('revision', 2), ('run_attempt', 2), ('formula_sha256', '6' * 64)]:
             self.setUp()

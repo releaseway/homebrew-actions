@@ -9,6 +9,11 @@ aggregate = runpy.run_path(str(Path(__file__).with_name('verify-homebrew-native.
 require = B['require']
 TARGETS = ['macos-arm64', 'macos-x86_64', 'linux-arm64', 'linux-x86_64']
 RUNNERS = dict(zip(TARGETS, ['macos-latest', 'macos-15-intel', 'ubuntu-24.04-arm', 'ubuntu-24.04']))
+# macOS arm64 capacity can be exhausted on macos-latest; macos-26 is the pinned
+# image a campaign may select through runner-overrides. Every other platform
+# keeps exactly one accepted runner.
+ACCEPTED_RUNNERS = {target: (runner,) for target, runner in RUNNERS.items()}
+ACCEPTED_RUNNERS['macos-arm64'] = ('macos-latest', 'macos-26')
 CONTEXT = ['formula', 'formula_sha256', 'source_commit', 'spec_commit', 'spec_path', 'spec_sha256', 'version',
            'version_scheme', 'revision', 'declaration_mode', 'declared_platforms', 'required_platforms', 'runners']
 ROLES = {
@@ -125,7 +130,8 @@ def verify_features(e, candidate, run, artifacts, api_bytes):
                 and context['version'] == version and context['version_scheme'] == 0 and context['revision'] == revision
                 and context['declaration_mode'] == 'explicit'
                 and context['required_platforms'] == context['declared_platforms'] == targets
-                and context['runners'] == {target: RUNNERS[target] for target in targets}, 'feature invocation source/revision/platform differs')
+                and set(context['runners']) == set(targets)
+                and all(context['runners'][target] in ACCEPTED_RUNNERS[target] for target in targets), 'feature invocation source/revision/platform differs')
         if spec == 'source':
             require(context['spec_sha256'] == dataset['packaging_spec_sha256' if revision else 'source_spec_sha256'], 'source packaging spec digest differs')
         by_role[role] = validation

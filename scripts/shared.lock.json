@@ -1,5 +1,5 @@
 {
-  "source_commit": "b1c9545ee9dca03e637b9010371b9ac95f15fab3",
+  "source_commit": "6d2c2fa70a67726c58819b606c8e3cffd0afbaaa",
   "files": {
     ".github/workflows/archive-release-evidence.yml": "6966985633169158951378434247adb300af175846ccde8f95a0c56116f3ed8e",
     ".github/workflows/rerun-unacquired.yml": "8da3e29b0894d15236a9f30c1416999ccf9a4b07e88914a67a7ea4df4548d204",
@@ -20,7 +20,7 @@
     "scripts/verify-archived-release.py": "376317db92fa0efa69ee8c12fab06b852efa631089eaa31a00ab8f1f0c66ac0e",
     "scripts/verify-distribution-receipts.py": "2c68c071ed1989b3995749e25af3c15927d8e80933cbcc5c41bc2482b5c8c410",
     "scripts/verify-evidence-bundle.py": "efc108a557868461458442d47f4bd5801d0ffac513aab84fd8336a3727934b41",
-    "scripts/verify-homebrew-features.py": "d3744a5a4e0807438590d3ac53d46316b0ba4e6bfe02e07682f33f8935b07679",
+    "scripts/verify-homebrew-features.py": "403beec98d0fc0de19c0d5d5e5ae91430f0b64c8081390ba16f33a097f9d0eaa",
     "scripts/verify-homebrew-native.py": "feb595318865c0096df0f9444c9fde27ac413b116008b9585387b67c1ec8f822",
     "scripts/verify-release-evidence.py": "ef9c782e92a4573e30a90d557a21e05e51fd527fc1599955f81d713cb73b397b",
     "scripts/verify-release-set-receipts.py": "c7582476bbe8809d460116e0389523a75bb85652556c7909fada15bf99758aab",
@@ -30,7 +30,7 @@
     "test/fixtures/archived-approvals/actions-v0.8.1.json": "827f893eed5fdb8255e1f22f74bd5f218a112b779f742440da84a8687333e29d",
     "test/fixtures/archived-approvals/homebrew-actions-v0.6.0.json": "20f6180bd05e31f834e9982977d48186be4c49f2c7dfa80fe4cfa52a4920bfd5",
     "test/fixtures/archived-approvals/npm-actions-v0.9.1.json": "fccee3cb8bdbac1dc1b6ef342bfd605295d527ba2cbfa830e6894d09b3addecc",
-    "test/homebrew-feature-evidence.py": "a6cda1bd734c4ccb045a5a38ea45cacd45e5d8da59ab734559ad96e853f2460f",
+    "test/homebrew-feature-evidence.py": "733e605eae05a8a78b2082d4cb31c3c3250c03ac8a3569dba8f104390e5c1059",
     "test/release-evidence.py": "f51e60ae19b0716df3e6cfd7b22e6b79a17c81ae3fa8fadf02ce239ad94f2e4c",
     "test/release-inputs.py": "c6620607e6f549abfba4b4772118726c4656aaf01a826a1f7bb7ef3d3cf0c5d9",
     "test/release-preparation.py": "97f81e79dd122d48e7bb885c2a2a75b2e6818507eb2a57d47f60946d517a2463",
