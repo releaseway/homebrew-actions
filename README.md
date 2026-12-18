@@ -263,9 +263,12 @@ bytes. An automatically merged change to the same Formula can therefore stop
 publication even when Git reports no conflict. Other Formula changes remain
 eligible for bounded rebase retries.
 
-If this check fails, rerun the complete publishing workflow against the current
-tap so the candidate is generated and validated again. A retry of only the push
-step cannot certify different bytes. `allow-downgrade` controls version ordering
+If this check fails, regenerate the candidate against the current tap: re-run
+the publish call's `generate` job or all jobs, as described in
+[Retry native validation](docs/packaging-platforms.md#retry-native-validation).
+Re-running only the failed publish job repeats this failure because it cannot
+certify different bytes; the attempt-mismatch error described there applies
+only to native validation retries. `allow-downgrade` controls version ordering
 and never bypasses this byte check.
 
 ## Formula ownership

@@ -79,10 +79,26 @@ On a compatible runner, the published validation artifact records the full
 and CPU. A mismatched OS or CPU fails before Homebrew setup and cannot produce a
 successful receipt. Tap writes require the complete set from the current attempt.
 
+### Retry native validation
+
 If a job never acquired a runner, check its queue status and GitHub annotation.
-To change labels, start a new release workflow run with the same immutable
-source, spec, and version. To retry with the same inputs, rerun all jobs so the
-new attempt collects all required native receipts.
+Then choose a retry:
+
+- To change labels, start a new release workflow run with the same immutable
+  source, spec, and version.
+- To retry with the same inputs, re-run the `<caller job> / generate` job of
+  this publish call. GitHub re-runs the jobs that depend on it, so the new
+  attempt generates the Formula again and collects every required native
+  receipt. Find the job ID with `gh run view <run-id> --json jobs`, then run
+  `gh run rerun --job <job-id>`, or use **Re-run job** on that job in the run
+  page. Re-running all jobs also works, but repeats every job in the caller
+  workflow.
+- "Re-run failed jobs", and automatic listeners that use it, cannot complete
+  publication. They keep the previous attempt's generated Formula, so the
+  native jobs and `homebrew-check` stop before Homebrew setup with
+  `Formula generation attempt mismatch (generate=N, current=M)`.
+
+Re-run jobs use the same Homebrew automation commit as the first attempt.
 
 ## Publish a single-architecture or asymmetric prebuilt package
 

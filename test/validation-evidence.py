@@ -105,6 +105,23 @@ class AggregateTests(unittest.TestCase):
                 if result.returncode != 0:
                     self.assertIn(f"generate={generated}, validate={validated}".encode(), result.stdout)
 
+    def test_partial_rerun_with_earlier_generation_attempt_is_rejected_early(self):
+        def run(generate_attempt):
+            return subprocess.run(["bash", str(ROOT / "internal/scripts/require-current-attempt.sh")],
+                                  env={**os.environ, "GENERATE_ATTEMPT": generate_attempt, "GITHUB_RUN_ATTEMPT": "2"},
+                                  capture_output=True, text=True)
+        same = run("2")
+        self.assertEqual((same.returncode, same.stdout, same.stderr), (0, "", ""))
+        stale = run("1")
+        self.assertNotEqual(stale.returncode, 0)
+        self.assertTrue(stale.stdout.startswith("::error::"))
+        self.assertIn("attempt mismatch (generate=1, current=2)", stale.stdout)
+        self.assertIn("generate job", stale.stdout)
+        self.assertEqual(run("").returncode, 0)
+        for invalid in ["two", "0", "-1", "2 "]:
+            with self.subTest(invalid=invalid):
+                self.assertNotEqual(run(invalid).returncode, 0)
+
     def test_three_invocations_of_workflow_emit_distinct_formula_artifact_names(self):
         workflow = (ROOT / ".github/workflows/publish.yml").read_text()
         block = workflow.split("      - name: Identify this reusable workflow invocation\n", 1)[1].split("      - name: Freeze generated Formula bytes", 1)[0]

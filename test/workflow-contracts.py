@@ -62,6 +62,19 @@ def main():
     assert not any("secrets." in json.dumps(step) for step in native["steps"])
     setup = next(step for step in native["steps"] if step.get("name") == "Setup Homebrew")
     assert "runner.environment == 'github-hosted'" in setup["if"]
+    # A partial rerun must stop before Homebrew setup and before the generic validation gate.
+    attempt_check = "require-current-attempt.sh"
+    assert publish["jobs"]["generate"]["outputs"]["run-attempt"] == "${{ github.run_attempt }}"
+    native_order = [index for marker in ["Checkout pinned Homebrew automation", attempt_check, "Verify native job host", "Setup Homebrew"]
+                    for index, step in enumerate(native["steps"]) if marker in (step.get("name", "") + step.get("run", ""))]
+    assert len(native_order) == 4 and native_order == sorted(native_order)
+    assert next(step for step in native["steps"] if attempt_check in step.get("run", ""))["env"]["GENERATE_ATTEMPT"] == "${{ needs.generate.outputs.run-attempt }}"
+    gate_steps = publish["jobs"]["homebrew-check"]["steps"]
+    gate = next(step for step in gate_steps if attempt_check in step.get("run", ""))
+    assert gate["env"]["GENERATE_ATTEMPT"] == "${{ needs.generate.outputs.run-attempt }}"
+    assert gate["run"].index(attempt_check) < gate["run"].index("require-formula-validation.sh")
+    aggregate = next(index for index, step in enumerate(gate_steps) if "aggregate-formula-validation.py" in step.get("run", ""))
+    assert gate_steps.index(gate) < aggregate
     assert formula["with"]["commit"] == "${{ inputs.commit }}"
     assert publish["jobs"]["generate"]["outputs"]["formula-sha256"] == "${{ steps.digest.outputs.sha256 }}"
     assert {"generate", "homebrew-check"} <= set(publish["jobs"]["publish"]["needs"])
