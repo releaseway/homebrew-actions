@@ -1,5 +1,5 @@
 {
-  "source_commit": "e877599a0afab338b80c09d317e1263b6b62b456",
+  "source_commit": "71689f5f72ac46b9a90d91739ced829d5ee4854b",
   "files": {
     ".github/workflows/archive-release-evidence.yml": "6966985633169158951378434247adb300af175846ccde8f95a0c56116f3ed8e",
     ".github/workflows/rerun-unacquired.yml": "8da3e29b0894d15236a9f30c1416999ccf9a4b07e88914a67a7ea4df4548d204",
@@ -20,9 +20,9 @@
     "scripts/verify-archived-release.py": "376317db92fa0efa69ee8c12fab06b852efa631089eaa31a00ab8f1f0c66ac0e",
     "scripts/verify-distribution-receipts.py": "2c68c071ed1989b3995749e25af3c15927d8e80933cbcc5c41bc2482b5c8c410",
     "scripts/verify-evidence-bundle.py": "efc108a557868461458442d47f4bd5801d0ffac513aab84fd8336a3727934b41",
-    "scripts/verify-homebrew-features.py": "6e7a990a52f7fa32c0ca15c7a6892fabec013cd17f2befc7a5a6e0adb49f4cef",
+    "scripts/verify-homebrew-features.py": "003ff08dff4054caedce2945e2a901dbe5d059212a4601aff0b2add63faf8fb7",
     "scripts/verify-homebrew-native.py": "feb595318865c0096df0f9444c9fde27ac413b116008b9585387b67c1ec8f822",
-    "scripts/verify-release-evidence.py": "ef9c782e92a4573e30a90d557a21e05e51fd527fc1599955f81d713cb73b397b",
+    "scripts/verify-release-evidence.py": "6bb32172946e3169594ec65f6127f920866fbe10b2fc6ba07ee633d64b9808bd",
     "scripts/verify-release-set-receipts.py": "c7582476bbe8809d460116e0389523a75bb85652556c7909fada15bf99758aab",
     "scripts/verify-shared.py": "78303e62fbe730db38c7df98dd1f125bfcac513e9bd320a73192a0c85d9bb219",
     "scripts/verify-tag-ci.py": "08b3431e617cb47dc3e0f4a54f46813a00a2984ab7e8cfe042a32f1a4bf7bcbc",
@@ -30,7 +30,7 @@
     "test/fixtures/archived-approvals/actions-v0.8.1.json": "827f893eed5fdb8255e1f22f74bd5f218a112b779f742440da84a8687333e29d",
     "test/fixtures/archived-approvals/homebrew-actions-v0.6.0.json": "20f6180bd05e31f834e9982977d48186be4c49f2c7dfa80fe4cfa52a4920bfd5",
     "test/fixtures/archived-approvals/npm-actions-v0.9.1.json": "fccee3cb8bdbac1dc1b6ef342bfd605295d527ba2cbfa830e6894d09b3addecc",
-    "test/homebrew-feature-evidence.py": "ae7503c1a1f9dcadddd6de6cc85b7c95db8a9c5ae34ef9a729f404a1c5dc4330",
+    "test/homebrew-feature-evidence.py": "1c3398b3dba0129fbf0ba932333fb15093ef52a01f2cda8d4b0c93f417719988",
     "test/release-evidence.py": "f51e60ae19b0716df3e6cfd7b22e6b79a17c81ae3fa8fadf02ce239ad94f2e4c",
     "test/release-inputs.py": "c6620607e6f549abfba4b4772118726c4656aaf01a826a1f7bb7ef3d3cf0c5d9",
     "test/release-preparation.py": "97f81e79dd122d48e7bb885c2a2a75b2e6818507eb2a57d47f60946d517a2463",

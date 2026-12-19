@@ -8,10 +8,12 @@ B = runpy.run_path(str(Path(__file__).with_name('evidence-bundle.py')))
 aggregate = runpy.run_path(str(Path(__file__).with_name('verify-homebrew-native.py')))['aggregate']
 require = B['require']
 TARGETS = ['macos-arm64', 'macos-x86_64', 'linux-arm64', 'linux-x86_64']
-# A campaign may select any hosted runner through runner-overrides. The native verifier
-# already binds each receipt's requested label to the declaration and requires the observed
-# OS and architecture to match the platform, so the label itself is only checked for form.
+# A campaign may select any standard GitHub-hosted runner through runner-overrides. The label comes
+# from the caller, so it is only checked for form here; the provider's own job record proves the
+# host: each platform job must have run on exactly that label in the GitHub-hosted runner group.
+# The native verifier separately requires the observed OS and architecture to match the platform.
 RUNNER_LABEL = re.compile(r'[A-Za-z0-9][A-Za-z0-9._-]{0,99}')
+HOSTED_RUNNER_GROUP = 'GitHub Actions'
 CONTEXT = ['formula', 'formula_sha256', 'source_commit', 'spec_commit', 'spec_path', 'spec_sha256', 'version',
            'version_scheme', 'revision', 'declaration_mode', 'declared_platforms', 'required_platforms', 'runners']
 ROLES = {
@@ -43,7 +45,19 @@ def positive(value):
     return value
 
 
-def verify_features(e, candidate, run, artifacts, api_bytes):
+def verify_hosted_jobs(jobs, role, context):
+    """Require every declared platform job to have run on its declared label in the hosted group."""
+    for target, label in context['runners'].items():
+        name = f'{role} / validate ({target}, {label})'
+        matching = [job for job in jobs if job.get('name') == name]
+        require(len(matching) == 1, 'platform job missing or ambiguous for declared runner')
+        job = matching[0]
+        require(job.get('status') == 'completed' and job.get('conclusion') == 'success'
+                and job.get('labels') == [label] and job.get('runner_group_name') == HOSTED_RUNNER_GROUP,
+                'platform job did not run on its declared GitHub-hosted runner')
+
+
+def verify_features(e, candidate, run, artifacts, api_bytes, jobs):
     policy = B['policy_data']('homebrew-platforms-v2')
     fixture, source, run_id, attempt = 'releaseway/release-fixture', sha(run['head_sha']), positive(run['id']), positive(run['run_attempt'])
     require(type(e['schema']) is int and e['schema'] == 2 and e['scenario'] == 'homebrew-revision-platforms'
@@ -131,6 +145,7 @@ def verify_features(e, candidate, run, artifacts, api_bytes):
                 and set(context['runners']) == set(targets)
                 and all(type(context['runners'][target]) is str and RUNNER_LABEL.fullmatch(context['runners'][target])
                         for target in targets), 'feature invocation source/revision/platform differs')
+        verify_hosted_jobs(jobs, role, context)
         if spec == 'source':
             require(context['spec_sha256'] == dataset['packaging_spec_sha256' if revision else 'source_spec_sha256'], 'source packaging spec digest differs')
         by_role[role] = validation

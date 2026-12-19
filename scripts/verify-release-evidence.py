@@ -139,7 +139,9 @@ def verify(repository, candidate, run_ids, distribution_run_id=None, policy_id=N
         require(evidence.get('state') == state, 'acceptance must verify fresh candidate execution')
         if scenario == 'homebrew-revision-platforms':
             feature = runpy.run_path(str(Path(__file__).with_name('verify-homebrew-features.py')))
-            feature['verify_features'](evidence, candidate, run, artifacts, api_bytes)
+            # The same attempt job list is part of every collected bundle, so offline replay serves it.
+            jobs = list(pages(f'repos/{fixture}/actions/runs/{run_id}/attempts/{run["run_attempt"]}/jobs', 'jobs'))
+            feature['verify_features'](evidence, candidate, run, artifacts, api_bytes, jobs)
         if repository == 'releaseway/npm-actions':
             integrity = evidence.get('integrity', '')
             require(re.fullmatch(r'sha512-[A-Za-z0-9+/]{86}==', integrity) and len(base64.b64decode(integrity[7:], validate=True)) == 64, 'planned npm integrity missing')

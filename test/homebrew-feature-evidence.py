@@ -30,6 +30,7 @@ def zip_json(name, value):
 class FeatureTests(unittest.TestCase):
     def setUp(self):
         self.module = runpy.run_path(str(ROOT / 'scripts/verify-release-evidence.py'))
+        self.job_edit = lambda jobs: None
         self.runs = {}
         for number, repository, commit, workflow, event in [
             (1, REPO, SHA, 'test.yml', 'push'), (2, FIXTURE, SOURCE, 'homebrew-acceptance.yml', 'workflow_dispatch'),
@@ -125,12 +126,25 @@ class FeatureTests(unittest.TestCase):
     def api_json(self, path):
         if '/workflows/' in path: return {'workflow_runs': [self.runs[1]]}
         number = int(path.split('/actions/runs/')[1].split('/')[0].split('?')[0])
-        if '/jobs?' in path: return {'jobs': [dict(id=400 + number, name='approval', status='completed', conclusion='success',
-            started_at='2026-10-21T00:00:01Z', completed_at='2026-10-21T01:00:00Z', runner_name='fixture', runner_group_name='', labels=['ubuntu-24.04'])]}
+        if '/jobs?' in path:
+            jobs = [dict(id=400 + number, name='approval', status='completed', conclusion='success',
+                started_at='2026-10-21T00:00:01Z', completed_at='2026-10-21T01:00:00Z', runner_name='fixture', runner_group_name='', labels=['ubuntu-24.04'])]
+            return {'jobs': jobs + self.platform_jobs() if number == 3 else jobs}
         if '/artifacts?' in path:
             raw = self.api_bytes(f'artifacts/{number}/zip')
             return {'artifacts': [self.metadata(number, 'releaseway-acceptance-1', raw), *self.artifacts[number]]}
         return copy.deepcopy(self.runs[number])
+
+    def platform_jobs(self):
+        """Provider job records for the declared platform jobs, as the hosted runner service reports them."""
+        jobs = []
+        for invocation in self.e['invocations']:
+            for platform, label in invocation['validation']['runners'].items():
+                jobs.append(dict(id=500 + len(jobs), name=f"{invocation['role']} / validate ({platform}, {label})", status='completed',
+                    conclusion='success', started_at='2026-10-21T00:10:00Z', completed_at='2026-10-21T00:20:00Z',
+                    runner_name='GitHub Actions 1', runner_group_name='GitHub Actions', labels=[label]))
+        self.job_edit(jobs)
+        return jobs
 
     def api_bytes(self, path):
         number = int(path.split('artifacts/')[1].split('/')[0])
@@ -170,7 +184,7 @@ class FeatureTests(unittest.TestCase):
         for n in range(len(self.e['invocations'])): self.refresh(n)
 
     def test_any_well_formed_runner_label_is_accepted_but_observed_host_still_binds(self):
-        for runner in ['macos-26', 'macos-15', 'macos-26-large', 'self-hosted.arm64']:
+        for runner in ['macos-26', 'macos-15', 'macos-latest']:
             self.retarget_macos_arm64(runner)
             with self.subTest(runner=runner): self.assertEqual(len(self.check()['acceptance']), 2)
         for runner in ['', 'macos 26', 'macos-26,macos-15', '-macos', 'x' * 101]:
@@ -181,6 +195,33 @@ class FeatureTests(unittest.TestCase):
         for invocation in self.e['invocations']:
             for receipt in invocation['validation']['native_receipts']:
                 if receipt['platform'] == 'macos-arm64': receipt['runtime']['hardware_arch'] = 'x86_64'
+        for n in range(len(self.e['invocations'])): self.refresh(n)
+        with self.assertRaises(ValueError): self.check()
+
+    def test_declared_runner_must_match_provider_job_record_in_hosted_group(self):
+        def first(jobs, platform): return next(j for j in jobs if f'({platform}, ' in j['name'])
+        edits = {
+            'self-hosted group': lambda jobs: first(jobs, 'macos-arm64').update(runner_group_name='Default'),
+            'blank group': lambda jobs: first(jobs, 'macos-arm64').update(runner_group_name=''),
+            'larger-runner group': lambda jobs: first(jobs, 'linux-x86_64').update(runner_group_name='Larger runners'),
+            'other label': lambda jobs: first(jobs, 'macos-arm64').update(labels=['self-hosted']),
+            'extra label': lambda jobs: first(jobs, 'macos-arm64').update(labels=['macos-latest', 'self-hosted']),
+            'no label': lambda jobs: first(jobs, 'linux-arm64').update(labels=[]),
+            'failed job': lambda jobs: first(jobs, 'macos-x86_64').update(conclusion='failure'),
+            'missing job': lambda jobs: jobs.remove(first(jobs, 'macos-arm64')),
+            'duplicate job': lambda jobs: jobs.append(dict(first(jobs, 'macos-arm64'))),
+            'job named for another label': lambda jobs: first(jobs, 'macos-arm64').update(name='source-r0 / validate (macos-arm64, macos-15)'),
+        }
+        for label, edit in edits.items():
+            self.setUp(); self.job_edit = edit
+            with self.subTest(label=label), self.assertRaises(ValueError): self.check()
+        self.setUp()
+        self.assertEqual(len(self.check()['acceptance']), 2)
+
+    def test_receipt_request_must_match_declared_runner_label(self):
+        for invocation in self.e['invocations']:
+            for receipt in invocation['validation']['native_receipts']:
+                if receipt['platform'] == 'macos-arm64': receipt['requested_runner'] = 'macos-15'
         for n in range(len(self.e['invocations'])): self.refresh(n)
         with self.assertRaises(ValueError): self.check()
 
