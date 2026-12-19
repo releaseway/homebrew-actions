@@ -8,12 +8,10 @@ B = runpy.run_path(str(Path(__file__).with_name('evidence-bundle.py')))
 aggregate = runpy.run_path(str(Path(__file__).with_name('verify-homebrew-native.py')))['aggregate']
 require = B['require']
 TARGETS = ['macos-arm64', 'macos-x86_64', 'linux-arm64', 'linux-x86_64']
-RUNNERS = dict(zip(TARGETS, ['macos-latest', 'macos-15-intel', 'ubuntu-24.04-arm', 'ubuntu-24.04']))
-# macOS arm64 capacity can be exhausted on macos-latest; macos-26 is the pinned
-# image a campaign may select through runner-overrides. Every other platform
-# keeps exactly one accepted runner.
-ACCEPTED_RUNNERS = {target: (runner,) for target, runner in RUNNERS.items()}
-ACCEPTED_RUNNERS['macos-arm64'] = ('macos-latest', 'macos-26')
+# A campaign may select any hosted runner through runner-overrides. The native verifier
+# already binds each receipt's requested label to the declaration and requires the observed
+# OS and architecture to match the platform, so the label itself is only checked for form.
+RUNNER_LABEL = re.compile(r'[A-Za-z0-9][A-Za-z0-9._-]{0,99}')
 CONTEXT = ['formula', 'formula_sha256', 'source_commit', 'spec_commit', 'spec_path', 'spec_sha256', 'version',
            'version_scheme', 'revision', 'declaration_mode', 'declared_platforms', 'required_platforms', 'runners']
 ROLES = {
@@ -131,7 +129,8 @@ def verify_features(e, candidate, run, artifacts, api_bytes):
                 and context['declaration_mode'] == 'explicit'
                 and context['required_platforms'] == context['declared_platforms'] == targets
                 and set(context['runners']) == set(targets)
-                and all(context['runners'][target] in ACCEPTED_RUNNERS[target] for target in targets), 'feature invocation source/revision/platform differs')
+                and all(type(context['runners'][target]) is str and RUNNER_LABEL.fullmatch(context['runners'][target])
+                        for target in targets), 'feature invocation source/revision/platform differs')
         if spec == 'source':
             require(context['spec_sha256'] == dataset['packaging_spec_sha256' if revision else 'source_spec_sha256'], 'source packaging spec digest differs')
         by_role[role] = validation

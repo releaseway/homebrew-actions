@@ -169,12 +169,20 @@ class FeatureTests(unittest.TestCase):
                 if receipt['platform'] == 'macos-arm64': receipt['requested_runner'] = runner
         for n in range(len(self.e['invocations'])): self.refresh(n)
 
-    def test_macos_arm64_accepts_only_macos_latest_or_macos_26(self):
-        self.retarget_macos_arm64('macos-26')
-        self.assertEqual(len(self.check()['acceptance']), 2)
-        for runner in ['macos-15', 'macos-26-large', 'ubuntu-24.04']:
+    def test_any_well_formed_runner_label_is_accepted_but_observed_host_still_binds(self):
+        for runner in ['macos-26', 'macos-15', 'macos-26-large', 'self-hosted.arm64']:
+            self.retarget_macos_arm64(runner)
+            with self.subTest(runner=runner): self.assertEqual(len(self.check()['acceptance']), 2)
+        for runner in ['', 'macos 26', 'macos-26,macos-15', '-macos', 'x' * 101]:
             self.retarget_macos_arm64(runner)
             with self.subTest(runner=runner), self.assertRaises(ValueError): self.check()
+        # A label never replaces the observed OS/architecture check.
+        self.retarget_macos_arm64('macos-26')
+        for invocation in self.e['invocations']:
+            for receipt in invocation['validation']['native_receipts']:
+                if receipt['platform'] == 'macos-arm64': receipt['runtime']['hardware_arch'] = 'x86_64'
+        for n in range(len(self.e['invocations'])): self.refresh(n)
+        with self.assertRaises(ValueError): self.check()
 
     def test_native_context_and_runtime_substitution_rejected_even_with_valid_provider_zip(self):
         for key, value in [('source_commit', SPEC), ('spec_commit', SOURCE), ('revision', 2), ('run_attempt', 2), ('formula_sha256', '6' * 64)]:
