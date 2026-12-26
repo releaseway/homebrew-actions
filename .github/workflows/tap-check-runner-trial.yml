@@ -10,8 +10,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [ubuntu-24.04, macos-15-intel, macos-26]
-        case: [fixture-tap, macos-only-url, linux-only-url, bad-style]
+        runner: [ubuntu-24.04]
+        case: [fixture-tap, macos-only-url, linux-only-url, bad-style, bad-macos-block]
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 20
     steps:
@@ -40,7 +40,9 @@ jobs:
           kind = 'linux' if case == 'linux-only-url' else 'macos'
           src = (d / f'releaseway-prebuilt-{kind}-fixture.rb').read_text()
           for f in d.glob('*.rb'): f.unlink()
-          if case == 'bad-style':
+          if case == 'bad-macos-block':
+              src = re.sub(r'(?m)^      sha256 .*\n', '', src, count=1)
+          elif case == 'bad-style':
               src = src.replace('  license "MIT"\n', '')
               src = re.sub(r'desc ".*"', 'desc "A fixture."', src)
           else:
@@ -52,4 +54,6 @@ jobs:
       - name: Check all Formulae
         env:
           TAP_PATH: tap
+          AUDIT_OS: macos
+          AUDIT_ARCH: arm
         run: bash automation/internal/scripts/check-tap.sh

@@ -13,6 +13,19 @@ case "$VALIDATION_MODE" in
     ;;
 esac
 
+# A static audit can evaluate the Formula as another platform, for example
+# AUDIT_OS=macos AUDIT_ARCH=arm on a Linux host. Installation cannot.
+AUDIT_OS="${AUDIT_OS:-}"
+AUDIT_ARCH="${AUDIT_ARCH:-}"
+audit_platform=()
+if [ -n "$AUDIT_OS$AUDIT_ARCH" ]; then
+  if [ "$VALIDATION_MODE" != "spec" ] || [ -z "$AUDIT_OS" ] || [ -z "$AUDIT_ARCH" ]; then
+    echo "AUDIT_OS and AUDIT_ARCH must be set together and need validation-mode spec" >&2
+    exit 1
+  fi
+  audit_platform=("--os=$AUDIT_OS" "--arch=$AUDIT_ARCH")
+fi
+
 validation_id="${GITHUB_RUN_ID:-$$}-${GITHUB_RUN_ATTEMPT:-1}"
 if [ -n "${VALIDATION_INVOCATION_ID:-}" ]; then
   if ! [[ "$VALIDATION_INVOCATION_ID" =~ ^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$ ]]; then
@@ -98,11 +111,16 @@ qualified_formula="${validation_tap}/${FORMULA}"
 if [ "$hosted_runner" = "true" ]; then
   # Query the named Formula directly: `brew deps` can evaluate unrelated taps
   # while resolving installed packages on preconfigured runner images.
-  dependency_taps="$(brew ruby -rformulary -e '
-    formula = Formulary.factory(ARGV.fetch(0))
-    puts formula.recursive_dependencies { |_dependent, _dependency| nil }
-                .filter_map { |dependency| dependency.to_formula.tap&.name }.uniq
-  ' -- "$qualified_formula")"
+  dependency_taps="$(brew ruby -rformulary -rsimulate_system -e '
+    name, os, arch = ARGV
+    taps = lambda do
+      formula = Formulary.factory(name)
+      formula.recursive_dependencies { |_dependent, _dependency| nil }
+             .filter_map { |dependency| dependency.to_formula.tap&.name }.uniq
+    end
+    simulate = os.to_s.empty? ? nil : { os: os.to_sym, arch: arch.to_sym }
+    puts simulate ? Homebrew::SimulateSystem.with(**simulate, &taps) : taps.call
+  ' -- "$qualified_formula" "$AUDIT_OS" "$AUDIT_ARCH")"
   required_taps=" homebrew/core homebrew/cask ${validation_tap} "
   while IFS= read -r dependency_tap; do
     required_taps+="${dependency_tap} "
@@ -120,7 +138,7 @@ if [ "$hosted_runner" = "true" ]; then
   done <<< "$installed_taps"
 fi
 
-brew audit --strict --formula "$qualified_formula"
+brew audit --strict ${audit_platform[@]+"${audit_platform[@]}"} --formula "$qualified_formula"
 if [ "$VALIDATION_MODE" = "spec" ]; then
   exit 0
 fi
