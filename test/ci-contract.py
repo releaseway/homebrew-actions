@@ -117,6 +117,13 @@ class CiTests(unittest.TestCase):
                 return {item for child in value.values() for item in matrix_labels(child)}
             if isinstance(value, list):
                 return {item for child in value for item in matrix_labels(child)}
+            if isinstance(value, str) and 'github.event_name' in value:
+                # Release approval reads push CI, so only pull requests may swap the macOS runner.
+                choice = re.fullmatch(r"\$\{\{ fromJSON\(github\.event_name == 'pull_request' && '(.+)' \|\| '(.+)'\) \}\}", value)
+                self.assertIsNotNone(choice, value)
+                pull_request, push = map(json.loads, choice.groups())
+                self.assertEqual(pull_request, ['macos-15-intel' if item.startswith('macos-') else item for item in push])
+                return matrix_labels(push)
             return {value} if isinstance(value, str) and label.fullmatch(value) else set()
         repository = 'releaseway/' + ROOT.name
         workflows = {'actions': [None, 'distribution.yml'], 'npm-actions': [None], 'homebrew-actions': [None]}
