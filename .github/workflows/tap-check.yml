@@ -2,15 +2,28 @@ name: check Homebrew tap
 
 on:
   workflow_call:
+    inputs:
+      runner:
+        description: >-
+          Hosted runner label for the audit. A Linux label needs every Formula to declare
+          a url outside its platform blocks.
+        required: false
+        type: string
+        default: macos-latest
 
 permissions:
   contents: read
 
 jobs:
   tap-check:
-    runs-on: macos-latest
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 20
     steps:
+      - name: Setup Homebrew
+        if: runner.os == 'Linux'
+        uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+        with:
+          stable: true
       - name: Checkout pinned automation
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
