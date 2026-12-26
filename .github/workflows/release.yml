@@ -80,7 +80,7 @@ jobs:
       - name: Publish immutable automation release
         if: steps.evidence.outputs.state == 'prepared'
         id: publish
-        uses: releaseway/actions@b0e9c08b47715336ec6bd166b59f65a692277c7a # v0.8.2
+        uses: releaseway/actions@d0ffa47210620ca523305888b68af27baec5242d # v0.9.1
         with:
           tag: ${{ steps.release.outputs.tag }}
           commit: ${{ steps.release.outputs.target }}
