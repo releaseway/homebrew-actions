@@ -40,7 +40,7 @@ jobs:
 
       - name: Resolve release tag
         id: release
-        uses: releaseway/actions/prepare@b0e9c08b47715336ec6bd166b59f65a692277c7a # v0.8.2
+        uses: releaseway/actions/prepare@d0ffa47210620ca523305888b68af27baec5242d # v0.9.1
         with:
           mode: resolve
           tag: ${{ inputs.tag }}
