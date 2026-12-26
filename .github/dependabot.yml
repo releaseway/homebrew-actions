@@ -9,3 +9,7 @@ updates:
       - ".github/workflows/tag.yml"
     schedule:
       interval: weekly
+    # One weekly pull request; major updates stay separate.
+    groups:
+      actions:
+        update-types: [minor, patch]
