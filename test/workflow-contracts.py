@@ -47,6 +47,13 @@ def main():
     assert formula["with"]["validation-mode"] == "spec"
     assert formula["with"]["commit"] == "${{ inputs.commit || github.sha }}"
     assert formula["with"]["spec-commit"] == "${{ inputs.spec-commit || inputs.commit || github.sha }}"
+    # Existing callers pass no input, so the default runner is part of the public contract.
+    tap = load(".github/workflows/tap-check.yml")
+    runner = contract(tap)["inputs"]["runner"]
+    assert runner["type"] == "string" and runner["required"] is False and runner["default"] == "macos-latest"
+    assert tap["jobs"]["tap-check"]["runs-on"] == "${{ inputs.runner }}"
+    setup = next(step for step in tap["jobs"]["tap-check"]["steps"] if step.get("name") == "Setup Homebrew")
+    assert setup["if"] == "runner.os == 'Linux'"
     publish = load(".github/workflows/publish.yml")
     formula = check(publish)
     public = contract(publish)

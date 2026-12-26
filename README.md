@@ -290,6 +290,11 @@ Create a new tap with [homebrew-tap-starter](https://github.com/releaseway/homeb
 Existing public taps can call the same reusable workflows:
 
 - `tap-check.yml`: read-only Ruby syntax and strict audit of all Formulae. Empty taps pass.
+  Optional `runner` defaults to `macos-latest`. Set `runner: ubuntu-24.04` to avoid
+  waiting for macOS capacity. Homebrew then evaluates each Formula as Linux, so a
+  Formula that declares `url` only inside `on_macos` fails. Published source Formulae
+  and specs with an explicit `platforms` list declare a top-level `url`. A
+  macOS-only prebuilt spec without `platforms` does not, so keep the default for it.
 - `tap-delete.yml`: deletes one `formula` from the caller's default branch, using
   `contents: write`. Optional `dry-run` defaults to `false`. Outputs `state`
   (`dry-run` or `deleted`). As in the original maintenance script, a missing
