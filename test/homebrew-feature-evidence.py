@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,7 +24,8 @@ RUNNERS = ['macos-latest', 'macos-15-intel', 'ubuntu-24.04-arm', 'ubuntu-24.04']
 def zip_json(name, value):
     stream = io.BytesIO()
     with zipfile.ZipFile(stream, 'w', zipfile.ZIP_DEFLATED) as archive:
-        archive.writestr(name, json.dumps(value))
+        # A fixed entry time keeps the bytes, and so the digest, identical across calls.
+        archive.writestr(zipfile.ZipInfo(name), json.dumps(value), zipfile.ZIP_DEFLATED)
     return stream.getvalue()
 
 
@@ -255,6 +257,10 @@ class FeatureTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'missing'): self.check()
         self.setUp(); self.runs[3]['run_attempt'] = 2
         with self.assertRaises(ValueError): self.check()
+
+    def test_fixture_zip_bytes_do_not_depend_on_the_clock(self):
+        with mock.patch('zipfile.time.localtime', side_effect=[(2026, 1, 1, 0, 0, 0), (2026, 1, 1, 0, 0, 2)]):
+            self.assertEqual(zip_json('a.json', {'a': 1}), zip_json('a.json', {'a': 1}))
 
     def test_future_bundle_preserves_eight_zips_and_replays_with_empty_path(self):
         collection = dict(mode='pre-publication', collected_at='2026-10-21T02:00:00Z',
