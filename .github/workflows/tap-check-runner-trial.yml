@@ -1,0 +1,55 @@
+# Temporary: compares tap-check results between runners. Never merge.
+name: tap check runner trial
+on:
+  push:
+    branches: [claude/tap-check-runner-trial]
+permissions:
+  contents: read
+jobs:
+  trial:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, macos-15-intel, macos-26]
+        case: [fixture-tap, macos-only-url, linux-only-url, bad-style]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - name: Setup Homebrew
+        if: runner.os == 'Linux'
+        uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+        with:
+          stable: true
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: automation
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: releaseway/homebrew-tap-fixture
+          path: tap
+          persist-credentials: false
+      - name: Prepare case
+        env:
+          CASE: ${{ matrix.case }}
+        run: |
+          [ "$CASE" = fixture-tap ] && exit 0
+          python3 - <<'PY'
+          import os, pathlib, re
+          case, d = os.environ['CASE'], pathlib.Path('tap/Formula')
+          kind = 'linux' if case == 'linux-only-url' else 'macos'
+          src = (d / f'releaseway-prebuilt-{kind}-fixture.rb').read_text()
+          for f in d.glob('*.rb'): f.unlink()
+          if case == 'bad-style':
+              src = src.replace('  license "MIT"\n', '')
+              src = re.sub(r'desc ".*"', 'desc "A fixture."', src)
+          else:
+              # Hand-written taps often declare url only inside the platform block.
+              src = re.sub(r'(?m)^  (url|sha256) .*\n', '', src)
+          (d / f'releaseway-prebuilt-{kind}-fixture.rb').write_text(src)
+          print(src)
+          PY
+      - name: Check all Formulae
+        env:
+          TAP_PATH: tap
+        run: bash automation/internal/scripts/check-tap.sh
