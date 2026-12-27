@@ -4,8 +4,12 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Existing stable SemVer tag to publish.
+        description: Stable SemVer tag to publish. It must already exist unless commit is set.
         required: true
+        type: string
+      commit:
+        description: Full candidate SHA on main. Creates the tag there once its evidence passes.
+        required: false
         type: string
       acceptance-runs:
         description: Successful exact-candidate homebrew-public and revision/platform fixture run IDs, comma-separated
@@ -38,12 +42,42 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
 
+      - name: Check release evidence before creating the tag
+        if: inputs.commit != ''
+        env:
+          GH_TOKEN: ${{ secrets.RELEASEWAY_EVIDENCE_TOKEN || github.token }}
+          CANDIDATE: ${{ inputs.commit }}
+          RELEASE_TAG: ${{ inputs.tag }}
+          ACCEPTANCE_RUNS: ${{ inputs.acceptance-runs }}
+        run: |
+          set -euo pipefail
+          if ! [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ && "$CANDIDATE" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Creating a tag needs a stable vX.Y.Z tag and a full lowercase commit SHA"
+            exit 1
+          fi
+          if [ -n "$ACCEPTANCE_RUNS" ]; then
+            python3 scripts/verify-release-evidence.py --repository "$GITHUB_REPOSITORY" \
+              --candidate "$CANDIDATE" --acceptance-runs "$ACCEPTANCE_RUNS"
+          else
+            # A documentation-only release reuses an earlier approval, which needs the tag first.
+            python3 -c 'import os, runpy; runpy.run_path("scripts/ci-contract.py")["collect"](os.environ["GITHUB_REPOSITORY"], os.environ["CANDIDATE"])'
+          fi
+
+      - name: Create or verify the release tag
+        if: inputs.commit != ''
+        uses: releaseway/actions/prepare@d0ffa47210620ca523305888b68af27baec5242d # v0.9.1
+        with:
+          mode: tag
+          tag: ${{ inputs.tag }}
+          commit: ${{ inputs.commit }}
+
       - name: Resolve release tag
         id: release
         uses: releaseway/actions/prepare@d0ffa47210620ca523305888b68af27baec5242d # v0.9.1
         with:
           mode: resolve
           tag: ${{ inputs.tag }}
+          commit: ${{ inputs.commit }}
 
       - name: Prepare durable release approval
         id: evidence
