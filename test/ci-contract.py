@@ -140,6 +140,44 @@ class CiTests(unittest.TestCase):
                 observed = set(runpy.run_path(str(ROOT / 'scripts/ci-matrix.py'))['RUNNERS'])
             self.assertEqual(observed, expected, name)
 
+    def test_release_checks_evidence_before_it_creates_a_tag(self):
+        raw = subprocess.check_output(['ruby', '-ryaml', '-rjson', '-e',
+            'puts JSON.generate(YAML.load_file(ARGV.fetch(0), aliases: true))',
+            str(ROOT / '.github/workflows/release.yml')], text=True)
+        steps = json.loads(raw)['jobs']['release']['steps']
+        modes = [step.get('with', {}).get('mode') for step in steps]
+        check = next(i for i, step in enumerate(steps) if 'verify-release-evidence.py' in step.get('run', ''))
+        create, resolve = modes.index('tag'), modes.index('resolve')
+        self.assertTrue(check < create < resolve)
+        for index in (check, create):
+            self.assertEqual(steps[index]['if'], "inputs.commit != ''")
+            self.assertNotIn('continue-on-error', steps[index])
+        for index in (create, resolve):
+            self.assertEqual(steps[index]['with']['tag'], '${{ inputs.tag }}')
+            self.assertEqual(steps[index]['with']['commit'], '${{ inputs.commit }}')
+        good = dict(RELEASE_TAG='v1.2.3', CANDIDATE='a' * 40)
+        with tempfile.TemporaryDirectory() as directory:
+            fake = Path(directory) / 'python3'
+            fake.write_text('#!/bin/sh\necho "$1 $CANDIDATE" >> "$CALLS"\nexit "$CODE"\n')
+            fake.chmod(0o755)
+            git = Path(directory) / 'git'
+            git.write_text('#!/bin/sh\n[ "$*" = "diff --quiet $CANDIDATE origin/main -- .github/workflows" ] || exit 9\nexit "${SAME:-0}"\n')
+            git.chmod(0o755)
+            def run(code='0', **values):
+                calls = Path(directory) / 'calls'
+                calls.write_text('')
+                env = dict(good, PATH=directory + ':/usr/bin:/bin', CALLS=str(calls), CODE=code, ACCEPTANCE_RUNS='1,2',
+                           DISTRIBUTION_RUN='', GITHUB_REPOSITORY='releaseway/' + ROOT.name)
+                result = subprocess.run(['bash', '-c', steps[check]['run']], env=dict(env, **values), capture_output=True)
+                return result.returncode, calls.read_text()
+            self.assertEqual(run(), (0, 'scripts/verify-release-evidence.py ' + 'a' * 40 + '\n'))
+            self.assertEqual(run(ACCEPTANCE_RUNS=''), (0, '-c ' + 'a' * 40 + '\n'))
+            self.assertNotEqual(run(code='1')[0], 0)
+            self.assertNotEqual(run(code='1', ACCEPTANCE_RUNS='')[0], 0)
+            for bad in (dict(RELEASE_TAG='v1.2.3-rc.1'), dict(RELEASE_TAG='1.2.3'), dict(CANDIDATE='main'), dict(CANDIDATE='A' * 40), dict(SAME='1')):
+                code, calls = run(**bad)
+                self.assertNotEqual(code, 0)
+                self.assertEqual(calls, '')
 
 if __name__ == '__main__':
     unittest.main()
