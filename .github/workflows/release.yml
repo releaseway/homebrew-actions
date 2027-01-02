@@ -70,7 +70,7 @@ jobs:
 
       - name: Create or verify the release tag
         if: inputs.commit != ''
-        uses: releaseway/actions/prepare@d0ffa47210620ca523305888b68af27baec5242d # v0.9.1
+        uses: releaseway/actions/prepare@fb99ef50edd2ee9d606cc54692ba0d3cd990f908 # v0.10.0
         with:
           mode: tag
           tag: ${{ inputs.tag }}
@@ -78,7 +78,7 @@ jobs:
 
       - name: Resolve release tag
         id: release
-        uses: releaseway/actions/prepare@d0ffa47210620ca523305888b68af27baec5242d # v0.9.1
+        uses: releaseway/actions/prepare@fb99ef50edd2ee9d606cc54692ba0d3cd990f908 # v0.10.0
         with:
           mode: resolve
           tag: ${{ inputs.tag }}
@@ -119,7 +119,7 @@ jobs:
       - name: Publish immutable automation release
         if: steps.evidence.outputs.state == 'prepared'
         id: publish
-        uses: releaseway/actions@d0ffa47210620ca523305888b68af27baec5242d # v0.9.1
+        uses: releaseway/actions@fb99ef50edd2ee9d606cc54692ba0d3cd990f908 # v0.10.0
         with:
           tag: ${{ steps.release.outputs.tag }}
           commit: ${{ steps.release.outputs.target }}
